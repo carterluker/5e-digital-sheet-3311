@@ -1,7 +1,14 @@
+/* Character List Page Styling */
+
 .characters {
     max-width: 480px;
     margin: 32px auto;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
     text-align: left;
+    background-color: var(--bg);
 }
 
 .character-list {
@@ -17,7 +24,7 @@
     display: block;
     padding: 12px 16px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 4px;
     color: var(--text-h);
     text-decoration: none;
 }
