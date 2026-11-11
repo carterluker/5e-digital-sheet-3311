@@ -7,6 +7,7 @@ from .db.db import SessionLocal, create_tables, get_db
 from .models.User import User
 from .models.UserSession import UserSession
 
+from .schemas.Characters import NewCharacter
 from .schemas.Users import UserLogin, NewUser
 
 from .schemas.CharacterModels import (
@@ -16,7 +17,7 @@ from .schemas.CharacterModels import (
 from .services.character_models import (
     get_backgrounds, get_character_classes, get_feats, get_species, get_spells, get_subclasses,
 )
-from .services.characters import get_user_characters
+from .services.characters import create_character, get_user_characters
 from .services.content import load_srd_content
 from .services.users import (
     login, logout, create_user, setup_default_user, delete_expired_sessions,
@@ -87,6 +88,14 @@ def list_characters_endpoint(user: User = Depends(get_current_user), db: Session
     """Returns a summary (id and name) of every character owned by the logged in user."""
 
     return [{"id": character.id, "name": character.name} for character in get_user_characters(user, db)]
+
+
+@app.post("/api/characters/", status_code=status.HTTP_201_CREATED, tags=["Characters"])
+def create_character_endpoint(new_character: NewCharacter, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Creates a level 1 character for the logged in user and returns its id and name."""
+
+    character = create_character(user, new_character, db)
+    return {"id": character.id, "name": character.name}
 
 # --- Models ---
 

@@ -9,11 +9,12 @@ interface SelectFieldProps {
     options: SelectOption[] | null  // null while the options are still loading
     placeholder?: string
     disabled?: boolean
+    required?: boolean
     value: string
     onChange: (value: string) => void
 }
 
-function SelectField({ id, label, options, placeholder = 'Select...', disabled = false, value, onChange }: SelectFieldProps) {
+function SelectField({ id, label, options, placeholder = 'Select...', disabled = false, required = false, value, onChange }: SelectFieldProps) {
     return (
         <div className="form-field">
             <label htmlFor={id}>{label}</label>
@@ -22,6 +23,7 @@ function SelectField({ id, label, options, placeholder = 'Select...', disabled =
                 name={id}
                 value={value}
                 disabled={disabled || options === null}
+                required={required}
                 onChange={(e) => onChange(e.target.value)}
             >
                 <option value="">{options === null && !disabled ? 'Loading...' : placeholder}</option>

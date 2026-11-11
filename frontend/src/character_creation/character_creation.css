@@ -1,3 +1,5 @@
+/* Character Creation Page Styling */
+
 .character-creation {
     max-width: 400px;
     margin: 32px auto;
@@ -6,10 +8,92 @@
     border-radius: 8px;
     box-shadow: var(--shadow);
     text-align: left;
+    background-color: var(--bg);
 }
 
 .character-creation form {
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+.character-creation fieldset {
+    margin: 0;
+    padding: 12px 16px 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.character-creation legend {
+    padding: 0 4px;
+    color: var(--text-h);
+}
+
+/* Point buy */
+
+.point-buy-remaining {
+    margin-bottom: 8px;
+}
+
+.point-buy-row {
+    display: grid;
+    grid-template-columns: 1fr auto 2.5ch auto 6ch;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.point-buy-score {
+    text-align: center;
+    color: var(--text-h);
+}
+
+.point-buy-row .button {
+    padding: 2px 10px;
+    line-height: 1.2;
+}
+
+.point-buy-row .button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.point-buy-total {
+    font-size: 0.85em;
+}
+
+/* Background bonuses */
+
+.bonus-modes {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.bonus-selects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Actions */
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.form-actions button[type="submit"] {
+    padding: 8px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font: inherit;
+    color: var(--text-h);
+    background: var(--accent);
+    cursor: pointer;
+}
+
+.form-actions button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: default;
 }
