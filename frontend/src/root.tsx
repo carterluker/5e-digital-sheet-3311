@@ -29,10 +29,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function Root() {
 	return(
 		<SessionProvider>
-			<div>
+			<div className="app">
 				<Header></Header>
-
-				<Outlet />
+				<main className="page">
+					{/* Placeholder(?) for routes */}
+					<Outlet /> 
+				</main>
 			</div>
 		</SessionProvider>
 	)

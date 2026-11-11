@@ -1,3 +1,5 @@
+/* Login Page Styling */
+
 .login {
     max-width: 320px;
     margin: 32px auto;
@@ -6,6 +8,7 @@
     border-radius: 8px;
     box-shadow: var(--shadow);
     text-align: left;
+    background-color: var(--bg);
 }
 
 .login form {
