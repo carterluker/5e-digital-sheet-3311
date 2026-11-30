@@ -1,0 +1,28 @@
+.sheet {
+	padding: 16px;
+}
+
+.panel {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid #888;
+	border-radius: 6px;
+}
+
+.panel-header {
+	padding: 6px 10px;
+	background: #333;
+	color: #fff;
+	cursor: grab;
+	user-select: none;
+}
+
+.panel-body {
+	flex: 1;
+	padding: 10px;
+	overflow: auto;
+}
