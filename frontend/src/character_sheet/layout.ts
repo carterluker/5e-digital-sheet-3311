@@ -1,0 +1,48 @@
+import type { Layout } from 'react-grid-layout'
+
+/* Layout Items
+- i (string): item ID
+- x : column
+- y : row
+- w : width, in columns
+- h : height, in rows
+Grid is 12 columns. Sheet pages are stacked vertically: page 1 (y 0-28),
+page 2 (y 29-52), page 3 (y 53+).
+*/
+export const layout: Layout = [
+	// ---------- Page 1 ----------
+	{ i: 'character-info', x: 0, y: 0, w: 12, h: 3 },
+	{ i: 'ability-scores', x: 0, y: 3, w: 2, h: 19 },
+	{ i: 'bonuses', x: 2, y: 3, w: 3, h: 3 },
+	{ i: 'saving-throws', x: 2, y: 6, w: 3, h: 5 },
+	{ i: 'skills', x: 2, y: 11, w: 3, h: 11 },
+	{ i: 'combat-stats', x: 5, y: 3, w: 4, h: 3 },
+	{ i: 'hit-points', x: 5, y: 6, w: 4, h: 5 },
+	{ i: 'hit-dice-death-saves', x: 5, y: 11, w: 4, h: 3 },
+	{ i: 'attacks', x: 5, y: 14, w: 4, h: 8 },
+	{ i: 'personality', x: 9, y: 3, w: 3, h: 9 },
+	{ i: 'features-traits', x: 9, y: 12, w: 3, h: 16 },
+	{ i: 'proficiencies', x: 0, y: 22, w: 5, h: 6 },
+	{ i: 'equipment', x: 5, y: 22, w: 4, h: 6 },
+
+	// ---------- Page 2 ----------
+	{ i: 'appearance-info', x: 0, y: 29, w: 12, h: 3 },
+	{ i: 'appearance', x: 0, y: 32, w: 4, h: 8 },
+	{ i: 'allies', x: 4, y: 32, w: 8, h: 8 },
+	{ i: 'backstory', x: 0, y: 40, w: 4, h: 12 },
+	{ i: 'additional-features', x: 4, y: 40, w: 8, h: 8 },
+	{ i: 'treasure', x: 4, y: 48, w: 8, h: 4 },
+
+	// ---------- Page 3 ----------
+	{ i: 'spellcasting-info', x: 0, y: 53, w: 12, h: 3 },
+	{ i: 'cantrips', x: 0, y: 56, w: 4, h: 6 },
+	{ i: 'spells-1', x: 0, y: 62, w: 4, h: 8 },
+	{ i: 'spells-2', x: 0, y: 70, w: 4, h: 8 },
+	{ i: 'spells-3', x: 4, y: 56, w: 4, h: 8 },
+	{ i: 'spells-4', x: 4, y: 64, w: 4, h: 8 },
+	{ i: 'spells-5', x: 4, y: 72, w: 4, h: 8 },
+	{ i: 'spells-6', x: 8, y: 56, w: 4, h: 7 },
+	{ i: 'spells-7', x: 8, y: 63, w: 4, h: 7 },
+	{ i: 'spells-8', x: 8, y: 70, w: 4, h: 6 },
+	{ i: 'spells-9', x: 8, y: 76, w: 4, h: 6 },
+]

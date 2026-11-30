@@ -1,31 +1,58 @@
-import ReactGridLayout, { useContainerWidth, type Layout } from 'react-grid-layout'
+import ReactGridLayout, { useContainerWidth } from 'react-grid-layout'
 import 'react-grid-layout/css/styles.css'
 
 import './character_sheet.css'
 
+import { layout } from './layout'
+import { ABILITIES, SKILLS, SPELL_LEVELS } from './constants'
 
-
-
+import { AbilityScores, Bonuses, ProficiencyList } from './components/Abilities'
+import { CombatStats, HitPoints, HitDiceDeathSaves, Attacks } from './components/Combat'
+import { CharacterInfo, CharacterDetails, Personality, Appearance, Backstory, AlliesOrganizations } from './components/Roleplay'
+import { FeaturesTraits, AdditionalFeatures, OtherProficiencies } from './components/Features'
+import { Equipment, Treasure } from './components/Inventory'
+import { SpellcastingInfo, Cantrips, SpellLevel } from './components/Spellcasting'
 
 function CharacterSheetPage() {
-	const { width, containerRef, mounted } = useContainerWidth()
-
-	/* Layout Items
-	- i (string): item ID
-	- x : column
-	- y : row
-	- w : width, in columns
-	- h : height, in rows
-	*/
-	const layout: Layout = [
-		{},
-		{}
-	];
+	const { width, containerRef } = useContainerWidth()
 
 	return (
 		<div ref={containerRef} className="sheet">
-			<ReactGridLayout layout={layout} width={width}>
+			<ReactGridLayout
+				layout={layout}
+				width={width}
+				gridConfig={{ cols: 12, rowHeight: 30 }}
+				dragConfig={{ handle: '.panel-header' }}
+			>
+				{/* ---------- Page 1 ---------- */}
+				<div key="character-info"><CharacterInfo /></div>
+				<div key="ability-scores"><AbilityScores /></div>
+				<div key="bonuses"><Bonuses /></div>
+				<div key="saving-throws"><ProficiencyList title="Saving Throws" items={ABILITIES} /></div>
+				<div key="skills"><ProficiencyList title="Skills" items={SKILLS} /></div>
+				<div key="combat-stats"><CombatStats /></div>
+				<div key="hit-points"><HitPoints /></div>
+				<div key="hit-dice-death-saves"><HitDiceDeathSaves /></div>
+				<div key="attacks"><Attacks /></div>
+				<div key="personality"><Personality /></div>
+				<div key="features-traits"><FeaturesTraits /></div>
+				<div key="proficiencies"><OtherProficiencies /></div>
+				<div key="equipment"><Equipment /></div>
 
+				{/* ---------- Page 2 ---------- */}
+				<div key="appearance-info"><CharacterDetails /></div>
+				<div key="appearance"><Appearance /></div>
+				<div key="allies"><AlliesOrganizations /></div>
+				<div key="backstory"><Backstory /></div>
+				<div key="additional-features"><AdditionalFeatures /></div>
+				<div key="treasure"><Treasure /></div>
+
+				{/* ---------- Page 3 ---------- */}
+				<div key="spellcasting-info"><SpellcastingInfo /></div>
+				<div key="cantrips"><Cantrips /></div>
+				{SPELL_LEVELS.map((level) => (
+					<div key={`spells-${level}`}><SpellLevel level={level} /></div>
+				))}
 			</ReactGridLayout>
 		</div>
 	)
