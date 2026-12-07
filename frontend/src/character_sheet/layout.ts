@@ -1,6 +1,6 @@
 import type { Layout } from 'react-grid-layout'
 
-/* Default layout, modeled on the paper 5e character sheet (3 pages stacked).
+/* Default layout, based on the paper 5e character sheet.
 
 Layout Items
 - i (string): item ID
@@ -12,7 +12,7 @@ Grid is 12 columns. Sheet pages are stacked vertically: page 1 (y 0-28),
 page 2 (y 29-52), page 3 (y 53+).
 */
 export const defaultLayout: Layout = [
-	// ---------- Page 1 ----------
+	// --- Page 1 ---
 	{ i: 'character-info', x: 0, y: 0, w: 12, h: 3 },
 	{ i: 'ability-scores', x: 0, y: 3, w: 2, h: 19 },
 	{ i: 'bonuses', x: 2, y: 3, w: 3, h: 3 },
@@ -27,7 +27,7 @@ export const defaultLayout: Layout = [
 	{ i: 'proficiencies', x: 0, y: 22, w: 5, h: 6 },
 	{ i: 'equipment', x: 5, y: 22, w: 4, h: 6 },
 
-	// ---------- Page 2 ----------
+	// --- Page 2 ---
 	{ i: 'appearance-info', x: 0, y: 29, w: 12, h: 3 },
 	{ i: 'appearance', x: 0, y: 32, w: 4, h: 8 },
 	{ i: 'allies', x: 4, y: 32, w: 8, h: 8 },
@@ -35,7 +35,7 @@ export const defaultLayout: Layout = [
 	{ i: 'additional-features', x: 4, y: 40, w: 8, h: 8 },
 	{ i: 'treasure', x: 4, y: 48, w: 8, h: 4 },
 
-	// ---------- Page 3 ----------
+	// --- Page 3 ---
 	{ i: 'spellcasting-info', x: 0, y: 53, w: 12, h: 3 },
 	{ i: 'cantrips', x: 0, y: 56, w: 4, h: 6 },
 	{ i: 'spells-1', x: 0, y: 62, w: 4, h: 8 },
