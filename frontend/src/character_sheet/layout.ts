@@ -8,8 +8,10 @@ Layout Items
 - y : row
 - w : width, in columns
 - h : height, in rows
-Grid is 12 columns. Sheet pages are stacked vertically: page 1 (y 0-28),
-page 2 (y 29-52), page 3 (y 53+).
+Grid is 12 columns. Sheet pages are stacked vertically: page 1 (y 0-27),
+page 2 (y 28-50), page 3 (y 51+).
+Keep it compact (no empty rows above an item): react-grid-layout compacts it anyway, and a
+default that changes on load would be autosaved as a user edit.
 */
 export const defaultLayout: Layout = [
 	// --- Page 1 ---
@@ -28,23 +30,23 @@ export const defaultLayout: Layout = [
 	{ i: 'equipment', x: 5, y: 22, w: 4, h: 6 },
 
 	// --- Page 2 ---
-	{ i: 'appearance-info', x: 0, y: 29, w: 12, h: 3 },
-	{ i: 'appearance', x: 0, y: 32, w: 4, h: 8 },
-	{ i: 'allies', x: 4, y: 32, w: 8, h: 8 },
-	{ i: 'backstory', x: 0, y: 40, w: 4, h: 12 },
-	{ i: 'additional-features', x: 4, y: 40, w: 8, h: 8 },
-	{ i: 'treasure', x: 4, y: 48, w: 8, h: 4 },
+	{ i: 'appearance-info', x: 0, y: 28, w: 12, h: 3 },
+	{ i: 'appearance', x: 0, y: 31, w: 4, h: 8 },
+	{ i: 'allies', x: 4, y: 31, w: 8, h: 8 },
+	{ i: 'backstory', x: 0, y: 39, w: 4, h: 12 },
+	{ i: 'additional-features', x: 4, y: 39, w: 8, h: 8 },
+	{ i: 'treasure', x: 4, y: 47, w: 8, h: 4 },
 
 	// --- Page 3 ---
-	{ i: 'spellcasting-info', x: 0, y: 53, w: 12, h: 3 },
-	{ i: 'cantrips', x: 0, y: 56, w: 4, h: 6 },
-	{ i: 'spells-1', x: 0, y: 62, w: 4, h: 8 },
-	{ i: 'spells-2', x: 0, y: 70, w: 4, h: 8 },
-	{ i: 'spells-3', x: 4, y: 56, w: 4, h: 8 },
-	{ i: 'spells-4', x: 4, y: 64, w: 4, h: 8 },
-	{ i: 'spells-5', x: 4, y: 72, w: 4, h: 8 },
-	{ i: 'spells-6', x: 8, y: 56, w: 4, h: 7 },
-	{ i: 'spells-7', x: 8, y: 63, w: 4, h: 7 },
-	{ i: 'spells-8', x: 8, y: 70, w: 4, h: 6 },
-	{ i: 'spells-9', x: 8, y: 76, w: 4, h: 6 },
+	{ i: 'spellcasting-info', x: 0, y: 51, w: 12, h: 3 },
+	{ i: 'cantrips', x: 0, y: 54, w: 4, h: 6 },
+	{ i: 'spells-1', x: 0, y: 60, w: 4, h: 8 },
+	{ i: 'spells-2', x: 0, y: 68, w: 4, h: 8 },
+	{ i: 'spells-3', x: 4, y: 54, w: 4, h: 8 },
+	{ i: 'spells-4', x: 4, y: 62, w: 4, h: 8 },
+	{ i: 'spells-5', x: 4, y: 70, w: 4, h: 8 },
+	{ i: 'spells-6', x: 8, y: 54, w: 4, h: 7 },
+	{ i: 'spells-7', x: 8, y: 61, w: 4, h: 7 },
+	{ i: 'spells-8', x: 8, y: 68, w: 4, h: 6 },
+	{ i: 'spells-9', x: 8, y: 74, w: 4, h: 6 },
 ]

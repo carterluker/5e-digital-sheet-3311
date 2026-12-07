@@ -8,7 +8,12 @@ export const SKILLS = [
 	'Stealth (Dex)', 'Survival (Wis)',
 ]
 
-export const CURRENCIES = ['CP', 'SP', 'EP', 'GP', 'PP']
+export const CURRENCIES = [
+	{ label: 'CP', name: 'copper' },
+	{ label: 'SP', name: 'silver' },
+	{ label: 'EP', name: 'electrum' },
+	{ label: 'GP', name: 'gold' },
+	{ label: 'PP', name: 'platinum' },
+] as const
 
 export const SPELL_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-export const SPELL_ROWS = 8

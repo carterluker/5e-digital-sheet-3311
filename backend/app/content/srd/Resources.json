@@ -1,0 +1,65 @@
+[
+    {
+        "key": "spell_slot_1",
+        "name": "Spell Slot (Level 1)",
+        "description": "Expended to cast a spell of level 1 or higher.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest"
+    },
+    {
+        "key": "spell_slot_2",
+        "name": "Spell Slot (Level 2)",
+        "description": "Expended to cast a spell of level 2 or higher.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest"
+    },
+    {
+        "key": "spell_slot_3",
+        "name": "Spell Slot (Level 3)",
+        "description": "Expended to cast a spell of level 3 or higher.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest"
+    },
+    {
+        "key": "spell_slot_4",
+        "name": "Spell Slot (Level 4)",
+        "description": "Expended to cast a spell of level 4 or higher.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest"
+    },
+    {
+        "key": "spell_slot_5",
+        "name": "Spell Slot (Level 5)",
+        "description": "Expended to cast a spell of level 5 or higher.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest"
+    },
+    {
+        "key": "spell_slot_6",
+        "name": "Spell Slot (Level 6)",
+        "description": "Expended to cast a spell of level 6 or higher.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest"
+    },
+    {
+        "key": "spell_slot_7",
+        "name": "Spell Slot (Level 7)",
+        "description": "Expended to cast a spell of level 7 or higher.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest"
+    },
+    {
+        "key": "spell_slot_8",
+        "name": "Spell Slot (Level 8)",
+        "description": "Expended to cast a spell of level 8 or higher.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest"
+    },
+    {
+        "key": "spell_slot_9",
+        "name": "Spell Slot (Level 9)",
+        "description": "Expended to cast a spell of level 9 or higher.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest"
+    }
+]

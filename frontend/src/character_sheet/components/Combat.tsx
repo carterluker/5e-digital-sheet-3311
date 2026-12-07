@@ -1,11 +1,12 @@
-import { Panel, Field, TextArea } from './Primitives'
+import { Panel, NumberField, ReadOnlyValue, TextArea } from './Primitives'
+import { useSheet } from '../sheet/SheetContext'
 
 export function CombatStats() {
 	return (
 		<Panel title="Combat">
-			<Field label="Armor Class" type="number" />
-			<Field label="Initiative" type="number" />
-			<Field label="Speed" type="number" />
+			<ReadOnlyValue label="Armor Class" />
+			<ReadOnlyValue label="Initiative" />
+			<ReadOnlyValue label="Speed" />
 		</Panel>
 	)
 }
@@ -13,20 +14,28 @@ export function CombatStats() {
 export function HitPoints() {
 	return (
 		<Panel title="Hit Points">
-			<Field label="Hit Point Maximum" type="number" />
-			<Field label="Current Hit Points" type="number" />
-			<Field label="Temporary Hit Points" type="number" />
+			<ReadOnlyValue label="Hit Point Maximum" />
+			<NumberField label="Current Hit Points" name="current_hp" />
+			<NumberField label="Temporary Hit Points" name="temp_hp" />
 		</Panel>
 	)
 }
 
-function DeathSaveRow({ label }: { label: string }) {
+function DeathSaveRow({ label, name }: { label: string; name: 'death_save_successes' | 'death_save_failures' }) {
+	const { sheet, edits } = useSheet()
+	const count = sheet.fields[name]
 	return (
 		<div className="death-saves">
 			<span>{label}</span>
-			<input type="checkbox" />
-			<input type="checkbox" />
-			<input type="checkbox" />
+			{[0, 1, 2].map((n) => (
+				<input
+					key={n}
+					type="checkbox"
+					checked={n < count}
+					// Checking a box marks it and every box before it; unchecking clears it and every box after it.
+					onChange={() => edits.setField(name, n < count ? n : n + 1)}
+				/>
+			))}
 		</div>
 	)
 }
@@ -34,25 +43,46 @@ function DeathSaveRow({ label }: { label: string }) {
 export function HitDiceDeathSaves() {
 	return (
 		<Panel title="Hit Dice & Death Saves">
-			<Field label="Hit Dice Total" />
-			<Field label="Hit Dice" />
-			<DeathSaveRow label="Successes" />
-			<DeathSaveRow label="Failures" />
+			<ReadOnlyValue label="Hit Dice Total" />
+			<NumberField label="Hit Dice Spent" name="hit_dice_spent" />
+			<DeathSaveRow label="Successes" name="death_save_successes" />
+			<DeathSaveRow label="Failures" name="death_save_failures" />
 		</Panel>
 	)
 }
 
 export function Attacks() {
+	const { sheet, edits } = useSheet()
 	return (
 		<Panel title="Attacks & Spellcasting">
-			{[0, 1, 2].map((n) => (
+			{sheet.attacks.map((attack, n) => (
 				<div className="attack-row" key={n}>
-					<input type="text" placeholder="Name" />
-					<input type="text" placeholder="Atk Bonus" />
-					<input type="text" placeholder="Damage/Type" />
+					<input
+						type="text"
+						placeholder="Name"
+						value={attack.name}
+						onChange={(e) => edits.setAttack(n, { ...attack, name: e.target.value })}
+						onBlur={edits.flush}
+					/>
+					<input
+						type="text"
+						placeholder="Atk Bonus"
+						value={attack.attack_bonus}
+						onChange={(e) => edits.setAttack(n, { ...attack, attack_bonus: e.target.value })}
+						onBlur={edits.flush}
+					/>
+					<input
+						type="text"
+						placeholder="Damage/Type"
+						value={attack.damage}
+						onChange={(e) => edits.setAttack(n, { ...attack, damage: e.target.value })}
+						onBlur={edits.flush}
+					/>
+					<button type="button" title="Remove attack" onClick={() => edits.removeAttack(n)}>✕</button>
 				</div>
 			))}
-			<TextArea />
+			<button type="button" onClick={edits.addAttack}>Add attack</button>
+			<TextArea name="attacks_notes" />
 		</Panel>
 	)
 }

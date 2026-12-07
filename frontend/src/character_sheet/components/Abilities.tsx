@@ -1,13 +1,15 @@
-import { Panel, Field } from './Primitives'
+import { Panel, CheckboxField, ReadOnlyValue } from './Primitives'
 import { ABILITIES } from '../constants'
+
+// Scores, modifiers, bonuses and proficiencies are computed from the character, so they are display-only.
 
 export function AbilityScores() {
 	return (
 		<Panel title="Ability Scores">
 			{ABILITIES.map((a) => (
 				<div className="ability" key={a}>
-					<Field label={a} type="number" />
-					<Field label="Modifier" type="number" />
+					<ReadOnlyValue label={a} />
+					<ReadOnlyValue label="Modifier" />
 				</div>
 			))}
 		</Panel>
@@ -17,21 +19,21 @@ export function AbilityScores() {
 export function Bonuses() {
 	return (
 		<Panel title="Bonuses">
-			<Field label="Inspiration" type="number" />
-			<Field label="Proficiency Bonus" type="number" />
-			<Field label="Passive Wisdom (Perception)" type="number" />
+			<CheckboxField label="Heroic Inspiration" name="heroic_inspiration" />
+			<ReadOnlyValue label="Proficiency Bonus" />
+			<ReadOnlyValue label="Passive Wisdom (Perception)" />
 		</Panel>
 	)
 }
 
-// Used for both saving throws and skills: checkbox + bonus + label per row.
+// Used for both saving throws and skills: proficiency + bonus + label per row.
 export function ProficiencyList({ title, items }: { title: string; items: string[] }) {
 	return (
 		<Panel title={title}>
 			{items.map((item) => (
 				<div className="prof-row" key={item}>
-					<input type="checkbox" title="Proficient" />
-					<input type="number" title="Bonus" />
+					<input type="checkbox" title="Proficient" checked={false} disabled readOnly />
+					<output title="Bonus">—</output>
 					<span>{item}</span>
 				</div>
 			))}
