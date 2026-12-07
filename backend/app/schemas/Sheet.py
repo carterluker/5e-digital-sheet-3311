@@ -1,0 +1,151 @@
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+MAX_LAYOUT_ITEMS = 100
+MAX_ATTACKS = 20
+MAX_SPELLS = 500
+
+ShortText = Annotated[str, Field(max_length=50)]
+LongText = Annotated[str, Field(max_length=20_000)]
+Count = Annotated[int, Field(ge=0, le=10_000_000)]
+DeathSaves = Annotated[int, Field(ge=0, le=3)]
+SpellLevel = Annotated[int, Field(ge=1, le=9)]
+
+
+# --- Shared pieces ---
+
+class LayoutItem(BaseModel):
+    """One react-grid-layout item: which panel (i), its position (x, y) and its size (w, h), in grid units."""
+    model_config = ConfigDict(extra="ignore")  # RGL adds its own keys (moved, static, ...); they aren't stored
+
+    i: str = Field(min_length=1, max_length=50)
+    x: int = Field(ge=0, le=1000)
+    y: int = Field(ge=0, le=1000)
+    w: int = Field(ge=1, le=1000)
+    h: int = Field(ge=1, le=1000)
+
+
+class SheetSpell(BaseModel):
+    model_config = ConfigDict(from_attributes=True, extra="forbid")
+
+    spell_id: int
+    prepared: bool = False
+
+
+class SheetAttack(BaseModel):
+    model_config = ConfigDict(from_attributes=True, extra="forbid")
+
+    name: str = Field(default="", max_length=100)
+    attack_bonus: str = Field(default="", max_length=50)
+    damage: str = Field(default="", max_length=100)
+
+
+class CharacterFields(BaseModel):
+    """Every Character column the user can edit on the sheet."""
+    model_config = ConfigDict(from_attributes=True)
+
+    name: str = Field(max_length=255)
+    alignment: str | None = Field(default=None, max_length=50)
+    experience: Count = 0
+    current_hp: Count = 0
+    temp_hp: Count = 0
+    hit_dice_spent: Count = 0
+    heroic_inspiration: bool = False
+    death_save_successes: DeathSaves = 0
+    death_save_failures: DeathSaves = 0
+
+    copper: Count = 0
+    silver: Count = 0
+    electrum: Count = 0
+    gold: Count = 0
+    platinum: Count = 0
+
+    age: ShortText = ""
+    height: ShortText = ""
+    weight: ShortText = ""
+    eyes: ShortText = ""
+    skin: ShortText = ""
+    hair: ShortText = ""
+
+    personality_traits: LongText = ""
+    ideals: LongText = ""
+    bonds: LongText = ""
+    flaws: LongText = ""
+    appearance: LongText = ""
+    backstory: LongText = ""
+    allies_organizations: LongText = ""
+    organization_name: LongText = ""
+    organization_symbol: LongText = ""
+    features_traits: LongText = ""
+    additional_features: LongText = ""
+    other_proficiencies: LongText = ""
+    equipment: LongText = ""
+    treasure: LongText = ""
+    attacks_notes: LongText = ""
+
+
+# --- GET response ---
+
+class SheetClassLevel(BaseModel):
+    class_name: str
+    subclass_name: str | None
+    levels: int
+
+
+class CharacterSheet(BaseModel):
+    """Everything the character sheet page shows. `fields` are editable; the rest of the top level is display-only,
+    except layout, spells, attacks and spell_slots_used, which are edited through SheetPatch."""
+
+    id: int
+    fields: CharacterFields
+
+    player_name: str
+    species: str | None
+    background: str | None
+    class_levels: list[SheetClassLevel]
+
+    layout: list[LayoutItem] | None
+    spells: list[SheetSpell]
+    attacks: list[SheetAttack]
+    spell_slots_used: dict[int, int]  # Spell level -> slots expended
+
+
+# --- PATCH body ---
+
+class CharacterFieldsPatch(CharacterFields):
+    """Same fields as CharacterFields, all optional. Only the fields sent are changed."""
+    model_config = ConfigDict(extra="forbid")
+
+    name: str | None = Field(default=None, max_length=255)
+
+    @field_validator("name")
+    @classmethod
+    def _strip_name(cls, name: str | None) -> str | None:
+        # Only runs when name is sent, so a sent null is rejected and an omitted name is left alone.
+        name = (name or "").strip()
+        if not name:
+            raise ValueError("Name is required.")
+        return name
+
+    @field_validator("alignment")
+    @classmethod
+    def _strip_alignment(cls, alignment: str | None) -> str | None:
+        return (alignment or "").strip() or None
+
+
+class SheetPatch(BaseModel):
+    """Body of the sheet autosave endpoint. Every section is optional; only sections that are sent are changed.
+
+    - fields: only the given columns are changed.
+    - layout: replaces the layout. An explicit null clears it (the sheet goes back to the default layout).
+    - spells, attacks: replace the character's whole list.
+    - spell_slots_used: sets the expended slots for the given spell levels.
+    """
+    model_config = ConfigDict(extra="forbid")
+
+    fields: CharacterFieldsPatch | None = None
+    layout: list[LayoutItem] | None = Field(default=None, max_length=MAX_LAYOUT_ITEMS)
+    spells: list[SheetSpell] | None = Field(default=None, max_length=MAX_SPELLS)
+    attacks: list[SheetAttack] | None = Field(default=None, max_length=MAX_ATTACKS)
+    spell_slots_used: dict[SpellLevel, Count] | None = None

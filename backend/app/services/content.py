@@ -5,6 +5,7 @@ from ..models.Background import Background
 from ..models.CharacterClass import CharacterClass
 from ..models.Feat import Feat
 from ..models.ModelBase import ModelBase
+from ..models.Resource import Resource
 from ..models.Species import Species
 from ..models.Subclass import Subclass
 
@@ -19,6 +20,7 @@ SRD_FILES: list[tuple[str, type[ModelBase]]] = [
     ("Species.json", Species),
     ("Backgrounds.json", Background),
     ("Subclasses.json", Subclass),
+    ("Resources.json", Resource),
 ]
 
 # JSON fields that reference another model by its key, mapped to the foreign key column and model they resolve to.
