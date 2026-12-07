@@ -93,12 +93,74 @@ class SheetClassLevel(BaseModel):
     levels: int
 
 
+class AbilityStats(BaseModel):
+    score: int
+    modifier: int
+    save: int
+    save_proficient: bool
+
+
+class SkillStats(BaseModel):
+    ability: str
+    bonus: int
+    proficient: bool
+    expertise: bool
+
+
+class SpellcastingStats(BaseModel):
+    class_name: str
+    ability: str
+    save_dc: int
+    attack_bonus: int
+
+
+class PactSlots(BaseModel):
+    level: int
+    count: int
+
+
+class ResourceStats(BaseModel):
+    key: str
+    name: str
+    max: int
+    used: int
+    recharge: str
+
+
+class SenseStats(BaseModel):
+    name: str
+    range: int
+
+
+class ComputedStats(BaseModel):
+    """Values computed from the character's components by services/derived.py. Read-only on the sheet."""
+
+    level: int
+    proficiency_bonus: int
+    abilities: dict[str, AbilityStats]   # Ability value -> stats
+    skills: dict[str, SkillStats]        # Skill value -> stats
+    passive_perception: int
+    initiative: int
+    speed: int
+    armor_class: int
+    max_hp: int
+    hit_dice: dict[int, int]             # Die size -> number of hit dice
+    spellcasting: list[SpellcastingStats]
+    spell_slots: dict[int, int]          # Spell level (1-9) -> slots
+    pact_slots: PactSlots | None
+    resources: list[ResourceStats]
+    proficiencies: dict[str, list[str]]  # "armor", "weapon", "tool", "language" -> names
+    senses: list[SenseStats]
+    resistances: list[str]
+
+
 class CharacterSheet(BaseModel):
     """Everything the character sheet page shows. `fields` are editable; the rest of the top level is display-only,
     except layout, spells, attacks and spell_slots_used, which are edited through SheetPatch."""
 
     id: int
     fields: CharacterFields
+    computed: ComputedStats
 
     player_name: str
     species: str | None

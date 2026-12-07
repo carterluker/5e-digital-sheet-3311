@@ -1,0 +1,241 @@
+[
+    {
+        "class_key": "barbarian",
+        "level": 1,
+        "effects": [
+            {
+                "type": "proficiency",
+                "category": "armor",
+                "value": "Light armor"
+            },
+            {
+                "type": "proficiency",
+                "category": "armor",
+                "value": "Medium armor"
+            },
+            {
+                "type": "proficiency",
+                "category": "armor",
+                "value": "Shields"
+            },
+            {
+                "type": "proficiency",
+                "category": "weapon",
+                "value": "Simple weapons"
+            },
+            {
+                "type": "proficiency",
+                "category": "weapon",
+                "value": "Martial weapons"
+            },
+            {
+                "type": "resource",
+                "resource_key": "rage",
+                "max": 2
+            }
+        ],
+        "feature_keys": [
+            "rage",
+            "barbarian_unarmored_defense"
+        ],
+        "choices": [
+            {
+                "selector_key": "barbarian_skills",
+                "choice_type": "skill",
+                "label": "Choose 2 Barbarian skills",
+                "count": 2,
+                "options": [
+                    "animal_handling",
+                    "athletics",
+                    "intimidation",
+                    "nature",
+                    "perception",
+                    "survival"
+                ]
+            }
+        ]
+    },
+    {
+        "class_key": "barbarian",
+        "level": 2,
+        "feature_keys": [
+            "danger_sense",
+            "reckless_attack"
+        ]
+    },
+    {
+        "class_key": "barbarian",
+        "level": 3,
+        "grants_subclass": true,
+        "effects": [
+            {
+                "type": "resource",
+                "resource_key": "rage",
+                "max": 3
+            }
+        ],
+        "feature_keys": [
+            "primal_knowledge"
+        ],
+        "choices": [
+            {
+                "selector_key": "primal_knowledge",
+                "choice_type": "skill",
+                "label": "Primal Knowledge: choose a Barbarian skill",
+                "count": 1,
+                "options": [
+                    "animal_handling",
+                    "athletics",
+                    "intimidation",
+                    "nature",
+                    "perception",
+                    "survival"
+                ]
+            }
+        ]
+    },
+    {
+        "subclass_key": "path_of_the_berserker",
+        "level": 3,
+        "feature_keys": [
+            "frenzy"
+        ]
+    },
+    {
+        "class_key": "wizard",
+        "level": 1,
+        "effects": [
+            {
+                "type": "proficiency",
+                "category": "weapon",
+                "value": "Simple weapons"
+            }
+        ],
+        "feature_keys": [
+            "wizard_spellcasting",
+            "ritual_adept",
+            "arcane_recovery"
+        ],
+        "choices": [
+            {
+                "selector_key": "wizard_skills",
+                "choice_type": "skill",
+                "label": "Choose 2 Wizard skills",
+                "count": 2,
+                "options": [
+                    "arcana",
+                    "history",
+                    "insight",
+                    "investigation",
+                    "medicine",
+                    "nature",
+                    "religion"
+                ]
+            },
+            {
+                "selector_key": "wizard_cantrips",
+                "choice_type": "spell",
+                "label": "Choose 3 Wizard cantrips",
+                "count": 3,
+                "spell_list_key": "wizard_spells"
+            },
+            {
+                "selector_key": "wizard_spellbook",
+                "choice_type": "spell",
+                "label": "Choose 6 level 1 spells for your spellbook",
+                "count": 6,
+                "spell_list_key": "wizard_spells"
+            }
+        ]
+    },
+    {
+        "class_key": "wizard",
+        "level": 2,
+        "feature_keys": [
+            "scholar"
+        ],
+        "choices": [
+            {
+                "selector_key": "scholar",
+                "choice_type": "expertise",
+                "label": "Scholar: choose a skill for Expertise",
+                "count": 1,
+                "options": [
+                    "arcana",
+                    "history",
+                    "investigation",
+                    "medicine",
+                    "nature",
+                    "religion"
+                ]
+            }
+        ]
+    },
+    {
+        "class_key": "wizard",
+        "level": 3,
+        "grants_subclass": true
+    },
+    {
+        "subclass_key": "evoker",
+        "level": 3,
+        "feature_keys": [
+            "evocation_savant",
+            "potent_cantrip"
+        ]
+    },
+    {
+        "species_key": "human",
+        "level": 1,
+        "feature_keys": [
+            "resourceful",
+            "skillful",
+            "versatile"
+        ],
+        "choices": [
+            {
+                "selector_key": "skillful",
+                "choice_type": "skill",
+                "label": "Skillful: choose a skill",
+                "count": 1,
+                "options": [
+                    "acrobatics",
+                    "animal_handling",
+                    "arcana",
+                    "athletics",
+                    "deception",
+                    "history",
+                    "insight",
+                    "intimidation",
+                    "investigation",
+                    "medicine",
+                    "nature",
+                    "perception",
+                    "performance",
+                    "persuasion",
+                    "religion",
+                    "sleight_of_hand",
+                    "stealth",
+                    "survival"
+                ]
+            }
+        ]
+    },
+    {
+        "species_key": "dragonborn",
+        "level": 1,
+        "feature_keys": [
+            "darkvision_60",
+            "breath_weapon"
+        ],
+        "choices": [
+            {
+                "selector_key": "draconic_ancestry",
+                "choice_type": "feature",
+                "label": "Choose your Draconic Ancestry",
+                "count": 1,
+                "feature_list_key": "draconic_ancestries"
+            }
+        ]
+    }
+]

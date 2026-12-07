@@ -1,13 +1,17 @@
 import { Panel, ReadOnlyValue } from './Primitives'
 import { useSheet } from '../sheet/SheetContext'
+import { formatBonus, titleCase } from '../constants'
 
+// A multiclass caster has one entry per spellcasting class, shown side by side ("Wizard / Cleric").
 export function SpellcastingInfo() {
+	const casters = useSheet().sheet.computed.spellcasting
+	const join = (values: string[]) => (casters.length > 0 ? values.join(' / ') : undefined)
 	return (
 		<Panel title="Spellcasting">
-			<ReadOnlyValue label="Spellcasting Class" />
-			<ReadOnlyValue label="Spellcasting Ability" />
-			<ReadOnlyValue label="Spell Save DC" />
-			<ReadOnlyValue label="Spell Attack Bonus" />
+			<ReadOnlyValue label="Spellcasting Class" value={join(casters.map((c) => c.class_name))} />
+			<ReadOnlyValue label="Spellcasting Ability" value={join(casters.map((c) => titleCase(c.ability)))} />
+			<ReadOnlyValue label="Spell Save DC" value={join(casters.map((c) => String(c.save_dc)))} />
+			<ReadOnlyValue label="Spell Attack Bonus" value={join(casters.map((c) => formatBonus(c.attack_bonus)))} />
 		</Panel>
 	)
 }
@@ -69,7 +73,7 @@ export function SpellLevel({ level }: { level: number }) {
 	const { sheet, edits } = useSheet()
 	return (
 		<Panel title={`Level ${level} Spells`}>
-			<ReadOnlyValue label="Slots Total" />
+			<ReadOnlyValue label="Slots Total" value={sheet.computed.spell_slots[level] ?? 0} />
 			<label className="field">
 				<span>Slots Expended</span>
 				<input

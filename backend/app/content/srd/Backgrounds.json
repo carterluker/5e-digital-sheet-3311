@@ -4,6 +4,7 @@
         "name": "Soldier",
         "description": "You trained as a fighter in an army, a militia, or a mercenary company.",
         "source": "SRD 5.2",
+        "feat_key": "savage_attacker",
         "ability_options": ["strength", "dexterity", "constitution"],
         "skill_proficiencies": ["athletics", "intimidation"],
         "tool_proficiency": "One kind of Gaming Set",

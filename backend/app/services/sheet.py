@@ -14,6 +14,8 @@ from sqlalchemy import select
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
+from .derived import get_computed_stats
+
 SPELL_SLOT_KEY = "spell_slot_{level}"  # Resource keys seeded from content/srd/Resources.json
 
 
@@ -63,6 +65,7 @@ def get_sheet(character: Character, db: Session) -> CharacterSheet:
         return CharacterSheet(
             id=character.id,
             fields=CharacterFields.model_validate(character),
+            computed=get_computed_stats(character, db),
             player_name=character.user.username,
             species=character.species.name if character.species else None,
             background=character.background.name if character.background else None,

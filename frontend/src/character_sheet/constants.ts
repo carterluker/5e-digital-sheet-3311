@@ -1,12 +1,34 @@
-export const ABILITIES = ['Strength', 'Dexterity', 'Constitution', 'Intelligence', 'Wisdom', 'Charisma']
+// Keys match the backend's Ability and Skill enums (computed.abilities / computed.skills).
+
+export const ABILITIES = [
+	{ key: 'strength', label: 'Strength' },
+	{ key: 'dexterity', label: 'Dexterity' },
+	{ key: 'constitution', label: 'Constitution' },
+	{ key: 'intelligence', label: 'Intelligence' },
+	{ key: 'wisdom', label: 'Wisdom' },
+	{ key: 'charisma', label: 'Charisma' },
+] as const
 
 export const SKILLS = [
-	'Acrobatics (Dex)', 'Animal Handling (Wis)', 'Arcana (Int)', 'Athletics (Str)',
-	'Deception (Cha)', 'History (Int)', 'Insight (Wis)', 'Intimidation (Cha)',
-	'Investigation (Int)', 'Medicine (Wis)', 'Nature (Int)', 'Perception (Wis)',
-	'Performance (Cha)', 'Persuasion (Cha)', 'Religion (Int)', 'Sleight of Hand (Dex)',
-	'Stealth (Dex)', 'Survival (Wis)',
-]
+	{ key: 'acrobatics', label: 'Acrobatics (Dex)' },
+	{ key: 'animal_handling', label: 'Animal Handling (Wis)' },
+	{ key: 'arcana', label: 'Arcana (Int)' },
+	{ key: 'athletics', label: 'Athletics (Str)' },
+	{ key: 'deception', label: 'Deception (Cha)' },
+	{ key: 'history', label: 'History (Int)' },
+	{ key: 'insight', label: 'Insight (Wis)' },
+	{ key: 'intimidation', label: 'Intimidation (Cha)' },
+	{ key: 'investigation', label: 'Investigation (Int)' },
+	{ key: 'medicine', label: 'Medicine (Wis)' },
+	{ key: 'nature', label: 'Nature (Int)' },
+	{ key: 'perception', label: 'Perception (Wis)' },
+	{ key: 'performance', label: 'Performance (Cha)' },
+	{ key: 'persuasion', label: 'Persuasion (Cha)' },
+	{ key: 'religion', label: 'Religion (Int)' },
+	{ key: 'sleight_of_hand', label: 'Sleight of Hand (Dex)' },
+	{ key: 'stealth', label: 'Stealth (Dex)' },
+	{ key: 'survival', label: 'Survival (Wis)' },
+] as const
 
 export const CURRENCIES = [
 	{ label: 'CP', name: 'copper' },
@@ -17,3 +39,13 @@ export const CURRENCIES = [
 ] as const
 
 export const SPELL_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+/** Shows a bonus with its sign: +3, +0, -1. */
+export function formatBonus(bonus: number): string {
+	return bonus >= 0 ? `+${bonus}` : `${bonus}`
+}
+
+/** "strength" -> "Strength" */
+export function titleCase(key: string): string {
+	return key.split('_').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
+}

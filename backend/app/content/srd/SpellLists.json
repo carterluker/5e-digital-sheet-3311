@@ -1,0 +1,12 @@
+[
+    {
+        "key": "wizard_spells",
+        "name": "Wizard Spells",
+        "description": "Spells on the Wizard spell list, including cantrips.",
+        "source": "SRD 5.2",
+        "spell_keys": [
+            "fire_bolt", "ray_of_frost", "light", "mage_hand", "prestidigitation",
+            "magic_missile", "shield", "burning_hands", "detect_magic", "mage_armor", "sleep"
+        ]
+    }
+]

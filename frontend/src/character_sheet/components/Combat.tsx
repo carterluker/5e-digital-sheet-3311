@@ -1,20 +1,23 @@
 import { Panel, NumberField, ReadOnlyValue, TextArea } from './Primitives'
 import { useSheet } from '../sheet/SheetContext'
+import { formatBonus } from '../constants'
 
 export function CombatStats() {
+	const { computed } = useSheet().sheet
 	return (
 		<Panel title="Combat">
-			<ReadOnlyValue label="Armor Class" />
-			<ReadOnlyValue label="Initiative" />
-			<ReadOnlyValue label="Speed" />
+			<ReadOnlyValue label="Armor Class" value={computed.armor_class} />
+			<ReadOnlyValue label="Initiative" value={formatBonus(computed.initiative)} />
+			<ReadOnlyValue label="Speed" value={`${computed.speed} ft.`} />
 		</Panel>
 	)
 }
 
 export function HitPoints() {
+	const { computed } = useSheet().sheet
 	return (
 		<Panel title="Hit Points">
-			<ReadOnlyValue label="Hit Point Maximum" />
+			<ReadOnlyValue label="Hit Point Maximum" value={computed.max_hp} />
 			<NumberField label="Current Hit Points" name="current_hp" />
 			<NumberField label="Temporary Hit Points" name="temp_hp" />
 		</Panel>
@@ -41,9 +44,15 @@ function DeathSaveRow({ label, name }: { label: string; name: 'death_save_succes
 }
 
 export function HitDiceDeathSaves() {
+	const { hit_dice } = useSheet().sheet.computed
+	// e.g. "3d12 + 1d6", largest die first
+	const total = Object.entries(hit_dice)
+		.sort(([a], [b]) => Number(b) - Number(a))
+		.map(([die, count]) => `${count}d${die}`)
+		.join(' + ')
 	return (
 		<Panel title="Hit Dice & Death Saves">
-			<ReadOnlyValue label="Hit Dice Total" />
+			<ReadOnlyValue label="Hit Dice Total" value={total || undefined} />
 			<NumberField label="Hit Dice Spent" name="hit_dice_spent" />
 			<DeathSaveRow label="Successes" name="death_save_successes" />
 			<DeathSaveRow label="Failures" name="death_save_failures" />

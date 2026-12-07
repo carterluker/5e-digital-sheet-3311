@@ -28,6 +28,7 @@
         "spellcasting_ability": "intelligence",
         "caster_type": "full",
         "prepares_spells": true,
+        "spell_list_key": "wizard_spells",
         "subclass_level": 3,
         "multiclass_prerequisites": {"intelligence": 13},
         "starting_equipment": [

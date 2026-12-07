@@ -1,0 +1,22 @@
+[
+    {
+        "key": "savage_attacker",
+        "name": "Savage Attacker",
+        "description": "You've trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon's damage dice twice and use either roll against the target.",
+        "source": "SRD 5.2",
+        "category": "origin"
+    },
+    {
+        "key": "tough",
+        "name": "Tough",
+        "description": "Your Hit Point maximum increases by an amount equal to twice your character level when you gain this feat. Whenever you gain a character level thereafter, your Hit Point maximum increases by an additional 2 Hit Points.",
+        "source": "SRD 5.2",
+        "category": "origin",
+        "effects": [
+            {
+                "type": "hp_per_level",
+                "amount": 2
+            }
+        ]
+    }
+]

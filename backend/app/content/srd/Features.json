@@ -1,0 +1,245 @@
+[
+    {
+        "key": "rage",
+        "name": "Rage",
+        "description": "You can imbue yourself with a primal power called Rage. While raging you have Resistance to Bludgeoning, Piercing and Slashing damage, a bonus to Strength-based damage, and Advantage on Strength checks and saving throws.",
+        "source": "SRD 5.2",
+        "resource_key": "rage"
+    },
+    {
+        "key": "barbarian_unarmored_defense",
+        "name": "Unarmored Defense",
+        "description": "While you aren't wearing any armor, your base Armor Class equals 10 plus your Dexterity and Constitution modifiers. You can use a Shield and still gain this benefit.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "armor_class",
+                "base": 10,
+                "abilities": [
+                    "dexterity",
+                    "constitution"
+                ],
+                "shield_allowed": true
+            }
+        ]
+    },
+    {
+        "key": "danger_sense",
+        "name": "Danger Sense",
+        "description": "You have Advantage on Dexterity saving throws unless you have the Incapacitated condition.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "reckless_attack",
+        "name": "Reckless Attack",
+        "description": "When you make your first attack roll on your turn, you can decide to attack recklessly, giving you Advantage on Strength-based attack rolls but letting attack rolls against you have Advantage until your next turn.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "primal_knowledge",
+        "name": "Primal Knowledge",
+        "description": "You gain proficiency in another skill of your choice from the Barbarian skill list.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "frenzy",
+        "name": "Frenzy",
+        "description": "If you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "wizard_spellcasting",
+        "name": "Spellcasting",
+        "description": "As a student of arcane magic, you have learned to cast spells, using Intelligence as your spellcasting ability and a spellbook to record your spells.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "ritual_adept",
+        "name": "Ritual Adept",
+        "description": "You can cast any spell as a Ritual if that spell has the Ritual tag and the spell is in your spellbook.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "arcane_recovery",
+        "name": "Arcane Recovery",
+        "description": "When you finish a Short Rest, you can choose expended spell slots to recover, with a combined level no more than half your Wizard level (round up), and none of the slots can be level 6 or higher.",
+        "source": "SRD 5.2",
+        "resource_key": "arcane_recovery"
+    },
+    {
+        "key": "scholar",
+        "name": "Scholar",
+        "description": "While studying magic, you also specialized in another field of study. Choose one of the following skills in which you have proficiency: Arcana, History, Investigation, Medicine, Nature, or Religion. You have Expertise in the chosen skill.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "evocation_savant",
+        "name": "Evocation Savant",
+        "description": "Choose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "potent_cantrip",
+        "name": "Potent Cantrip",
+        "description": "Your damaging cantrips affect even creatures that avoid the brunt of the effect.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "resourceful",
+        "name": "Resourceful",
+        "description": "You gain Heroic Inspiration whenever you finish a Long Rest.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "skillful",
+        "name": "Skillful",
+        "description": "You gain proficiency in one skill of your choice.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "versatile",
+        "name": "Versatile",
+        "description": "You gain an Origin feat of your choice.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "darkvision_60",
+        "name": "Darkvision",
+        "description": "You have Darkvision with a range of 60 feet.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "sense",
+                "name": "darkvision",
+                "range": 60
+            }
+        ]
+    },
+    {
+        "key": "breath_weapon",
+        "name": "Breath Weapon",
+        "description": "When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy in a 15-foot Cone or a 30-foot Line, dealing 1d10 damage of your ancestry's type.",
+        "source": "SRD 5.2",
+        "resource_key": "breath_weapon"
+    },
+    {
+        "key": "draconic_ancestry_black",
+        "name": "Draconic Ancestry: Black Dragon",
+        "description": "Your Breath Weapon deals Acid damage, and you have Resistance to Acid damage.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "resistance",
+                "damage_type": "acid"
+            }
+        ]
+    },
+    {
+        "key": "draconic_ancestry_blue",
+        "name": "Draconic Ancestry: Blue Dragon",
+        "description": "Your Breath Weapon deals Lightning damage, and you have Resistance to Lightning damage.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "resistance",
+                "damage_type": "lightning"
+            }
+        ]
+    },
+    {
+        "key": "draconic_ancestry_brass",
+        "name": "Draconic Ancestry: Brass Dragon",
+        "description": "Your Breath Weapon deals Fire damage, and you have Resistance to Fire damage.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "resistance",
+                "damage_type": "fire"
+            }
+        ]
+    },
+    {
+        "key": "draconic_ancestry_bronze",
+        "name": "Draconic Ancestry: Bronze Dragon",
+        "description": "Your Breath Weapon deals Lightning damage, and you have Resistance to Lightning damage.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "resistance",
+                "damage_type": "lightning"
+            }
+        ]
+    },
+    {
+        "key": "draconic_ancestry_copper",
+        "name": "Draconic Ancestry: Copper Dragon",
+        "description": "Your Breath Weapon deals Acid damage, and you have Resistance to Acid damage.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "resistance",
+                "damage_type": "acid"
+            }
+        ]
+    },
+    {
+        "key": "draconic_ancestry_gold",
+        "name": "Draconic Ancestry: Gold Dragon",
+        "description": "Your Breath Weapon deals Fire damage, and you have Resistance to Fire damage.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "resistance",
+                "damage_type": "fire"
+            }
+        ]
+    },
+    {
+        "key": "draconic_ancestry_green",
+        "name": "Draconic Ancestry: Green Dragon",
+        "description": "Your Breath Weapon deals Poison damage, and you have Resistance to Poison damage.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "resistance",
+                "damage_type": "poison"
+            }
+        ]
+    },
+    {
+        "key": "draconic_ancestry_red",
+        "name": "Draconic Ancestry: Red Dragon",
+        "description": "Your Breath Weapon deals Fire damage, and you have Resistance to Fire damage.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "resistance",
+                "damage_type": "fire"
+            }
+        ]
+    },
+    {
+        "key": "draconic_ancestry_silver",
+        "name": "Draconic Ancestry: Silver Dragon",
+        "description": "Your Breath Weapon deals Cold damage, and you have Resistance to Cold damage.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "resistance",
+                "damage_type": "cold"
+            }
+        ]
+    },
+    {
+        "key": "draconic_ancestry_white",
+        "name": "Draconic Ancestry: White Dragon",
+        "description": "Your Breath Weapon deals Cold damage, and you have Resistance to Cold damage.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "resistance",
+                "damage_type": "cold"
+            }
+        ]
+    }
+]

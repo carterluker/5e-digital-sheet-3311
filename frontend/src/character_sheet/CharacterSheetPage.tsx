@@ -6,14 +6,14 @@ import 'react-grid-layout/css/styles.css'
 import './character_sheet.css'
 
 import { defaultLayout } from './layout'
-import { ABILITIES, SKILLS, SPELL_LEVELS } from './constants'
+import { SPELL_LEVELS } from './constants'
 
 import { SheetContext, type SpellOption } from './sheet/SheetContext'
 import { useCharacterSheet } from './sheet/useCharacterSheet'
 import type { SaveStatus } from './sheet/useAutosave'
 import { useModelList } from '../character_creation/useModelList'
 
-import { AbilityScores, Bonuses, ProficiencyList } from './components/Abilities'
+import { AbilityScores, Bonuses, SavingThrows, Skills } from './components/Abilities'
 import { CombatStats, HitPoints, HitDiceDeathSaves, Attacks } from './components/Combat'
 import { CharacterInfo, CharacterDetails, Personality, Appearance, Backstory, AlliesOrganizations } from './components/Roleplay'
 import { FeaturesTraits, AdditionalFeatures, OtherProficiencies } from './components/Features'
@@ -60,8 +60,8 @@ function CharacterSheetPage() {
 						<div key="character-info"><CharacterInfo /></div>
 						<div key="ability-scores"><AbilityScores /></div>
 						<div key="bonuses"><Bonuses /></div>
-						<div key="saving-throws"><ProficiencyList title="Saving Throws" items={ABILITIES} /></div>
-						<div key="skills"><ProficiencyList title="Skills" items={SKILLS} /></div>
+						<div key="saving-throws"><SavingThrows /></div>
+						<div key="skills"><Skills /></div>
 						<div key="combat-stats"><CombatStats /></div>
 						<div key="hit-points"><HitPoints /></div>
 						<div key="hit-dice-death-saves"><HitDiceDeathSaves /></div>

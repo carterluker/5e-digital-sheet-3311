@@ -46,10 +46,19 @@ Every content model shares `key`, `name`, `description` and `source` ([ContentMi
 
 | File | Model | Required fields | Optional fields (default) |
 |---|---|---|---|
-| `CharacterClasses.json` | [CharacterClass](../models/CharacterClass.py) | `hit_die` (6, 8, 10 or 12) | `primary_abilities` and `saving_throws` (`[]`), `spellcasting_ability` (`null`), `caster_type` (`"none"`), `prepares_spells` (`false`), `subclass_level` (`3`), `multiclass_prerequisites` (`{}`), `starting_equipment` (`[]`) |
+| `Resources.json` | [Resource](../models/Resource.py) | none | `recharge` (`"long_rest"`), `max_formula` (`null`, see [Resource maximums](#resource-maximums)) |
+| `Spells.json` | [Spell](../models/Spell.py) | `level` (0 = cantrip), `school`, `casting_time`, `range`, `duration` | `ritual`, `area`, `components`, `concentration`, `attack_type`, `save_ability`, `damage`, `higher_levels`, `scaling` |
+| `SpellLists.json` | [SpellList](../models/SpellList.py) | none | `spell_keys` (`[]`) |
+| `Features.json` | [Feature](../models/Feature.py) | none | `effects` (`[]`), `resource_key` (a resource the feature uses, which the character then has) |
+| `FeatureLists.json` | [FeatureList](../models/FeatureList.py) | none | `feature_keys` (`[]`) |
+| `Feats.json` | [Feat](../models/Feat.py) | `category` | `prerequisites` (`{}`), `repeatable` (`false`), `effects` (`[]`) |
+| `CharacterClasses.json` | [CharacterClass](../models/CharacterClass.py) | `hit_die` (6, 8, 10 or 12) | `primary_abilities` and `saving_throws` (`[]`), `spellcasting_ability` (`null`), `caster_type` (`"none"`), `prepares_spells` (`false`), `spell_list_key`, `subclass_level` (`3`), `multiclass_prerequisites` (`{}`), `starting_equipment` (`[]`) |
 | `Species.json` | [Species](../models/Species.py) | `size` | `speed` (`30`), `creature_type` (`"Humanoid"`) |
 | `Backgrounds.json` | [Background](../models/Background.py) | none | `ability_options` (3 abilities), `feat_key`, `skill_proficiencies`, `tool_proficiency`, `equipment` |
 | `Subclasses.json` | [Subclass](../models/Subclass.py) | `class_key` | none |
+| `Progressions.json` | [Progression](../models/Progression.py) | see [Progressions](#progressions) | |
+
+Lists of abilities or skills (`saving_throws`, `primary_abilities`, `ability_options`, `skill_proficiencies`) must use values from [Enums.py](../models/Enums.py); anything else stops loading.
 
 ## References between content
 
@@ -58,21 +67,74 @@ A field ending in `_key` is resolved to the referenced row's id when the file lo
 | JSON field | Becomes column | Looks up |
 |---|---|---|
 | `class_key` | `class_id` | `CharacterClass` |
+| `subclass_key` | `subclass_id` | `Subclass` |
+| `species_key` | `species_id` | `Species` |
 | `feat_key` | `feat_id` | `Feat` |
+| `resource_key` | `resource_id` | `Resource` |
+| `spell_list_key` | `spell_list_id` | `SpellList` |
+| `feature_list_key` | `feature_list_id` | `FeatureList` |
 
-To support a new reference, for example `spell_list_key` → `spell_list_id`, add one line to `KEY_REFERENCES` in [services/content.py](../services/content.py).
+A field ending in `_keys` lists several entries and replaces the whole relationship:
 
-> **Note:** `Feat` is not loaded from a file yet. A `feat_key` in `Backgrounds.json` fails unless that feat already exists in the database.
+| JSON field | Sets | Looks up |
+|---|---|---|
+| `spell_keys` | `SpellList.spells` | `Spell` |
+| `feature_keys` | `FeatureList.features`, `Progression.features` | `Feature` |
+
+To support a new reference, add one line to `KEY_REFERENCES` (or `KEY_LIST_REFERENCES`) in [services/content.py](../services/content.py).
 
 ## Adding a new content file
 
-Use this for a model that has a `key` (it inherits `ContentMixin`), such as `Feat`, `Spell`, `SpellList`, `Feature` or `Resource`.
+Use this for a model that has a `key` (it inherits `ContentMixin`).
 
 1. Create `content/srd/<Name>.json` containing a JSON list. An empty file is allowed.
 2. Register it in `SRD_FILES` in [services/content.py](../services/content.py). **Order matters:** put it after every file it references and before every file that references it. For example, `Feats.json` must come before `Backgrounds.json`.
 3. Add any new `*_key` fields to `KEY_REFERENCES`.
 
-**Not supported yet:** `Progression`, `ProgressionChoice`, `ProgressionFeature`, `SpellListEntry` and `FeatureListEntry`. These have no `key` and link several tables together, so they need custom loading code.
+## Progressions
+
+`Progressions.json` says what a class, subclass or species grants at each level. It loads last, after every other file. Each entry has:
+
+- **Owner and level:** exactly one of `class_key`, `subclass_key` or `species_key`, and a `level` (1-20). An entry is matched on its owner and level.
+- `effects`: automatic grants (see [Effects](#effects)).
+- `feature_keys`: features granted at this level. Their effects apply too.
+- `allow_improvement`, `grants_subclass` (`false`).
+- `choices`: what the player picks at this level. A choice is matched on its `selector_key`:
+
+  | Field | Notes |
+  |---|---|
+  | `selector_key` | Required, stable identifier, e.g. `"barbarian_skills"` |
+  | `choice_type` | `skill`, `expertise`, `ability`, `spell` or `feature` |
+  | `label` | Shown to the player |
+  | `count`, `replace_count` | Defaults `1` and `0` |
+  | `options` | Required for `skill`, `expertise` (skill values) and `ability` (ability values) |
+  | `spell_list_key` / `feature_list_key` | Required for `spell` / `feature` |
+
+Species progressions apply up to the character's total level; class and subclass progressions up to the levels taken in that class.
+
+> **Limitation:** a class's level 1 proficiencies (armor, weapons) apply whether it is the starting class or a multiclass. Saving throws already come only from the starting class.
+
+## Effects
+
+`effects` on progressions, features and feats is a list of objects; `type` picks the kind. They are validated when loading ([schemas/Effects.py](../schemas/Effects.py)), and [services/derived.py](../services/derived.py) turns them into the sheet's computed values.
+
+| type | Fields | Example |
+|---|---|---|
+| `proficiency` | `category` (`saving_throw`, `skill`, `armor`, `weapon`, `tool`, `language`), `value` | `{"type": "proficiency", "category": "armor", "value": "Shields"}` |
+| `expertise` | `skill` | Scholar |
+| `ability_bonus` | `ability`, `amount`, `max` (default 20) | Ability Score Improvement |
+| `speed_bonus` | `amount` | Fast Movement |
+| `hp_per_level` | `amount` | Tough |
+| `armor_class` | `base`, `abilities`, `shield_allowed` | `{"type": "armor_class", "base": 10, "abilities": ["dexterity", "constitution"]}` |
+| `resource` | `resource_key`, `max` (omit to use the resource's `max_formula`) | Rage: `max` 2 at level 1, 3 at level 3. The highest level wins. |
+| `sense` | `name`, `range` | Darkvision 60 |
+| `resistance` | `damage_type` | Draconic ancestry |
+
+A player's choices become effects too: a skill choice grants `proficiency`, an expertise choice `expertise`, an ability choice `ability_bonus` +1, and a feature choice that feature's effects.
+
+## Resource maximums
+
+A resource's maximum comes from a `resource` effect's `max`, or else from its `max_formula`: an integer, `proficiency_bonus`, `level`, `<ability>_modifier` or `<class_key>_level`, with a minimum of 1. Anything else stops loading.
 
 ## Exposing content through the API
 
