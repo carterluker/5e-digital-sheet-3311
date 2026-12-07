@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 
 from .ModelBase import ModelBase
 
-from sqlalchemy import DateTime, ForeignKey, String
+from sqlalchemy import DateTime, ForeignKey, String, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -11,10 +11,12 @@ from .User import User
 
 if TYPE_CHECKING:
     from .Background import Background
+    from .CharacterAttack import CharacterAttack
     from .CharacterClassLevel import CharacterClassLevel
     from .CharacterFeat import CharacterFeat
     from .CharacterResourceState import CharacterResourceState
     from .CharacterSelection import CharacterSelection
+    from .CharacterSpell import CharacterSpell
     from .Species import Species
 
 
@@ -49,6 +51,43 @@ class Character(ModelBase):
     temp_hp: Mapped[int] = mapped_column(default=0)
     hit_dice_spent: Mapped[int] = mapped_column(default=0)
     heroic_inspiration: Mapped[bool] = mapped_column(default=False)
+    death_save_successes: Mapped[int] = mapped_column(default=0)
+    death_save_failures: Mapped[int] = mapped_column(default=0)
+
+    # Currency
+    copper: Mapped[int] = mapped_column(default=0)
+    silver: Mapped[int] = mapped_column(default=0)
+    electrum: Mapped[int] = mapped_column(default=0)
+    gold: Mapped[int] = mapped_column(default=0)
+    platinum: Mapped[int] = mapped_column(default=0)
+
+    # Physical details
+    age: Mapped[str] = mapped_column(String(50), default="")
+    height: Mapped[str] = mapped_column(String(50), default="")
+    weight: Mapped[str] = mapped_column(String(50), default="")
+    eyes: Mapped[str] = mapped_column(String(50), default="")
+    skin: Mapped[str] = mapped_column(String(50), default="")
+    hair: Mapped[str] = mapped_column(String(50), default="")
+
+    # Free-text sheet sections
+    personality_traits: Mapped[str] = mapped_column(Text, default="")
+    ideals: Mapped[str] = mapped_column(Text, default="")
+    bonds: Mapped[str] = mapped_column(Text, default="")
+    flaws: Mapped[str] = mapped_column(Text, default="")
+    appearance: Mapped[str] = mapped_column(Text, default="")
+    backstory: Mapped[str] = mapped_column(Text, default="")
+    allies_organizations: Mapped[str] = mapped_column(Text, default="")
+    organization_name: Mapped[str] = mapped_column(Text, default="")
+    organization_symbol: Mapped[str] = mapped_column(Text, default="")  # Image URL
+    features_traits: Mapped[str] = mapped_column(Text, default="")
+    additional_features: Mapped[str] = mapped_column(Text, default="")
+    other_proficiencies: Mapped[str] = mapped_column(Text, default="")
+    equipment: Mapped[str] = mapped_column(Text, default="")
+    treasure: Mapped[str] = mapped_column(Text, default="")
+    attacks_notes: Mapped[str] = mapped_column(Text, default="")
+
+    # Sheet grid layout (react-grid-layout items). None = use the frontend's default layout.
+    sheet_layout: Mapped[list | None] = mapped_column(JSONB)
 
     created_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     updated_date: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now, onupdate=_now)
@@ -61,6 +100,10 @@ class Character(ModelBase):
     selections: Mapped[list["CharacterSelection"]] = relationship(back_populates="character", cascade="all, delete-orphan")
     feats: Mapped[list["CharacterFeat"]] = relationship(back_populates="character", cascade="all, delete-orphan")
     resource_states: Mapped[list["CharacterResourceState"]] = relationship(back_populates="character", cascade="all, delete-orphan")
+    spells: Mapped[list["CharacterSpell"]] = relationship(back_populates="character", cascade="all, delete-orphan")
+    attacks: Mapped[list["CharacterAttack"]] = relationship(
+        back_populates="character", cascade="all, delete-orphan", order_by="CharacterAttack.position"
+    )
 
     def __repr__(self) -> str:
         return f"Character(id={self.id}, name={self.name!r})"

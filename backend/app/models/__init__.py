@@ -24,3 +24,5 @@ from .CharacterClassLevel import CharacterClassLevel
 from .CharacterSelection import CharacterSelection
 from .CharacterFeat import CharacterFeat
 from .CharacterResourceState import CharacterResourceState
+from .CharacterSpell import CharacterSpell
+from .CharacterAttack import CharacterAttack

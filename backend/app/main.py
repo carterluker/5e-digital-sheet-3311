@@ -8,6 +8,7 @@ from .models.User import User
 from .models.UserSession import UserSession
 
 from .schemas.Characters import NewCharacter
+from .schemas.Sheet import CharacterSheet, SheetPatch
 from .schemas.Users import UserLogin, NewUser
 
 from .schemas.CharacterModels import (
@@ -19,6 +20,7 @@ from .services.character_models import (
 )
 from .services.characters import create_character, get_user_characters
 from .services.content import load_srd_content
+from .services.sheet import apply_sheet_patch, get_owned_character, get_sheet
 from .services.users import (
     login, logout, create_user, setup_default_user, delete_expired_sessions,
     get_current_session, get_current_user,
@@ -96,6 +98,21 @@ def create_character_endpoint(new_character: NewCharacter, user: User = Depends(
 
     character = create_character(user, new_character, db)
     return {"id": character.id, "name": character.name}
+
+
+@app.get("/api/characters/{character_id}/sheet/", response_model=CharacterSheet, tags=["Characters"])
+def get_sheet_endpoint(character_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Returns everything the character sheet page shows for one of the logged in user's characters."""
+
+    return get_sheet(get_owned_character(character_id, user, db), db)
+
+
+@app.patch("/api/characters/{character_id}/sheet/", status_code=status.HTTP_204_NO_CONTENT, tags=["Characters"])
+def patch_sheet_endpoint(character_id: int, patch: SheetPatch, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Autosave: applies the sections present in the body to one of the logged in user's characters."""
+
+    apply_sheet_patch(get_owned_character(character_id, user, db), patch, db)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 # --- Models ---
 
