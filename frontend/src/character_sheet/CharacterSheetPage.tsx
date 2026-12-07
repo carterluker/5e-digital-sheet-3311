@@ -1,9 +1,10 @@
-import ReactGridLayout, { useContainerWidth } from 'react-grid-layout'
+import { useState } from 'react'
+import ReactGridLayout, { useContainerWidth, type Layout } from 'react-grid-layout'
 import 'react-grid-layout/css/styles.css'
 
 import './character_sheet.css'
 
-import { layout } from './layout'
+import { defaultLayout } from './layout'
 import { ABILITIES, SKILLS, SPELL_LEVELS } from './constants'
 
 import { AbilityScores, Bonuses, ProficiencyList } from './components/Abilities'
@@ -15,16 +16,22 @@ import { SpellcastingInfo, Cantrips, SpellLevel } from './components/Spellcastin
 
 function CharacterSheetPage() {
 	const { width, containerRef } = useContainerWidth()
+	const [layout, setLayout] = useState<Layout>(defaultLayout)
 
 	return (
 		<div ref={containerRef} className="sheet">
+			<div className="sheet-header">
+				<h2>Character Sheet</h2>
+				<button type="button" onClick={() => setLayout(defaultLayout)}>Reset Layout</button>
+			</div>
 			<ReactGridLayout
 				layout={layout}
+				onLayoutChange={setLayout}
 				width={width}
 				gridConfig={{ cols: 12, rowHeight: 30 }}
 				dragConfig={{ handle: '.panel-header' }}
 			>
-				{/* ---------- Page 1 ---------- */}
+				{/* --- Page 1 --- */}
 				<div key="character-info"><CharacterInfo /></div>
 				<div key="ability-scores"><AbilityScores /></div>
 				<div key="bonuses"><Bonuses /></div>
@@ -39,7 +46,7 @@ function CharacterSheetPage() {
 				<div key="proficiencies"><OtherProficiencies /></div>
 				<div key="equipment"><Equipment /></div>
 
-				{/* ---------- Page 2 ---------- */}
+				{/* --- Page 2 ---*/}
 				<div key="appearance-info"><CharacterDetails /></div>
 				<div key="appearance"><Appearance /></div>
 				<div key="allies"><AlliesOrganizations /></div>
@@ -47,7 +54,7 @@ function CharacterSheetPage() {
 				<div key="additional-features"><AdditionalFeatures /></div>
 				<div key="treasure"><Treasure /></div>
 
-				{/* ---------- Page 3 ---------- */}
+				{/* --- Page 3 --- */}
 				<div key="spellcasting-info"><SpellcastingInfo /></div>
 				<div key="cantrips"><Cantrips /></div>
 				{SPELL_LEVELS.map((level) => (

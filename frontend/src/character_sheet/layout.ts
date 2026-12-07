@@ -1,6 +1,8 @@
 import type { Layout } from 'react-grid-layout'
 
-/* Layout Items
+/* Default layout, modeled on the paper 5e character sheet (3 pages stacked).
+
+Layout Items
 - i (string): item ID
 - x : column
 - y : row
@@ -9,7 +11,7 @@ import type { Layout } from 'react-grid-layout'
 Grid is 12 columns. Sheet pages are stacked vertically: page 1 (y 0-28),
 page 2 (y 29-52), page 3 (y 53+).
 */
-export const layout: Layout = [
+export const defaultLayout: Layout = [
 	// ---------- Page 1 ----------
 	{ i: 'character-info', x: 0, y: 0, w: 12, h: 3 },
 	{ i: 'ability-scores', x: 0, y: 3, w: 2, h: 19 },
