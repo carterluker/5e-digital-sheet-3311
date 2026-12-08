@@ -20,8 +20,7 @@ export interface Choice {
 
 export type Selections = Record<number, string[]>  // Choice id -> picked option keys
 
-/** How many picks a choice needs: its count, or fewer when fewer options can be picked. Ability choices may
- * pick the same ability more than once, so they always need their full count. */
+/** Picks a choice needs: its count, or fewer if fewer options are available (ability picks can repeat). */
 export function requiredPicks(choice: Choice): number {
 	if (choice.choice_type === 'ability') {
 		return choice.count

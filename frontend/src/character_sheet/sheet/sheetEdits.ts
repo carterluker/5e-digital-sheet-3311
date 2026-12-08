@@ -5,14 +5,9 @@ import { resolveLayout } from '../layout'
 import type { CharacterSheet, LayoutItem, SheetAttack, SheetFields, SheetItem, SheetPatch } from './types'
 
 /*
-Every save trigger on the character sheet lives in this file.
-
-Each edit computes the next sheet from `sheetRef`, then calls `commit(next, patch)`, which stores it in
-`sheetRef`, shows the change immediately and queues `patch` for autosave (see useAutosave.ts).
-Components never queue saves themselves: they call these.
-
-Amounts are capped here by the rules (current HP at max HP, slots used at slots available, ...), the same way
-the server caps them (backend/app/services/limits.py), so the screen always shows what gets saved.
+Every save trigger on the sheet lives here; components call these and never queue saves themselves.
+Each edit computes the next sheet from `sheetRef` and calls `commit(next, patch)`, which shows it and queues `patch`.
+Amounts are capped as the server caps them (backend/app/services/limits.py), so the screen shows what is saved.
 */
 
 export interface SheetEdits {

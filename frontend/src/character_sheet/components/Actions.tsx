@@ -8,10 +8,7 @@ import { useSheet } from '../sheet/SheetContext'
 import { CountField } from './Primitives'
 import type { Advancement } from '../sheet/types'
 
-/*
-Actions in the sheet header. Each one first waits for pending autosaves (edits.flush), so the server applies it
-to the latest sheet, then shows the sheet the server returns.
-*/
+// Sheet header actions: each waits for pending autosaves (edits.flush), then shows the sheet the server returns.
 
 export function SheetActions({ characterId }: { characterId: string }) {
 	const { sheet, edits } = useSheet()

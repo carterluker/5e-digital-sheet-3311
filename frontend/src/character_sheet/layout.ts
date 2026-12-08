@@ -1,17 +1,9 @@
 import type { Layout } from 'react-grid-layout'
 
-/* Default layout, based on the paper 5e character sheet.
-
-Layout Items
-- i (string): item ID
-- x : column
-- y : row
-- w : width, in columns
-- h : height, in rows
-Grid is 12 columns. Sheet pages are stacked vertically: page 1 (y 0-37),
-page 2 (y 38-60), page 3 (y 61+).
-Keep it compact (no empty rows above an item): react-grid-layout compacts it anyway, and a
-default that changes on load would be autosaved as a user edit.
+/*
+Default layout, based on the paper 5e sheet. Items: i = panel ID, x/y = column/row, w/h = size in columns/rows.
+12 columns; pages stack vertically: page 1 (y 0-37), page 2 (y 38-60), page 3 (y 61+).
+Keep it compact (no empty rows above an item): the grid compacts it on load, which would autosave as a user edit.
 */
 export const defaultLayout: Layout = [
 	// --- Page 1 ---
@@ -53,8 +45,7 @@ export const defaultLayout: Layout = [
 	{ i: 'spells-9', x: 8, y: 84, w: 4, h: 6 },
 ]
 
-/** The saved layout, or the default. Panels added since the layout was saved get their default size, placed
-below everything else, so an old saved layout still shows every panel. */
+/** The saved layout, or the default. Panels missing from it get their default size, placed below the rest. */
 export function resolveLayout(saved: Layout | null): Layout {
 	if (saved === null) {
 		return defaultLayout

@@ -6,13 +6,10 @@ interface ChoicesProps {
 	onChange: (selections: Selections) => void
 }
 
-/**
- * The player's choices (skills, spells, feats, ...), one fieldset each.
- * - A choice of one option is a select; a choice of several is checkboxes, limited to its count.
- * - Ability choices are selects, one per pick, since the same ability can be picked more than once.
- * - Options the player can't take (already proficient or known) are disabled, as are skills and spells picked
- *   in another choice.
- */
+/*
+The player's choices, one fieldset each: a select for one pick, checkboxes for several, one select per ability pick.
+Options already known, or picked in another choice, are disabled.
+*/
 function Choices({ choices, selections, onChange }: ChoicesProps) {
 	function pickedElsewhere(choice: Choice): Set<string> {
 		if (choice.choice_type !== 'skill' && choice.choice_type !== 'spell') {

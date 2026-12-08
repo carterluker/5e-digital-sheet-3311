@@ -37,8 +37,7 @@ export function SpellcastingInfo() {
 	)
 }
 
-// One row per known spell of this level, plus an empty row for adding another (while the limits allow).
-// Only spells on the character's class lists, at levels it has slots for, are offered.
+// One row per known spell, plus an empty row to add one; only class-list spells at castable levels are offered.
 function SpellRows({ level }: { level: number }) {
 	const { sheet, edits, spellOptions } = useSheet()
 

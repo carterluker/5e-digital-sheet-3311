@@ -9,10 +9,7 @@ import { keepOffered, selectionsComplete, type Choice, type Selections } from '.
 
 import { levelUp, loadLevelUpOptions, type LevelUpOptions } from './sheet/api'
 
-/*
-Level up: pick the class to gain a level in, then a subclass and a feat when that level grants them, and make the
-level's choices. The server re-checks everything on submit (backend/app/services/leveling.py).
-*/
+// Level up: pick a class, then any subclass, feat and choices it grants (re-checked in backend/app/services/leveling.py).
 
 function LevelUpPage() {
 	const { id } = useParams()

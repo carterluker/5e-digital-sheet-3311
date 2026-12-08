@@ -8,10 +8,7 @@ interface ModelList<T> {
     items: T[]
 }
 
-/**
- * Fetches a list of character component models (e.g. '/api/model/species/').
- * `items` is null while loading, or when `url` is null (e.g. a dependent selection hasn't been made).
- */
+/** Fetches a list of models (e.g. '/api/model/species/'). `items` is null while loading or when `url` is null. */
 export function useModelList<T>(url: string | null): { items: T[] | null, error: string | null } {
     const { token } = useSession()
     const [loaded, setLoaded] = useState<ModelList<T> | null>(null)

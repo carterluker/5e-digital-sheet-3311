@@ -42,8 +42,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     const [status, setStatus] = useState<SessionStatus>('loading')
     const [username, setUsername] = useState<string | null>(null)
 
-    // Ask the backend who the token belongs to. A rejected token is dropped; other failures
-    // (e.g. the database being down) keep the cookie so the user isn't logged out by an outage.
+    // Ask the backend whose token this is. Only a rejected token is dropped, so an outage doesn't log the user out.
     async function loadUser(sessionToken: string) {
         try {
             const response = await authFetch(sessionToken, '/api/user/me/')

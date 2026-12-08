@@ -26,15 +26,11 @@ export function mergePatches(older: SheetPatch | null, newer: SheetPatch | null)
 	return merged
 }
 
-/**
- * The only code that sends sheet saves. Edits call `queue(patch)`; patches are merged and sent as one PATCH
- * once edits pause for SAVE_DELAY_MS. `flush()` sends right away, and resolves once nothing is left to send
- * (actions such as rests await it, so the server applies them to the latest sheet). Pending changes are also
- * sent when the page is hidden or closed, or the sheet unmounts.
- *
- * Each successful save returns the server's computed values (e.g. AC after equipping armor); `onSaved`
- * receives them.
- */
+/*
+The only code that sends sheet saves. `queue(patch)` merges patches into one PATCH sent once edits pause for
+SAVE_DELAY_MS; `flush()` sends now and resolves once nothing is left. Pending changes are also sent when the page
+is hidden or closed, or the sheet unmounts. `onSaved` receives the computed values (e.g. AC) each save returns.
+*/
 export function useAutosave(characterId: string | undefined, onSaved: (computed: ComputedStats) => void) {
 	const { token } = useSession()
 	const [status, setStatus] = useState<SaveStatus>('saved')
@@ -49,8 +45,7 @@ export function useAutosave(characterId: string | undefined, onSaved: (computed:
 		savedCallback.current = onSaved
 	}, [onSaved])
 
-	// Resolves everyone waiting in flush() once no request is in flight: everything was sent, or a save failed
-	// (the failed patch stays queued for a retry, but the caller shouldn't wait for it).
+	// Resolves flush() waiters once no request is in flight (all sent, or a failed patch left queued for retry).
 	const settle = useCallback(() => {
 		if (!inFlight.current) {
 			const waiters = idleWaiters.current
@@ -75,8 +70,7 @@ export function useAutosave(characterId: string | undefined, onSaved: (computed:
 			settle()
 			return
 		}
-		// One request at a time; whatever is queued meanwhile is sent when it finishes.
-		// A keepalive flush can't wait, since the page may be going away.
+		// One request at a time, except a keepalive flush, which can't wait since the page may be going away.
 		if (inFlight.current && !keepalive) {
 			return
 		}

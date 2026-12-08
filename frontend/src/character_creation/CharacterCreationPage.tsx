@@ -128,9 +128,10 @@ function CharacterCreationPage() {
 
     const bonuses = selectedBackground ? bonusesFor(bonusSelection, selectedBackground.ability_options) : {}
 
-    // Level 1 choices: from the class, subclass, species and background feat, plus those of any feat picked
-    // in a feat choice (such as Skilled's skills), which is why the picked feats are part of the request.
-    // The last loaded choices stay on screen while new ones load.
+    /*
+    Level 1 choices from the class, subclass, species, background and any picked feats (e.g. Skilled's skills).
+    The last loaded choices stay on screen while new ones load.
+    */
     const [lastChoices, setLastChoices] = useState<Choice[]>([])
     const pickedFeats = lastChoices
         .filter((choice) => choice.choice_type === 'feat')
