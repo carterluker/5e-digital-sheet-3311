@@ -23,6 +23,7 @@ class ProficiencyEffect(_Effect):
     type: Literal["proficiency"] = "proficiency"
     category: ProficiencyCategory
     value: str = Field(min_length=1, max_length=100)
+    starting_class_only: bool = False  # In a class's progression: not gained when multiclassing into the class
 
     @model_validator(mode="after")
     def _check_value(self) -> "ProficiencyEffect":
@@ -74,6 +75,14 @@ class ResourceEffect(_Effect):
     max: int | None = Field(default=None, ge=0, le=100)  # None = use the Resource's max_formula
 
 
+class SpellCapacityEffect(_Effect):
+    """How many cantrips and prepared spells a class allows. The highest level's values win for each class."""
+    type: Literal["spell_capacity"] = "spell_capacity"
+    class_key: str = Field(min_length=1, max_length=100)
+    cantrips: int = Field(ge=0, le=50)
+    prepared: int = Field(ge=0, le=100)
+
+
 class SenseEffect(_Effect):
     type: Literal["sense"] = "sense"
     name: str = Field(min_length=1, max_length=50)  # e.g. "darkvision"
@@ -87,7 +96,7 @@ class ResistanceEffect(_Effect):
 
 Effect = Annotated[
     ProficiencyEffect | ExpertiseEffect | AbilityBonusEffect | SpeedBonusEffect | HpPerLevelEffect
-    | ArmorClassEffect | ResourceEffect | SenseEffect | ResistanceEffect,
+    | ArmorClassEffect | ResourceEffect | SpellCapacityEffect | SenseEffect | ResistanceEffect,
     Field(discriminator="type"),
 ]
 

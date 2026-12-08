@@ -1,6 +1,10 @@
-import { Panel, NumberField, ReadOnlyValue, TextArea } from './Primitives'
+import { Panel, CountField, NumberField, ReadOnlyValue, TextArea } from './Primitives'
 import { useSheet } from '../sheet/SheetContext'
-import { formatBonus } from '../constants'
+import { formatBonus, removeAt, replaceAt } from '../constants'
+import type { SheetAttack } from '../sheet/types'
+
+const EMPTY_ATTACK: SheetAttack = { name: '', attack_bonus: '', damage: '' }
+const ATTACK_INPUTS = [['name', 'Name'], ['attack_bonus', 'Atk Bonus'], ['damage', 'Damage/Type']] as const
 
 export function CombatStats() {
 	const { computed } = useSheet().sheet
@@ -9,6 +13,10 @@ export function CombatStats() {
 			<ReadOnlyValue label="Armor Class" value={computed.armor_class} />
 			<ReadOnlyValue label="Initiative" value={formatBonus(computed.initiative)} />
 			<ReadOnlyValue label="Speed" value={`${computed.speed} ft.`} />
+			{computed.armor_untrained && (
+				<p className="warning">Not trained with the equipped armor: Disadvantage on Strength and Dexterity rolls, and no spellcasting.</p>
+			)}
+			{computed.stealth_disadvantage && <p className="note">Armor gives Disadvantage on Stealth checks.</p>}
 		</Panel>
 	)
 }
@@ -18,7 +26,7 @@ export function HitPoints() {
 	return (
 		<Panel title="Hit Points">
 			<ReadOnlyValue label="Hit Point Maximum" value={computed.max_hp} />
-			<NumberField label="Current Hit Points" name="current_hp" />
+			<NumberField label="Current Hit Points" name="current_hp" max={computed.max_hp} />
 			<NumberField label="Temporary Hit Points" name="temp_hp" />
 		</Panel>
 	)
@@ -44,16 +52,23 @@ function DeathSaveRow({ label, name }: { label: string; name: 'death_save_succes
 }
 
 export function HitDiceDeathSaves() {
-	const { hit_dice } = useSheet().sheet.computed
-	// e.g. "3d12 + 1d6", largest die first
-	const total = Object.entries(hit_dice)
-		.sort(([a], [b]) => Number(b) - Number(a))
-		.map(([die, count]) => `${count}d${die}`)
-		.join(' + ')
+	const { sheet, edits } = useSheet()
+	// Largest die first, e.g. d12 then d6
+	const dice = Object.entries(sheet.computed.hit_dice)
+		.map(([die, count]) => [Number(die), count] as const)
+		.sort(([a], [b]) => b - a)
 	return (
 		<Panel title="Hit Dice & Death Saves">
-			<ReadOnlyValue label="Hit Dice Total" value={total || undefined} />
-			<NumberField label="Hit Dice Spent" name="hit_dice_spent" />
+			<ReadOnlyValue label="Hit Dice Total" value={dice.map(([die, count]) => `${count}d${die}`).join(' + ') || undefined} />
+			{dice.map(([die, count]) => (
+				<CountField
+					key={die}
+					label={`d${die} Spent`}
+					value={sheet.hit_dice_spent[die] ?? 0}
+					max={count}
+					onChange={(spent) => edits.setHitDiceSpent(die, spent)}
+				/>
+			))}
 			<DeathSaveRow label="Successes" name="death_save_successes" />
 			<DeathSaveRow label="Failures" name="death_save_failures" />
 		</Panel>
@@ -64,33 +79,30 @@ export function Attacks() {
 	const { sheet, edits } = useSheet()
 	return (
 		<Panel title="Attacks & Spellcasting">
-			{sheet.attacks.map((attack, n) => (
-				<div className="attack-row" key={n}>
-					<input
-						type="text"
-						placeholder="Name"
-						value={attack.name}
-						onChange={(e) => edits.setAttack(n, { ...attack, name: e.target.value })}
-						onBlur={edits.flush}
-					/>
-					<input
-						type="text"
-						placeholder="Atk Bonus"
-						value={attack.attack_bonus}
-						onChange={(e) => edits.setAttack(n, { ...attack, attack_bonus: e.target.value })}
-						onBlur={edits.flush}
-					/>
-					<input
-						type="text"
-						placeholder="Damage/Type"
-						value={attack.damage}
-						onChange={(e) => edits.setAttack(n, { ...attack, damage: e.target.value })}
-						onBlur={edits.flush}
-					/>
-					<button type="button" title="Remove attack" onClick={() => edits.removeAttack(n)}>✕</button>
+			{/* Computed from equipped weapons (Inventory); read-only */}
+			{sheet.computed.attacks.map((attack) => (
+				<div className="attack-row computed" key={attack.name} title={attack.properties.join(', ')}>
+					<span>{attack.name}</span>
+					<span>{formatBonus(attack.attack_bonus)}{!attack.proficient && ' (not proficient)'}</span>
+					<span>{attack.damage}{attack.range && ` · ${attack.range}`}</span>
 				</div>
 			))}
-			<button type="button" onClick={edits.addAttack}>Add attack</button>
+			{sheet.attacks.map((attack, n) => (
+				<div className="attack-row" key={n}>
+					{ATTACK_INPUTS.map(([key, placeholder]) => (
+						<input
+							key={key}
+							type="text"
+							placeholder={placeholder}
+							value={attack[key]}
+							onChange={(e) => edits.setAttacks(replaceAt(sheet.attacks, n, { ...attack, [key]: e.target.value }))}
+							onBlur={edits.flush}
+						/>
+					))}
+					<button type="button" title="Remove attack" onClick={() => edits.setAttacks(removeAt(sheet.attacks, n))}>✕</button>
+				</div>
+			))}
+			<button type="button" onClick={() => edits.setAttacks([...sheet.attacks, EMPTY_ATTACK])}>Add attack</button>
 			<TextArea name="attacks_notes" />
 		</Panel>
 	)

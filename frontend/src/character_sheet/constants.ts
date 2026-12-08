@@ -49,3 +49,13 @@ export function formatBonus(bonus: number): string {
 export function titleCase(key: string): string {
 	return key.split('_').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
 }
+
+// --- List helpers for edits that replace a whole list ---
+
+export function replaceAt<T>(list: readonly T[], index: number, value: T): T[] {
+	return list.map((existing, n) => (n === index ? value : existing))
+}
+
+export function removeAt<T>(list: readonly T[], index: number): T[] {
+	return list.filter((_, n) => n !== index)
+}

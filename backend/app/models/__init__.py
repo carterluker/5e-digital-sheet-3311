@@ -18,6 +18,7 @@ from .SpellList import SpellList
 from .SpellListEntry import SpellListEntry
 from .FeatureList import FeatureList
 from .FeatureListEntry import FeatureListEntry
+from .Item import Item
 
 from .Character import Character
 from .CharacterClassLevel import CharacterClassLevel
@@ -26,3 +27,4 @@ from .CharacterFeat import CharacterFeat
 from .CharacterResourceState import CharacterResourceState
 from .CharacterSpell import CharacterSpell
 from .CharacterAttack import CharacterAttack
+from .CharacterItem import CharacterItem

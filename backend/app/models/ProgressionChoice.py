@@ -18,7 +18,8 @@ class ProgressionChoice(ModelBase):
     """A choice the player makes, e.g. "Choose a Fighting Style". (BG3: Selectors + ProgressionDescriptions)
 
     Belongs to exactly one of a Progression or a Feat. Options come from `spell_list` (SPELL),
-    `feature_list` (FEATURE), or the fixed `options` list (SKILL, EXPERTISE, ABILITY).
+    `feature_list` (FEATURE), or the fixed `options` list: skill values (SKILL, EXPERTISE), ability values
+    (ABILITY), feat categories (FEAT). For SPELL, `options` may list the allowed spell levels, e.g. [0] for cantrips.
     """
     __tablename__ = "progression_choice"
     __table_args__ = (
@@ -38,6 +39,7 @@ class ProgressionChoice(ModelBase):
     replace_count: Mapped[int] = mapped_column(default=0)  # Previously chosen options that may be swapped out
     label: Mapped[str] = mapped_column(String(255))         # Player-facing, e.g. "Choose a Fighting Style"
     selector_key: Mapped[str] = mapped_column(String(100))  # Stable identifier, e.g. "fighting_style"
+    starting_class_only: Mapped[bool] = mapped_column(default=False)  # Not offered when multiclassing into the class
 
     # Relationships
     progression: Mapped["Progression | None"] = relationship(back_populates="choices")

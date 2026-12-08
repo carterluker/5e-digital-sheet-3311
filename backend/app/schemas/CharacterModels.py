@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict
 
-from ..models.Enums import Ability, AttackType, CasterType, FeatCategory, SpellSchool
+from ..models.Enums import Ability, AttackType, CasterType, FeatCategory, ItemCategory, SpellSchool
 
 
 class ContentSchema(BaseModel):
@@ -29,6 +29,17 @@ class CharacterClassSchema(ContentSchema):
 
 class SubclassSchema(ContentSchema):
     class_id: int
+    caster_type: CasterType | None
+    spellcasting_ability: Ability | None
+
+
+class ItemSchema(ContentSchema):
+    category: ItemCategory
+    weight: float
+    cost_cp: int
+    weapon: dict | None
+    armor: dict | None
+    requires_attunement: bool
 
 
 class SpeciesSchema(ContentSchema):

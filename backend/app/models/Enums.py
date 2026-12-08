@@ -47,12 +47,27 @@ class ChoiceType(enum.Enum):
     SKILL = "skill"
     EXPERTISE = "expertise"
     ABILITY = "ability"
+    FEAT = "feat"
 
 
 class Recharge(enum.Enum):
     SHORT_REST = "short_rest"
     LONG_REST = "long_rest"
     NONE = "none"
+
+
+class Advancement(enum.Enum):
+    """How a character levels up: when its XP reaches the next threshold, or whenever the player decides."""
+    XP = "xp"
+    MILESTONE = "milestone"
+
+
+class ItemCategory(enum.Enum):
+    WEAPON = "weapon"
+    ARMOR = "armor"
+    SHIELD = "shield"
+    GEAR = "gear"
+    TOOL = "tool"
 
 
 class FeatCategory(enum.Enum):

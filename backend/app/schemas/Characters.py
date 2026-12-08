@@ -1,6 +1,8 @@
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-from ..models.Enums import Ability
+from ..models.Enums import Ability, Advancement
+
+from .Choices import Selections
 
 # Point buy (2024 rules): every score starts at 8 and may be raised to 15 using a budget of 27 points.
 POINT_BUY_COSTS: dict[int, int] = {8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9}
@@ -17,6 +19,10 @@ class NewCharacter(BaseModel):
     background_id: int
     ability_scores: dict[Ability, int]               # Base scores, bought with point buy
     background_ability_bonuses: dict[Ability, int]   # +2/+1 or +1/+1/+1 among the background's abilities
+    advancement: Advancement = Advancement.XP
+    selections: Selections = Field(default_factory=dict)  # Level 1 choices: choice id -> picked keys
+    class_equipment: str | None = Field(default=None, max_length=5)       # Starting equipment option, e.g. "A"
+    background_equipment: str | None = Field(default=None, max_length=5)
 
     @field_validator("name")
     @classmethod

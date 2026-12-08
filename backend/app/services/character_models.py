@@ -1,30 +1,23 @@
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends
 
 from ..db.db import get_db
 
 from ..models.Background import Background
 from ..models.CharacterClass import CharacterClass
 from ..models.Feat import Feat
+from ..models.Item import Item
 from ..models.Species import Species
 from ..models.Spell import Spell
 from ..models.Subclass import Subclass
 
 from sqlalchemy import select
-from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 
 def _list_models(statement, db: Session) -> list:
     """Executes the given select statement and returns every resulting model."""
 
-    try:
-        return list(db.execute(statement).scalars().all())
-    except OperationalError:
-        # Database is down or timed out: 503
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="The backend database is unavailable."
-        )
+    return list(db.execute(statement).scalars().all())
 
 
 def get_character_classes(db: Session = Depends(get_db)) -> list[CharacterClass]:
@@ -55,6 +48,12 @@ def get_feats(db: Session = Depends(get_db)) -> list[Feat]:
     """Retrieves every Feat, ordered by name."""
 
     return _list_models(select(Feat).order_by(Feat.name), db)
+
+
+def get_items(db: Session = Depends(get_db)) -> list[Item]:
+    """Retrieves every Item, ordered by category and then name."""
+
+    return _list_models(select(Item).order_by(Item.category, Item.name), db)
 
 
 def get_spells(db: Session = Depends(get_db)) -> list[Spell]:

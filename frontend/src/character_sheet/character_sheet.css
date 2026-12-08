@@ -33,3 +33,86 @@
 	justify-content: space-between;
 	margin-bottom: 12px;
 }
+
+/* --- Actions (rests, level up) --- */
+
+.sheet-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.action-error,
+.warning {
+	color: #c0392b;
+}
+
+.rest-dialog {
+	max-width: 360px;
+	border: 1px solid #888;
+	border-radius: 6px;
+}
+
+.rest-dialog form {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.note,
+.empty {
+	font-size: 0.9em;
+	opacity: 0.75;
+}
+
+/* --- Resources and inventory --- */
+
+.resource-row input {
+	width: 5ch;
+}
+
+.inventory {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.inventory th,
+.inventory td {
+	padding: 2px 4px;
+	text-align: left;
+}
+
+.inventory input[type="number"] {
+	width: 5ch;
+}
+
+.carried-weight {
+	margin-top: 6px;
+}
+
+.attack-row.computed {
+	font-style: italic;
+}
+
+/* --- Level up page --- */
+
+.level-up {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 480px;
+	margin: 32px auto;
+	padding: 24px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	box-shadow: var(--shadow);
+	text-align: left;
+	background-color: var(--bg);
+}
+
+.level-up .description {
+	margin: 0;
+	white-space: pre-line;
+}

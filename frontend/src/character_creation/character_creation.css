@@ -75,25 +75,3 @@
     grid-template-columns: 1fr 1fr;
     gap: 12px;
 }
-
-/* Actions */
-
-.form-actions {
-    display: flex;
-    gap: 12px;
-}
-
-.form-actions button[type="submit"] {
-    padding: 8px 12px;
-    border: 1px solid var(--accent);
-    border-radius: 4px;
-    font: inherit;
-    color: var(--text-h);
-    background: var(--accent);
-    cursor: pointer;
-}
-
-.form-actions button[type="submit"]:disabled {
-    opacity: 0.6;
-    cursor: default;
-}

@@ -1,31 +1,38 @@
-from fastapi import Depends, FastAPI, HTTPException, Response, status
+from fastapi import Depends, FastAPI, Query, Request, Response, status
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
+from .errors import RuleError
 from .db.db import SessionLocal, create_tables, get_db
 
 from .models.User import User
 from .models.UserSession import UserSession
 
 from .schemas.Characters import NewCharacter
-from .schemas.Sheet import CharacterSheet, SheetPatch
+from .schemas.Choices import ChoiceSchema, LevelUpOptions, LevelUpRequest, RestRequest
+from .schemas.Sheet import CharacterSheet, ComputedStats, SheetPatch
 from .schemas.Users import UserLogin, NewUser
 
 from .schemas.CharacterModels import (
-    BackgroundSchema, CharacterClassSchema, FeatSchema, SpeciesSchema, SpellSchema, SubclassSchema,
+    BackgroundSchema, CharacterClassSchema, FeatSchema, ItemSchema, SpeciesSchema, SpellSchema, SubclassSchema,
 )
 
 from .services.character_models import (
-    get_backgrounds, get_character_classes, get_feats, get_species, get_spells, get_subclasses,
+    get_backgrounds, get_character_classes, get_feats, get_items, get_species, get_spells, get_subclasses,
 )
-from .services.characters import create_character, get_user_characters
+from .services.characters import create_character, get_creation_choices, get_user_characters
+from .services.leveling import level_up, level_up_options
+from .services.rests import take_rest
 from .services.content import load_srd_content
+from .services.derived import get_computed_stats
 from .services.sheet import apply_sheet_patch, get_owned_character, get_sheet
 from .services.users import (
     login, logout, create_user, setup_default_user, delete_expired_sessions,
     get_current_session, get_current_user,
 )
 
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 app = FastAPI(title="5e Digital Character Sheet")
@@ -36,6 +43,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# --- Errors ---
+# Uncommitted changes need no rollback here: get_db closes the session, which rolls them back.
+
+@app.exception_handler(OperationalError)
+def database_unavailable_handler(request: Request, error: OperationalError):
+    """The database is down or timed out."""
+    return JSONResponse(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, content={"detail": "The backend database is unavailable."})
+
+
+@app.exception_handler(RuleError)
+def rule_error_handler(request: Request, error: RuleError):
+    return JSONResponse(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, content={"detail": str(error)})
 
 # --- App Startup ---
 
@@ -100,6 +120,18 @@ def create_character_endpoint(new_character: NewCharacter, user: User = Depends(
     return {"id": character.id, "name": character.name}
 
 
+@app.get("/api/characters/creation-choices/", response_model=list[ChoiceSchema], tags=["Characters"])
+def creation_choices_endpoint(
+    class_id: int, species_id: int, background_id: int, subclass_id: int | None = None,
+    feat_keys: list[str] = Query(default=[]),
+    user: User = Depends(get_current_user), db: Session = Depends(get_db),
+):
+    """Returns the level 1 choices for a new character with the given class, species, background and subclass.
+    `feat_keys` adds the choices of feats picked in feat choices (e.g. Skilled's skills)."""
+
+    return [ChoiceSchema.model_validate(choice) for choice in get_creation_choices(class_id, species_id, background_id, subclass_id, feat_keys, db)]
+
+
 @app.get("/api/characters/{character_id}/sheet/", response_model=CharacterSheet, tags=["Characters"])
 def get_sheet_endpoint(character_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """Returns everything the character sheet page shows for one of the logged in user's characters."""
@@ -107,12 +139,39 @@ def get_sheet_endpoint(character_id: int, user: User = Depends(get_current_user)
     return get_sheet(get_owned_character(character_id, user, db), db)
 
 
-@app.patch("/api/characters/{character_id}/sheet/", status_code=status.HTTP_204_NO_CONTENT, tags=["Characters"])
+@app.patch("/api/characters/{character_id}/sheet/", response_model=ComputedStats, tags=["Characters"])
 def patch_sheet_endpoint(character_id: int, patch: SheetPatch, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    """Autosave: applies the sections present in the body to one of the logged in user's characters."""
+    """Autosave: applies the sections present in the body to one of the logged in user's characters, and returns
+    the computed values, which may have changed (e.g. AC after equipping armor)."""
 
-    apply_sheet_patch(get_owned_character(character_id, user, db), patch, db)
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
+    character = get_owned_character(character_id, user, db)
+    apply_sheet_patch(character, patch, db)
+    return get_computed_stats(character, db)
+
+
+@app.post("/api/characters/{character_id}/rest/", response_model=CharacterSheet, tags=["Characters"])
+def rest_endpoint(character_id: int, request: RestRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Takes a short or long rest and returns the updated sheet."""
+
+    character = get_owned_character(character_id, user, db)
+    take_rest(character, request, db)
+    return get_sheet(character, db)
+
+
+@app.get("/api/characters/{character_id}/level-up/", response_model=LevelUpOptions, tags=["Characters"])
+def level_up_options_endpoint(character_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Returns whether the character can level up, and the classes, subclasses, feats and choices available."""
+
+    return level_up_options(get_owned_character(character_id, user, db), db)
+
+
+@app.post("/api/characters/{character_id}/level-up/", response_model=CharacterSheet, tags=["Characters"])
+def level_up_endpoint(character_id: int, request: LevelUpRequest, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Gains a level in the given class and returns the updated sheet."""
+
+    character = get_owned_character(character_id, user, db)
+    level_up(character, request, db)
+    return get_sheet(character, db)
 
 # --- Models ---
 
@@ -152,6 +211,13 @@ def list_feats_endpoint(user: User = Depends(get_current_user), db: Session = De
     """Returns every feat."""
 
     return get_feats(db)
+
+
+@app.get("/api/model/item/", response_model=list[ItemSchema], tags=["Model"])
+def list_items_endpoint(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """Returns every item (weapons, armor, shields, gear and tools)."""
+
+    return get_items(db)
 
 
 @app.get("/api/model/spell/", response_model=list[SpellSchema], tags=["Model"])

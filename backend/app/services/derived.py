@@ -5,19 +5,24 @@ turns those facts into ComputedStats without touching the database, so the rules
 """
 
 import math
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
 from ..models.Character import Character
-from ..models.Enums import Ability, CasterType, Recharge, Skill
+from ..models.CharacterClassLevel import CharacterClassLevel
+from ..models.Enums import Ability, CasterType, ChoiceType, Recharge, Skill
 from ..models.Resource import Resource
+from ..models.Spell import Spell
 
 from ..rules.tables import MAX_LEVEL, PACT_SLOTS, SKILL_ABILITIES, SPELL_SLOTS, proficiency_bonus
 from ..schemas.Effects import (
     AbilityBonusEffect, ArmorClassEffect, Effect, ExpertiseEffect, HpPerLevelEffect, ProficiencyEffect,
-    ResistanceEffect, ResourceEffect, SenseEffect, SpeedBonusEffect,
+    ResistanceEffect, ResourceEffect, SenseEffect, SpeedBonusEffect, SpellCapacityEffect,
 )
+from ..schemas.Items import ArmorStats, WeaponStats
 from ..schemas.Sheet import (
-    AbilityStats, ComputedStats, PactSlots, ResourceStats, SenseStats, SkillStats, SpellcastingStats,
+    AbilityStats, ComputedStats, PactSlots, ResourceStats, SenseStats, SkillStats, SpellAccess, SpellcastingStats,
+    WeaponAttack,
 )
 
 from sqlalchemy import select
@@ -26,6 +31,8 @@ from sqlalchemy.orm import Session
 from .effects import collect_effects, ordered_class_levels
 
 DEFAULT_SCORE_CAP = 20
+HEAVY_ARMOR_SPEED_PENALTY = 10
+CARRYING_CAPACITY_PER_STRENGTH = 15
 OTHER_PROFICIENCIES = ("armor", "weapon", "tool", "language")
 
 
@@ -37,7 +44,7 @@ class ClassFacts:
     name: str
     levels: int
     hit_die: int
-    caster_type: CasterType = CasterType.NONE
+    caster_type: CasterType = CasterType.NONE     # The class's, or its subclass's (e.g. a third caster)
     spellcasting_ability: Ability | None = None
 
 
@@ -50,6 +57,16 @@ class ResourceFacts:
     used: int = 0
 
 
+@dataclass(frozen=True)
+class ItemFacts:
+    name: str
+    weight: float = 0
+    quantity: int = 1
+    equipped: bool = False
+    weapon: WeaponStats | None = None
+    armor: ArmorStats | None = None
+
+
 @dataclass
 class CharacterFacts:
     base_scores: dict[Ability, int]
@@ -57,6 +74,43 @@ class CharacterFacts:
     speed: int                           # The species' speed, before bonuses
     effects: list[Effect]
     resources: dict[str, ResourceFacts] = field(default_factory=dict)  # Resources granted by ResourceEffects
+    spell_ids: set[int] = field(default_factory=set)  # Spells the character can know
+    items: list[ItemFacts] = field(default_factory=list)
+
+
+def _class_facts(class_level: CharacterClassLevel) -> ClassFacts:
+    character_class, subclass = class_level.character_class, class_level.subclass
+    caster_type = character_class.caster_type
+    ability = character_class.spellcasting_ability
+    if caster_type == CasterType.NONE and subclass is not None and subclass.caster_type is not None:
+        caster_type, ability = subclass.caster_type, subclass.spellcasting_ability
+    return ClassFacts(
+        key=character_class.key,
+        name=character_class.name,
+        levels=class_level.levels,
+        hit_die=character_class.hit_die,
+        caster_type=caster_type,
+        spellcasting_ability=ability,
+    )
+
+
+def _spell_ids(character: Character, db: Session) -> set[int]:
+    """Spells on the spell lists of the character's spellcasting classes and subclasses, plus spells chosen in
+    SPELL choices."""
+
+    spell_ids: set[int] = set()
+    for class_level in character.class_levels:
+        for owner in (class_level.character_class, class_level.subclass):
+            if owner is not None and owner.spell_list is not None and owner.spellcasting_ability is not None:
+                spell_ids |= {spell.id for spell in owner.spell_list.spells}
+
+    chosen = [
+        key for selection in character.selections if selection.choice.choice_type == ChoiceType.SPELL
+        for key in selection.value
+    ]
+    if chosen:
+        spell_ids |= set(db.execute(select(Spell.id).where(Spell.key.in_(chosen))).scalars())
+    return spell_ids
 
 
 def build_facts(character: Character, db: Session) -> CharacterFacts:
@@ -79,20 +133,22 @@ def build_facts(character: Character, db: Session) -> CharacterFacts:
 
     return CharacterFacts(
         base_scores={ability: getattr(character, ability.value) for ability in Ability},
-        classes=[
-            ClassFacts(
-                key=class_level.character_class.key,
-                name=class_level.character_class.name,
-                levels=class_level.levels,
-                hit_die=class_level.character_class.hit_die,
-                caster_type=class_level.character_class.caster_type,
-                spellcasting_ability=class_level.character_class.spellcasting_ability,
-            )
-            for class_level in ordered_class_levels(character)
-        ],
+        classes=[_class_facts(class_level) for class_level in ordered_class_levels(character)],
         speed=character.species.speed if character.species else 30,
         effects=effects,
         resources=resources,
+        spell_ids=_spell_ids(character, db),
+        items=[
+            ItemFacts(
+                name=character_item.item.name,
+                weight=character_item.item.weight,
+                quantity=character_item.quantity,
+                equipped=character_item.equipped,
+                weapon=WeaponStats.model_validate(character_item.item.weapon) if character_item.item.weapon else None,
+                armor=ArmorStats.model_validate(character_item.item.armor) if character_item.item.armor else None,
+            )
+            for character_item in character.items
+        ],
     )
 
 
@@ -133,23 +189,24 @@ def max_hp(classes: list[ClassFacts], constitution_modifier: int, effects: list[
 
 
 def hit_dice(classes: list[ClassFacts]) -> dict[int, int]:
-    dice: dict[int, int] = {}
+    dice = Counter()
     for class_facts in classes:
-        dice[class_facts.hit_die] = dice.get(class_facts.hit_die, 0) + class_facts.levels
+        dice[class_facts.hit_die] += class_facts.levels
     return dict(sorted(dice.items(), reverse=True))
 
 
 def caster_level(classes: list[ClassFacts]) -> int:
-    """Levels for the Multiclass Spellcaster table: full casters count fully, half casters count half (rounded up).
-    Pact Magic has its own slots and doesn't count."""
+    """Levels for the Multiclass Spellcaster table: full casters count fully, half casters count half (rounded up)
+    and third casters a third (rounded down). Pact Magic has its own slots and doesn't count."""
 
     full = sum(c.levels for c in classes if c.caster_type == CasterType.FULL)
     half = sum(c.levels for c in classes if c.caster_type == CasterType.HALF)
-    return min(MAX_LEVEL, full + math.ceil(half / 2))
+    third = sum(c.levels for c in classes if c.caster_type == CasterType.THIRD)
+    return min(MAX_LEVEL, full + math.ceil(half / 2) + third // 3)
 
 
 def spell_slots(classes: list[ClassFacts]) -> dict[int, int]:
-    return {level: count for level, count in enumerate(SPELL_SLOTS[caster_level(classes)], start=1)}
+    return dict(enumerate(SPELL_SLOTS[caster_level(classes)], start=1))
 
 
 def pact_slots(classes: list[ClassFacts]) -> PactSlots | None:
@@ -160,14 +217,71 @@ def pact_slots(classes: list[ClassFacts]) -> PactSlots | None:
     return PactSlots(level=slot_level, count=count)
 
 
-def armor_class(modifiers: dict[Ability, int], effects: list[Effect]) -> int:
-    """Unarmored: 10 + Dex, or an armor_class effect (such as Unarmored Defense) if it is higher.
-    Armor and shields are added once equipment is tracked."""
+def _equipped(items: list[ItemFacts]) -> tuple[ArmorStats | None, ArmorStats | None]:
+    """The equipped armor and shield, if any."""
 
-    options = [10 + modifiers[Ability.DEXTERITY]]
-    for effect in _of_type(effects, ArmorClassEffect):
-        options.append(effect.base + sum(modifiers[ability] for ability in effect.abilities))
-    return max(options)
+    armor = next((i.armor for i in items if i.equipped and i.armor and i.armor.category != "shield"), None)
+    shield = next((i.armor for i in items if i.equipped and i.armor and i.armor.category == "shield"), None)
+    return armor, shield
+
+
+def armor_class(modifiers: dict[Ability, int], effects: list[Effect], armor: ArmorStats | None = None,
+                shield: ArmorStats | None = None) -> int:
+    """Wearing armor: its base AC + Dex (capped by the armor). Otherwise 10 + Dex, or an armor_class effect such as
+    Unarmored Defense if higher (with a shield, only effects that allow one). A shield adds its bonus."""
+
+    dexterity = modifiers[Ability.DEXTERITY]
+    if armor is not None:
+        total = armor.base_ac + (dexterity if armor.dex_cap is None else min(dexterity, armor.dex_cap))
+    else:
+        options = [10 + dexterity]
+        for effect in _of_type(effects, ArmorClassEffect):
+            if shield is None or effect.shield_allowed:
+                options.append(effect.base + sum(modifiers[ability] for ability in effect.abilities))
+        total = max(options)
+    return total + (shield.base_ac if shield is not None else 0)
+
+
+def spell_access(facts: CharacterFacts, slots: dict[int, int], pact: PactSlots | None) -> SpellAccess:
+    capacities = _of_type(facts.effects, SpellCapacityEffect)
+    max_level = max([level for level, count in slots.items() if count > 0] + [pact.level if pact else 0])
+    return SpellAccess(
+        spell_ids=sorted(facts.spell_ids),
+        max_level=max_level,
+        cantrips_max=sum(c.cantrips for c in capacities) if capacities else None,
+        prepared_max=sum(c.prepared for c in capacities) if capacities else None,
+    )
+
+
+def _signed(value: int) -> str:
+    return f"+ {value}" if value >= 0 else f"- {-value}"
+
+
+def weapon_attacks(items: list[ItemFacts], modifiers: dict[Ability, int], pb: int, weapon_proficiencies: set[str]) -> list[WeaponAttack]:
+    """An attack for each equipped weapon. Melee weapons use Strength and ranged weapons Dexterity; finesse
+    weapons use the higher of the two. Proficiency adds the proficiency bonus to the attack roll."""
+
+    attacks = []
+    for item in items:
+        weapon = item.weapon
+        if not item.equipped or weapon is None:
+            continue
+        if "finesse" in weapon.properties:
+            ability = max((Ability.STRENGTH, Ability.DEXTERITY), key=lambda a: modifiers[a])
+        else:
+            ability = Ability.DEXTERITY if weapon.kind == "ranged" else Ability.STRENGTH
+        modifier_value = modifiers[ability]
+        proficient = (f"{weapon.category.title()} weapons" in weapon_proficiencies) or (item.name in weapon_proficiencies)
+        attacks.append(WeaponAttack(
+            name=item.name,
+            ability=ability.value,
+            attack_bonus=modifier_value + (pb if proficient else 0),
+            damage=f"{weapon.damage} {_signed(modifier_value)} {weapon.damage_type}" if modifier_value else f"{weapon.damage} {weapon.damage_type}",
+            proficient=proficient,
+            properties=list(weapon.properties),
+            range=f"{weapon.range.normal}/{weapon.range.long} ft." if weapon.range else None,
+        ))
+    return attacks
 
 
 def evaluate_formula(formula: str, values: dict[str, int]) -> int:
@@ -205,9 +319,11 @@ def compute_stats(facts: CharacterFacts) -> ComputedStats:
     scores = ability_scores(facts.base_scores, effects)
     modifiers = {ability: modifier(score) for ability, score in scores.items()}
 
-    proficiencies = _of_type(effects, ProficiencyEffect)
-    saves = {Ability(p.value) for p in proficiencies if p.category == "saving_throw"}
-    skills = {Skill(p.value) for p in proficiencies if p.category == "skill"}
+    proficient: dict[str, set[str]] = defaultdict(set)  # Category -> values
+    for proficiency in _of_type(effects, ProficiencyEffect):
+        proficient[proficiency.category].add(proficiency.value)
+    saves = {Ability(value) for value in proficient["saving_throw"]}
+    skills = {Skill(value) for value in proficient["skill"]}
     expertise = {effect.skill for effect in _of_type(effects, ExpertiseEffect)} & skills
 
     skill_stats = {}
@@ -223,6 +339,15 @@ def compute_stats(facts: CharacterFacts) -> ComputedStats:
         **{f"{ability.value}_modifier": value for ability, value in modifiers.items()},
         **{f"{c.key}_level": c.levels for c in facts.classes},
     }
+
+    armor, shield = _equipped(facts.items)
+    armor_untrained = any(worn is not None and worn.proficiency not in proficient["armor"] for worn in (armor, shield))
+    speed = facts.speed + sum(effect.amount for effect in _of_type(effects, SpeedBonusEffect))
+    if armor is not None and armor.strength_requirement and scores[Ability.STRENGTH] < armor.strength_requirement:
+        speed -= HEAVY_ARMOR_SPEED_PENALTY
+
+    slots = spell_slots(facts.classes)
+    pact = pact_slots(facts.classes)
 
     senses: dict[str, int] = {}
     for sense in _of_type(effects, SenseEffect):
@@ -243,8 +368,10 @@ def compute_stats(facts: CharacterFacts) -> ComputedStats:
         skills=skill_stats,
         passive_perception=10 + skill_stats[Skill.PERCEPTION.value].bonus,
         initiative=modifiers[Ability.DEXTERITY],
-        speed=facts.speed + sum(effect.amount for effect in _of_type(effects, SpeedBonusEffect)),
-        armor_class=armor_class(modifiers, effects),
+        speed=max(0, speed),
+        armor_class=armor_class(modifiers, effects, armor, shield),
+        armor_untrained=armor_untrained,
+        stealth_disadvantage=armor is not None and armor.stealth_disadvantage,
         max_hp=max_hp(facts.classes, modifiers[Ability.CONSTITUTION], effects),
         hit_dice=hit_dice(facts.classes),
         spellcasting=[
@@ -256,13 +383,14 @@ def compute_stats(facts: CharacterFacts) -> ComputedStats:
             )
             for c in facts.classes if c.spellcasting_ability is not None
         ],
-        spell_slots=spell_slots(facts.classes),
-        pact_slots=pact_slots(facts.classes),
+        spell_slots=slots,
+        pact_slots=pact,
+        spell_access=spell_access(facts, slots, pact),
+        attacks=weapon_attacks(facts.items, modifiers, pb, proficient["weapon"]),
+        carried_weight=round(sum(item.weight * item.quantity for item in facts.items), 2),
+        carrying_capacity=scores[Ability.STRENGTH] * CARRYING_CAPACITY_PER_STRENGTH,
         resources=resources(facts, formula_values),
-        proficiencies={
-            category: sorted({p.value for p in proficiencies if p.category == category})
-            for category in OTHER_PROFICIENCIES
-        },
+        proficiencies={category: sorted(proficient[category]) for category in OTHER_PROFICIENCIES},
         senses=[SenseStats(name=name, range=distance) for name, distance in sorted(senses.items())],
         resistances=sorted({effect.damage_type for effect in _of_type(effects, ResistanceEffect)}),
     )

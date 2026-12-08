@@ -6,7 +6,7 @@ from app.schemas.Effects import (
     SenseEffect, SpeedBonusEffect,
 )
 from app.services.derived import CharacterFacts, ClassFacts, ResourceFacts, compute_stats, evaluate_formula
-from app.services.effects import merge_resource_effects
+from app.services.effects import merge_latest_effects
 
 BARBARIAN = ClassFacts(key="barbarian", name="Barbarian", levels=3, hit_die=12)
 WIZARD = ClassFacts(
@@ -136,7 +136,7 @@ def test_non_casters_have_no_slots():
 # --- Resources ---
 
 def test_resource_effect_with_highest_level_wins():
-    merged = merge_resource_effects([
+    merged = merge_latest_effects([
         (1, ResourceEffect(resource_key="rage")),          # From the Rage feature: no fixed max
         (1, ResourceEffect(resource_key="rage", max=2)),
         (3, ResourceEffect(resource_key="rage", max=3)),
@@ -164,3 +164,66 @@ def test_formulas_are_at_least_one():
     assert evaluate_formula("2", {}) == 2
     assert evaluate_formula("wizard_level", {"wizard_level": 4}) == 4
     assert evaluate_formula("sorcerer_level", {}) == 1
+
+
+# --- Spell access, third casters, equipment ---
+
+from app.schemas.Effects import SpellCapacityEffect
+from app.schemas.Items import ArmorStats, WeaponStats
+from app.services.derived import ItemFacts
+
+
+def test_spell_access_from_capacity_and_slots():
+    capacity = SpellCapacityEffect(class_key="wizard", cantrips=3, prepared=4)
+    stats = compute_stats(facts(classes=(WIZARD,), effects=[capacity]))
+    assert stats.spell_access.max_level == 1
+    assert (stats.spell_access.cantrips_max, stats.spell_access.prepared_max) == (3, 4)
+    assert compute_stats(facts(classes=(BARBARIAN,))).spell_access.cantrips_max is None
+
+
+def test_third_casters_count_a_third_rounded_down():
+    eldritch_knight = ClassFacts("fighter", "Fighter", 7, 10, CasterType.THIRD, Ability.INTELLIGENCE)
+    stats = compute_stats(facts(classes=(eldritch_knight,)))
+    assert stats.spell_slots[1] == 3 and stats.spell_slots[2] == 0  # caster level 2
+
+
+CHAIN_MAIL = ItemFacts("Chain Mail", 55, 1, True, armor=ArmorStats(category="heavy", base_ac=16, dex_cap=0, strength_requirement=13, stealth_disadvantage=True))
+HIDE = ItemFacts("Hide Armor", 12, 1, True, armor=ArmorStats(category="medium", base_ac=12, dex_cap=2))
+SHIELD = ItemFacts("Shield", 6, 1, True, armor=ArmorStats(category="shield", base_ac=2))
+LONGSWORD = ItemFacts("Longsword", 3, 1, True, weapon=WeaponStats(category="martial", kind="melee", damage="1d8", damage_type="slashing", properties=["versatile"]))
+RAPIER = ItemFacts("Rapier", 2, 1, True, weapon=WeaponStats(category="martial", kind="melee", damage="1d8", damage_type="piercing", properties=["finesse"]))
+DEFENSE = ArmorClassEffect(base=10, abilities=[Ability.DEXTERITY, Ability.CONSTITUTION], shield_allowed=True)
+
+
+def test_armor_replaces_unarmored_defense_and_shield_adds():
+    assert compute_stats(facts(effects=[DEFENSE], scores={**SCORES, Ability.STRENGTH: 13})).armor_class == 14
+    heavy = compute_stats(CharacterFacts(SCORES, [BARBARIAN], 30, [DEFENSE], items=[CHAIN_MAIL, SHIELD]))
+    assert heavy.armor_class == 16 + 2
+    assert heavy.stealth_disadvantage
+    medium = compute_stats(CharacterFacts({**SCORES, Ability.DEXTERITY: 18}, [BARBARIAN], 30, [], items=[HIDE]))
+    assert medium.armor_class == 12 + 2  # Dex +4 capped at +2
+
+
+def test_untrained_armor_and_strength_requirement():
+    weak = {**SCORES, Ability.STRENGTH: 10}
+    stats = compute_stats(CharacterFacts(weak, [WIZARD], 30, [], items=[CHAIN_MAIL]))
+    assert stats.armor_untrained
+    assert stats.speed == 20
+    trained = compute_stats(CharacterFacts(SCORES, [BARBARIAN], 30, [ProficiencyEffect(category="armor", value="Heavy armor")], items=[CHAIN_MAIL]))
+    assert not trained.armor_untrained and trained.speed == 30
+
+
+def test_weapon_attacks():
+    martial = ProficiencyEffect(category="weapon", value="Martial weapons")
+    stats = compute_stats(CharacterFacts({**SCORES, Ability.DEXTERITY: 18}, [BARBARIAN], 30, [martial], items=[LONGSWORD, RAPIER]))
+    longsword, rapier = stats.attacks
+    assert (longsword.ability, longsword.attack_bonus, longsword.damage) == ("strength", 2 + 2, "1d8 + 2 slashing")
+    assert (rapier.ability, rapier.attack_bonus) == ("dexterity", 4 + 2)  # Finesse uses the higher of Str and Dex
+    unproficient = compute_stats(CharacterFacts(SCORES, [WIZARD], 30, [], items=[LONGSWORD])).attacks[0]
+    assert not unproficient.proficient and unproficient.attack_bonus == 2
+
+
+def test_carried_weight():
+    stats = compute_stats(CharacterFacts(SCORES, [BARBARIAN], 30, [], items=[CHAIN_MAIL, ItemFacts("Arrows", 0.05, 20)]))
+    assert stats.carried_weight == 56
+    assert stats.carrying_capacity == 15 * 15

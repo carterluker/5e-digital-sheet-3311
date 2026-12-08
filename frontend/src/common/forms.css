@@ -30,3 +30,52 @@
     text-decoration: none;
     cursor: pointer;
 }
+
+/* Player choices (common/components/Choices.tsx) */
+
+fieldset.choice {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 12px 16px 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.choice-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+}
+
+.choice-count {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.choice-options label.disabled {
+    opacity: 0.5;
+}
+
+/* Form actions */
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.form-actions button[type="submit"] {
+    padding: 8px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font: inherit;
+    color: var(--text-h);
+    background: var(--accent);
+    cursor: pointer;
+}
+
+.form-actions button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: default;
+}

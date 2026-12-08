@@ -15,7 +15,7 @@ from ..models.User import User
 from ..models.UserSession import UserSession
 
 from sqlalchemy import delete, select
-from sqlalchemy.exc import IntegrityError, OperationalError
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -25,14 +25,7 @@ def get_user(username: str, db: Session = Depends(get_db)) -> User | None:
     """Retrieves the record from the User table with the matching username. If no matching user exists, None is returned."""
 
     # Get User record
-    try:
-        users = db.execute(select(User).where(User.username == username)).scalars().all() # Get ORM object
-    except OperationalError:
-        # Database is down or timed out: 503
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="The backend database is unavailable."
-        )
+    users = db.execute(select(User).where(User.username == username)).scalars().all() # Get ORM object
 
     if len(users) >= 2:
         # Something has gone horribly wrong. Usernames must be unique.
@@ -73,13 +66,6 @@ def create_user(username: str, password: str, db: Session = Depends(get_db)) -> 
             status_code=status.HTTP_409_CONFLICT,
             detail="A user already exists with that username."
         )
-    except OperationalError:
-        # Database is down or timed out: 503
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="The backend database is unavailable."
-        )
 
     return user
 
@@ -114,15 +100,7 @@ def update_user_password_hash(username: str, password: str, db: Session = Depend
 
     user.password_hash = PasswordHasher().hash(password)
 
-    try:
-        db.commit()
-    except OperationalError:
-        # Database is down or timed out: 503
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="The backend database is unavailable."
-        )
+    db.commit()
 
 
 def create_user_session(user_id: int, db: Session = Depends(get_db)) -> str:
@@ -147,13 +125,6 @@ def create_user_session(user_id: int, db: Session = Depends(get_db)) -> str:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Could not create a session for that user."
-        )
-    except OperationalError:
-        # Database is down or timed out: 503
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="The backend database is unavailable."
         )
 
     return token
@@ -192,19 +163,11 @@ def get_session(token: str, db: Session = Depends(get_db)) -> UserSession | None
 
     token_hash = hashlib.sha256(token.encode()).hexdigest()
 
-    try:
-        user_session = db.execute(select(UserSession).where(UserSession.token_hash == token_hash)).scalar_one_or_none()
-        if user_session is not None and user_session.expires_date <= datetime.now(timezone.utc):
-            db.delete(user_session)
-            db.commit()
-            return None
-    except OperationalError:
-        # Database is down or timed out: 503
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="The backend database is unavailable."
-        )
+    user_session = db.execute(select(UserSession).where(UserSession.token_hash == token_hash)).scalar_one_or_none()
+    if user_session is not None and user_session.expires_date <= datetime.now(timezone.utc):
+        db.delete(user_session)
+        db.commit()
+        return None
 
     return user_session
 
@@ -235,30 +198,14 @@ def get_current_user(user_session: UserSession = Depends(get_current_session)) -
 def logout(user_session: UserSession, db: Session = Depends(get_db)) -> None:
     """Ends the given session by deleting its UserSession record."""
 
-    try:
-        db.delete(user_session)
-        db.commit()
-    except OperationalError:
-        # Database is down or timed out: 503
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="The backend database is unavailable."
-        )
+    db.delete(user_session)
+    db.commit()
 
 
 def delete_expired_sessions(db: Session) -> int:
     """Deletes every expired UserSession record. Returns the number of sessions deleted."""
 
-    try:
-        result = db.execute(delete(UserSession).where(UserSession.expires_date <= datetime.now(timezone.utc)))
-        db.commit()
-    except OperationalError:
-        # Database is down or timed out: 503
-        db.rollback()
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="The backend database is unavailable."
-        )
+    result = db.execute(delete(UserSession).where(UserSession.expires_date <= datetime.now(timezone.utc)))
+    db.commit()
 
     return result.rowcount

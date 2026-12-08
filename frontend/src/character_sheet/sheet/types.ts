@@ -1,12 +1,14 @@
 // Mirrors backend/app/schemas/Sheet.py.
 
+export type Advancement = 'xp' | 'milestone'
+
 export interface SheetFields {
 	name: string
 	alignment: string | null
 	experience: number
+	advancement: Advancement
 	current_hp: number
 	temp_hp: number
-	hit_dice_spent: number
 	heroic_inspiration: boolean
 	death_save_successes: number
 	death_save_failures: number
@@ -43,7 +45,7 @@ export interface SheetFields {
 
 type FieldNamesOfType<T> = { [K in keyof SheetFields]: SheetFields[K] extends T ? K : never }[keyof SheetFields]
 
-export type TextFieldName = FieldNamesOfType<string | null>
+export type TextFieldName = Exclude<FieldNamesOfType<string | null>, 'advancement'>
 export type NumberFieldName = FieldNamesOfType<number>
 export type BooleanFieldName = FieldNamesOfType<boolean>
 
@@ -64,6 +66,14 @@ export interface SheetAttack {
 	name: string
 	attack_bonus: string
 	damage: string
+}
+
+export interface SheetItem {
+	item_id: number
+	quantity: number
+	equipped: boolean
+	attuned: boolean
+	notes: string
 }
 
 export interface SheetClassLevel {
@@ -93,6 +103,23 @@ export interface SpellcastingStats {
 	attack_bonus: number
 }
 
+export interface SpellAccess {
+	spell_ids: number[]           // Spells the character can know
+	max_level: number             // Highest spell level it has slots for (0 = cantrips only)
+	cantrips_max: number | null   // null = no limit set by the content
+	prepared_max: number | null
+}
+
+export interface WeaponAttack {
+	name: string
+	ability: string
+	attack_bonus: number
+	damage: string
+	proficient: boolean
+	properties: string[]
+	range: string | null
+}
+
 export interface ResourceStats {
 	key: string
 	name: string
@@ -111,11 +138,17 @@ export interface ComputedStats {
 	initiative: number
 	speed: number
 	armor_class: number
+	armor_untrained: boolean
+	stealth_disadvantage: boolean
 	max_hp: number
 	hit_dice: Record<number, number>          // Die size -> count
 	spellcasting: SpellcastingStats[]
 	spell_slots: Record<number, number>       // Spell level -> slots
 	pact_slots: { level: number; count: number } | null
+	spell_access: SpellAccess
+	attacks: WeaponAttack[]
+	carried_weight: number
+	carrying_capacity: number
 	resources: ResourceStats[]
 	proficiencies: Record<string, string[]>   // "armor", "weapon", "tool", "language" -> names
 	senses: { name: string; range: number }[]
@@ -136,7 +169,10 @@ export interface CharacterSheet {
 	layout: LayoutItem[] | null          // null = default layout
 	spells: SheetSpell[]
 	attacks: SheetAttack[]
+	items: SheetItem[]
 	spell_slots_used: Record<number, number>  // Spell level -> slots expended
+	pact_slots_used: number
+	hit_dice_spent: Record<number, number>    // Die size -> dice spent
 }
 
 // Body of PATCH /api/characters/{id}/sheet/. Only the sections present are saved.
@@ -145,5 +181,9 @@ export interface SheetPatch {
 	layout?: LayoutItem[] | null         // null resets to the default layout
 	spells?: SheetSpell[]                // Replaces the whole list
 	attacks?: SheetAttack[]              // Replaces the whole list
+	items?: SheetItem[]                  // Replaces the whole list
 	spell_slots_used?: Record<number, number>
+	pact_slots_used?: number
+	resources_used?: Record<string, number>
+	hit_dice_spent?: Record<number, number>
 }

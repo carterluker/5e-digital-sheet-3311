@@ -5,10 +5,10 @@ import 'react-grid-layout/css/styles.css'
 
 import './character_sheet.css'
 
-import { defaultLayout } from './layout'
+import { resolveLayout } from './layout'
 import { SPELL_LEVELS } from './constants'
 
-import { SheetContext, type SpellOption } from './sheet/SheetContext'
+import { SheetContext, type ItemOption, type SpellOption } from './sheet/SheetContext'
 import { useCharacterSheet } from './sheet/useCharacterSheet'
 import type { SaveStatus } from './sheet/useAutosave'
 import { useModelList } from '../character_creation/useModelList'
@@ -16,8 +16,9 @@ import { useModelList } from '../character_creation/useModelList'
 import { AbilityScores, Bonuses, SavingThrows, Skills } from './components/Abilities'
 import { CombatStats, HitPoints, HitDiceDeathSaves, Attacks } from './components/Combat'
 import { CharacterInfo, CharacterDetails, Personality, Appearance, Backstory, AlliesOrganizations } from './components/Roleplay'
-import { FeaturesTraits, AdditionalFeatures, OtherProficiencies } from './components/Features'
-import { Equipment, Treasure } from './components/Inventory'
+import { FeaturesTraits, AdditionalFeatures, OtherProficiencies, Resources } from './components/Features'
+import { Equipment, Inventory, Treasure } from './components/Inventory'
+import { SheetActions } from './components/Actions'
 import { SpellcastingInfo, Cantrips, SpellLevel } from './components/Spellcasting'
 
 const SAVE_STATUS_TEXT: Record<SaveStatus, string> = {
@@ -32,10 +33,11 @@ function CharacterSheetPage() {
 	const { width, containerRef } = useContainerWidth()
 	const { sheet, error, edits, saveStatus } = useCharacterSheet(id)
 	const { items: spellOptions } = useModelList<SpellOption>('/api/model/spell/')
+	const { items: itemOptions } = useModelList<ItemOption>('/api/model/item/')
 
 	const context = useMemo(
-		() => (sheet ? { sheet, edits, spellOptions } : null),
-		[sheet, edits, spellOptions],
+		() => (sheet ? { sheet, edits, spellOptions, itemOptions } : null),
+		[sheet, edits, spellOptions, itemOptions],
 	)
 
 	return (
@@ -49,8 +51,9 @@ function CharacterSheetPage() {
 						<span className="save-status">{SAVE_STATUS_TEXT[saveStatus]}</span>
 						<button type="button" onClick={edits.resetLayout}>Reset Layout</button>
 					</div>
+					{id && <SheetActions characterId={id} />}
 					<ReactGridLayout
-						layout={context.sheet.layout ?? defaultLayout}
+						layout={resolveLayout(context.sheet.layout)}
 						onLayoutChange={edits.setLayout}
 						width={width}
 						gridConfig={{ cols: 12, rowHeight: 30 }}
@@ -70,6 +73,8 @@ function CharacterSheetPage() {
 						<div key="features-traits"><FeaturesTraits /></div>
 						<div key="proficiencies"><OtherProficiencies /></div>
 						<div key="equipment"><Equipment /></div>
+						<div key="resources"><Resources /></div>
+						<div key="inventory"><Inventory /></div>
 
 						{/* --- Page 2 --- */}
 						<div key="appearance-info"><CharacterDetails /></div>

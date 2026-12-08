@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from typing import TYPE_CHECKING
 
+from .Enums import Advancement
 from .ModelBase import ModelBase
 
 from sqlalchemy import DateTime, ForeignKey, String, Text
@@ -14,6 +15,7 @@ if TYPE_CHECKING:
     from .CharacterAttack import CharacterAttack
     from .CharacterClassLevel import CharacterClassLevel
     from .CharacterFeat import CharacterFeat
+    from .CharacterItem import CharacterItem
     from .CharacterResourceState import CharacterResourceState
     from .CharacterSelection import CharacterSelection
     from .CharacterSpell import CharacterSpell
@@ -47,9 +49,10 @@ class Character(ModelBase):
     background_ability_bonuses: Mapped[dict] = mapped_column(JSONB, default=dict)  # e.g. {"strength": 2, "constitution": 1}
 
     experience: Mapped[int] = mapped_column(default=0)
+    advancement: Mapped[Advancement] = mapped_column(default=Advancement.XP)
     current_hp: Mapped[int] = mapped_column(default=0)
     temp_hp: Mapped[int] = mapped_column(default=0)
-    hit_dice_spent: Mapped[int] = mapped_column(default=0)
+    hit_dice_spent: Mapped[dict] = mapped_column(JSONB, default=dict)  # Die size (as a string) -> dice spent, e.g. {"12": 1}
     heroic_inspiration: Mapped[bool] = mapped_column(default=False)
     death_save_successes: Mapped[int] = mapped_column(default=0)
     death_save_failures: Mapped[int] = mapped_column(default=0)
@@ -104,6 +107,18 @@ class Character(ModelBase):
     attacks: Mapped[list["CharacterAttack"]] = relationship(
         back_populates="character", cascade="all, delete-orphan", order_by="CharacterAttack.position"
     )
+    items: Mapped[list["CharacterItem"]] = relationship(
+        back_populates="character", cascade="all, delete-orphan", order_by="CharacterItem.position"
+    )
+
+    @property
+    def spent_hit_dice(self) -> dict[int, int]:
+        """hit_dice_spent by integer die size (JSONB keys are strings)."""
+        return {int(die): count for die, count in (self.hit_dice_spent or {}).items()}
+
+    @spent_hit_dice.setter
+    def spent_hit_dice(self, spent: dict[int, int]) -> None:
+        self.hit_dice_spent = {str(die): count for die, count in spent.items() if count > 0}
 
     def __repr__(self) -> str:
         return f"Character(id={self.id}, name={self.name!r})"

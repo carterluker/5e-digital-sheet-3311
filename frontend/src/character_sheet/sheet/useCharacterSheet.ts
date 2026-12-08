@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { useSession } from '../../login/SessionContext.tsx'
 
 import { loadSheet } from './api'
 import { createSheetEdits } from './sheetEdits'
-import type { CharacterSheet, SheetPatch } from './types'
+import type { CharacterSheet, ComputedStats, SheetPatch } from './types'
 import { useAutosave } from './useAutosave'
 
 /** Loads a character's sheet once, then keeps it in state. All changes go through the returned `edits`. */
@@ -12,10 +12,17 @@ export function useCharacterSheet(characterId: string | undefined) {
 	const { token } = useSession()
 	const [sheet, setSheet] = useState<CharacterSheet | null>(null)
 	const [error, setError] = useState<string | null>(null)
-	const { queue, flush, status } = useAutosave(characterId)
-
 	// The edits read and write this ref (not just state) so several edits in a row each see the previous one's result.
 	const sheetRef = useRef<CharacterSheet | null>(null)
+
+	// A save returns the computed values (AC, attacks, ...), which can change with what was saved.
+	const onSaved = useCallback((computed: ComputedStats) => {
+		if (sheetRef.current) {
+			sheetRef.current = { ...sheetRef.current, computed }
+			setSheet(sheetRef.current)
+		}
+	}, [])
+	const { queue, flush, status } = useAutosave(characterId, onSaved)
 
 	useEffect(() => {
 		if (!token || !characterId) {

@@ -31,22 +31,37 @@ export function Field({ label, name }: { label: string; name: TextFieldName }) {
 
 export function NumberField({ label, name, max }: { label: string; name: NumberFieldName; max?: number }) {
 	const { sheet, edits } = useSheet()
+	return <CountField label={label} value={sheet.fields[name]} max={max} onChange={(value) => edits.setField(name, value)} />
+}
+
+// --- Count inputs: whole numbers kept between min and max (blank or invalid typing counts as min) ---
+
+interface CountProps {
+	value: number
+	min?: number
+	max?: number
+	onChange: (value: number) => void
+}
+
+export function CountInput({ value, min = 0, max = Infinity, onChange }: CountProps) {
+	const { edits } = useSheet()
+	return (
+		<input
+			type="number"
+			min={min}
+			max={Number.isFinite(max) ? max : undefined}
+			value={value}
+			onChange={(e) => onChange(Math.min(max, Math.max(min, Number.parseInt(e.target.value, 10) || min)))}
+			onBlur={edits.flush}
+		/>
+	)
+}
+
+export function CountField({ label, ...props }: CountProps & { label: ReactNode }) {
 	return (
 		<label className="field">
 			<span>{label}</span>
-			<input
-				type="number"
-				min={0}
-				max={max}
-				value={sheet.fields[name]}
-				onChange={(e) => {
-					const value = e.target.value === '' ? 0 : Number.parseInt(e.target.value, 10)
-					if (Number.isInteger(value) && value >= 0) {
-						edits.setField(name, max === undefined ? value : Math.min(value, max))
-					}
-				}}
-				onBlur={edits.flush}
-			/>
+			<CountInput {...props} />
 		</label>
 	)
 }
