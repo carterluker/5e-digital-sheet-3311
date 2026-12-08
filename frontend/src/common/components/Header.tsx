@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 
 import { useSession } from '../../login/SessionContext.tsx'
 
@@ -13,15 +13,13 @@ function Header() {
 
     return(
         <header>
-            <h1>5.5e Digital Character Sheet</h1>
-            <nav>
-            </nav>
+            <h1><Link to="/">5.5e Digital Character Sheet</Link></h1>
             {status === 'authenticated' && (
-                <p>
-                    Signed in as {username} <button type="button" onClick={handleLogout}>Log out</button>
+                <p className="session">
+                    <span>Signed in as <strong>{username}</strong></span>
+                    <button type="button" onClick={handleLogout}>Log out</button>
                 </p>
             )}
-            <hr></hr>
         </header>
     )
 }

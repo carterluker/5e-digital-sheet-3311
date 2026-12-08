@@ -48,8 +48,8 @@ function CharacterSheetPage() {
 				<SheetContext value={context}>
 					<div className="sheet-header">
 						<h2>{context.sheet.fields.name}</h2>
-						<span className="save-status">{SAVE_STATUS_TEXT[saveStatus]}</span>
-						<button type="button" onClick={edits.resetLayout}>Reset Layout</button>
+						<span className="save-status" data-status={saveStatus}>{SAVE_STATUS_TEXT[saveStatus]}</span>
+						<button type="button" className="secondary" onClick={edits.resetLayout}>Reset Layout</button>
 					</div>
 					{id && <SheetActions characterId={id} />}
 					<ReactGridLayout

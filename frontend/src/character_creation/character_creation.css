@@ -1,14 +1,7 @@
-/* Character Creation Page Styling */
+/* Character Creation Page Styling (the card itself is styled in index.css) */
 
 .character-creation {
-    max-width: 400px;
-    margin: 32px auto;
-    padding: 24px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    box-shadow: var(--shadow);
-    text-align: left;
-    background-color: var(--bg);
+    max-width: 460px;
 }
 
 .character-creation form {
@@ -17,22 +10,11 @@
     gap: 16px;
 }
 
-.character-creation fieldset {
-    margin: 0;
-    padding: 12px 16px 16px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-}
-
-.character-creation legend {
-    padding: 0 4px;
-    color: var(--text-h);
-}
-
 /* Point buy */
 
 .point-buy-remaining {
-    margin-bottom: 8px;
+    margin-bottom: 4px;
+    font-style: italic;
 }
 
 .point-buy-row {
@@ -40,26 +22,50 @@
     grid-template-columns: 1fr auto 2.5ch auto 6ch;
     align-items: center;
     gap: 8px;
-    margin-top: 6px;
+    padding: 2px 0;
+    border-bottom: 1px dotted var(--rule);
+}
+
+.point-buy-ability {
+    font-variant: small-caps;
+    letter-spacing: 0.03em;
 }
 
 .point-buy-score {
+    font-family: var(--heading);
+    font-size: 1.1rem;
+    font-weight: 700;
     text-align: center;
-    color: var(--text-h);
+    color: var(--ink);
 }
 
 .point-buy-row .button {
-    padding: 2px 10px;
-    line-height: 1.2;
+    width: 1.8em;
+    height: 1.8em;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: rgba(255, 250, 236, 0.5);
+    border-color: var(--rule);
+    border-radius: 50%;
+    text-shadow: none;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+}
+
+.point-buy-row .button:hover:not(:disabled) {
+    color: var(--crimson);
+    border-color: var(--crimson);
+    filter: none;
 }
 
 .point-buy-row .button:disabled {
-    opacity: 0.4;
-    cursor: default;
+    opacity: 0.35;
 }
 
 .point-buy-total {
     font-size: 0.85em;
+    text-align: right;
+    color: var(--ink-soft);
 }
 
 /* Background bonuses */
@@ -68,6 +74,13 @@
     display: flex;
     gap: 16px;
     margin-bottom: 8px;
+}
+
+.bonus-modes label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
 }
 
 .bonus-selects {

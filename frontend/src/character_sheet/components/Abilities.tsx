@@ -10,8 +10,9 @@ export function AbilityScores() {
 		<Panel title="Ability Scores">
 			{ABILITIES.map(({ key, label }) => (
 				<div className="ability" key={key}>
-					<ReadOnlyValue label={label} value={abilities[key].score} />
-					<ReadOnlyValue label="Modifier" value={formatBonus(abilities[key].modifier)} />
+					<span className="ability-name">{label}</span>
+					<output className="ability-mod" title="Modifier">{formatBonus(abilities[key].modifier)}</output>
+					<output className="ability-score" title="Score">{abilities[key].score}</output>
 				</div>
 			))}
 		</Panel>

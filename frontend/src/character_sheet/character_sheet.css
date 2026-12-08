@@ -1,99 +1,761 @@
+/* Character sheet: parchment panels laid out on the grid, styled after the printed 5e sheet. */
+
 .sheet {
-	padding: 16px;
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 20px 24px 64px;
+	font-size: 15px;
+	line-height: 1.35;
 }
 
-.panel {
-	box-sizing: border-box;
-	display: flex;
-	flex-direction: column;
-	height: 100%;
-	overflow: hidden;
-	background: #fff;
-	border: 1px solid #888;
-	border-radius: 6px;
+.sheet > p {
+	color: var(--parchment);
+	text-align: center;
+	font-style: italic;
 }
 
-.panel-header {
-	padding: 6px 10px;
-	background: #333;
-	color: #fff;
-	cursor: grab;
-	user-select: none;
-}
-
-.panel-body {
-	flex: 1;
-	padding: 10px;
-	overflow: auto;
-}
+/* --- Sheet header: name, save status, layout reset --- */
 
 .sheet-header {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	margin-bottom: 12px;
+	gap: 16px;
+	margin-bottom: 10px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid rgba(220, 188, 114, 0.35);
 }
 
-/* --- Actions (rests, level up) --- */
+.sheet-header h2 {
+	flex: 1;
+	margin: 0;
+	font-family: var(--display);
+	font-size: 2rem;
+	color: var(--gold-light);
+	text-shadow: 0 2px 0 #000, 0 0 18px rgba(220, 188, 114, 0.3);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* The layout reset sits on the dark table, so it gets the gold outline of the title bar. */
+.sheet-header button.secondary {
+	color: var(--gold-light);
+	background: transparent;
+	border-color: rgba(220, 188, 114, 0.5);
+	box-shadow: none;
+}
+
+.sheet-header button.secondary:hover:not(:disabled) {
+	color: var(--parchment-light);
+	border-color: var(--gold-light);
+}
+
+.save-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.85rem;
+	font-style: italic;
+	color: var(--parchment-dark);
+}
+
+/* Status lamp */
+.save-status::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #7c9a5a;
+	box-shadow: 0 0 6px #7c9a5a;
+}
+
+.save-status[data-status="pending"]::before,
+.save-status[data-status="saving"]::before {
+	background: var(--gold-light);
+	box-shadow: 0 0 6px var(--gold-light);
+}
+
+.save-status[data-status="error"] {
+	color: #f0a38f;
+}
+
+.save-status[data-status="error"]::before {
+	background: var(--crimson-bright);
+	box-shadow: 0 0 6px var(--crimson-bright);
+}
+
+/* --- Actions bar (rests, level up) --- */
 
 .sheet-actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
-	margin-bottom: 12px;
+	margin-bottom: 14px;
+	color: var(--parchment);
 }
 
-.action-error,
-.warning {
-	color: #c0392b;
+.sheet-actions label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-right: auto;
+	font-family: var(--heading);
+	font-size: 0.8rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--gold-light);
 }
 
-.rest-dialog {
-	max-width: 360px;
-	border: 1px solid #888;
-	border-radius: 6px;
+.sheet-actions select {
+	padding: 3px 6px;
+	font-family: var(--body);
+	font-size: 0.95rem;
+	text-transform: none;
+	letter-spacing: normal;
+	background: var(--parchment-light);
 }
 
-.rest-dialog form {
+.sheet-actions .action-error {
+	flex-basis: 100%;
+	color: #f0a38f;
+}
+
+/* --- Grid: drop placeholder, drag and resize --- */
+
+.react-grid-item.react-grid-placeholder {
+	background: rgba(220, 188, 114, 0.14);
+	border: 2px dashed var(--gold-light);
+	border-radius: 4px;
+	opacity: 1;
+}
+
+.react-grid-item > .react-resizable-handle {
+	z-index: 1;
+}
+
+.react-grid-item > .react-resizable-handle::after {
+	right: 6px;
+	bottom: 6px;
+	width: 7px;
+	height: 7px;
+	border-right: 2px solid var(--crimson);
+	border-bottom: 2px solid var(--crimson);
+}
+
+.react-grid-item.react-draggable-dragging > .panel,
+.react-grid-item.resizing > .panel {
+	box-shadow:
+		inset 0 0 24px rgba(120, 80, 30, 0.22),
+		0 22px 36px rgba(0, 0, 0, 0.65);
+}
+
+/* Lift the page slightly off the table while carrying it. */
+.react-grid-item.react-draggable-dragging > .panel {
+	transform: rotate(-0.6deg) scale(1.015);
+}
+
+/* --- Panel: a parchment box with a hairline inner rule --- */
+
+.panel {
+	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
+	height: 100%;
+	padding: 4px;
+	overflow: hidden;
+	color: var(--ink);
+	background: var(--paper);
+	border: 1px solid #8a6a43;
+	border-radius: 4px;
+	outline: 1px solid var(--rule);
+	outline-offset: -4px;
+	box-shadow:
+		inset 0 0 24px rgba(120, 80, 30, 0.22),
+		0 3px 8px rgba(0, 0, 0, 0.45);
+	transition: box-shadow 150ms ease, transform 150ms ease;
+}
+
+/* Title: small caps between two ruled lines. It is also the drag handle. */
+.panel-header {
+	display: flex;
+	align-items: center;
 	gap: 8px;
+	padding: 3px 8px 2px;
+	font-family: var(--heading);
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.16em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--crimson);
+	cursor: grab;
+	user-select: none;
+	border-radius: 2px;
+	transition: background-color 120ms ease;
 }
 
-.note,
-.empty {
-	font-size: 0.9em;
-	opacity: 0.75;
+.panel-header span {
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 
-/* --- Resources and inventory --- */
+.panel-header::before,
+.panel-header::after {
+	content: '';
+	flex: 1;
+	min-width: 8px;
+	height: 1px;
+}
 
-.resource-row input {
+.panel-header::before {
+	background: linear-gradient(90deg, transparent, var(--crimson));
+}
+
+.panel-header::after {
+	background: linear-gradient(90deg, var(--crimson), transparent);
+}
+
+.panel-header:hover {
+	background-color: rgba(125, 29, 23, 0.07);
+}
+
+.panel-header:active {
+	cursor: grabbing;
+}
+
+.panel-body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-height: 0;
+	padding: 3px 8px 5px;
+	overflow: auto;
+}
+
+/* --- Fields: label on the left, inked value on the right --- */
+
+.panel .field {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	min-height: 1.45em;
+}
+
+.panel .field > span:first-child {
+	flex: 1;
+	font-variant: small-caps;
+	letter-spacing: 0.03em;
+	color: var(--ink-soft);
+}
+
+.panel .field output {
+	font-weight: 600;
+	color: var(--ink);
+	text-align: right;
+}
+
+/* Inputs read as handwriting on a printed line, not as boxes. */
+.panel input:not([type="checkbox"]):not([type="radio"]),
+.panel select {
+	min-width: 0;
+	padding: 1px 3px;
+	border: 0;
+	border-bottom: 1px solid var(--rule);
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	font-family: var(--body);
+	font-size: 1em;
+	font-weight: 500;
+	color: var(--ink);
+}
+
+.panel input:not([type="checkbox"]):not([type="radio"]):hover,
+.panel select:hover {
+	border-bottom-color: var(--ink-soft);
+}
+
+.panel input:not([type="checkbox"]):not([type="radio"]):focus,
+.panel select:focus {
+	outline: none;
+	border-bottom-color: var(--crimson);
+	background: rgba(255, 250, 236, 0.55);
+}
+
+.panel select {
+	cursor: pointer;
+}
+
+.panel .field input[type="text"] {
+	flex: 2;
+}
+
+.panel input[type="number"] {
 	width: 5ch;
+	text-align: center;
 }
+
+/* Free text: ruled lines that scroll with the writing */
+.panel .field:has(> textarea) {
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0;
+	min-height: 4.5em;
+}
+
+.panel .field:has(> textarea) > span:first-child {
+	flex: none;
+	font-family: var(--heading);
+	font-variant: normal;
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.panel textarea {
+	--line: 1.5em;
+	flex: 1;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: calc(var(--line) * 2);
+	padding: 0 4px;
+	border: 0;
+	border-radius: 0;
+	font-family: var(--body);
+	font-size: 1em;
+	line-height: var(--line);
+	color: var(--ink);
+	resize: none;
+	box-shadow: none;
+	background:
+		repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), var(--ink-faint) calc(var(--line) - 1px) var(--line));
+	background-attachment: local;
+}
+
+.panel textarea:focus {
+	outline: none;
+	background:
+		repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), rgba(125, 29, 23, 0.3) calc(var(--line) - 1px) var(--line));
+	background-attachment: local;
+}
+
+/* --- Inked circles for proficiency and death saves --- */
+
+.prof-row input[type="checkbox"],
+.death-saves input[type="checkbox"] {
+	appearance: none;
+	flex: none;
+	width: 0.85em;
+	height: 0.85em;
+	border: 1.5px solid var(--ink-soft);
+	border-radius: 50%;
+	background: transparent;
+	opacity: 1;
+}
+
+.prof-row input[type="checkbox"]:checked,
+.death-saves input[type="checkbox"]:checked {
+	border-color: var(--ink);
+	background: radial-gradient(circle, var(--ink) 52%, transparent 58%);
+}
+
+/* Failures fill in blood red. */
+.death-saves + .death-saves input[type="checkbox"]:checked {
+	border-color: var(--crimson);
+	background: radial-gradient(circle, var(--crimson) 52%, transparent 58%);
+}
+
+.death-saves input[type="checkbox"] {
+	width: 1em;
+	height: 1em;
+	cursor: pointer;
+}
+
+/* --- Saving throws and skills --- */
+
+.prof-row {
+	display: grid;
+	grid-template-columns: auto 3ch 1fr;
+	align-items: center;
+	gap: 6px;
+	min-height: 1.4em;
+}
+
+.prof-row output {
+	font-weight: 600;
+	text-align: center;
+	border-bottom: 1px solid var(--rule);
+}
+
+.prof-row:has(:checked) span {
+	font-weight: 600;
+}
+
+/* --- Ability scores: modifier inside a box, score in the oval below --- */
+
+.panel-body:has(> .ability) {
+	justify-content: space-evenly;
+	gap: 18px;
+	padding-bottom: 18px;
+}
+
+.ability {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 4px 4px 14px;
+	border: 1.5px solid var(--ink-soft);
+	border-radius: 10px 10px 40% 40% / 10px 10px 16px 16px;
+	background: rgba(255, 250, 236, 0.35);
+	box-shadow: inset 0 0 0 2px rgba(255, 250, 236, 0.4), inset 0 0 0 3px var(--ink-faint);
+}
+
+.ability-name {
+	font-family: var(--heading);
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--crimson);
+}
+
+.ability-mod {
+	font-family: var(--heading);
+	font-size: 1.75em;
+	font-weight: 700;
+	line-height: 1.15;
+	color: var(--ink);
+}
+
+.ability-score {
+	position: absolute;
+	bottom: -0.8em;
+	min-width: 2.6ch;
+	padding: 0 8px;
+	font-weight: 600;
+	text-align: center;
+	border: 1.5px solid var(--ink-soft);
+	border-radius: 50%;
+	background: var(--parchment-light);
+}
+
+/* --- Stats variant: boxed numbers side by side (AC, initiative, HP) --- */
+
+.panel--stats .panel-body {
+	flex-flow: row wrap;
+	align-content: flex-start;
+	gap: 6px;
+}
+
+.panel--stats .field {
+	flex: 1 1 0;
+	flex-direction: column-reverse;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0;
+	min-width: 4.5em;
+	padding: 2px 4px 3px;
+	border: 1.5px solid var(--ink-soft);
+	border-radius: 6px;
+	background: rgba(255, 250, 236, 0.35);
+	box-shadow: inset 0 0 0 2px rgba(255, 250, 236, 0.4), inset 0 0 0 3px var(--ink-faint);
+}
+
+.panel--stats .field > span:first-child {
+	flex: none;
+	font-family: var(--heading);
+	font-variant: normal;
+	font-size: 0.58rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	line-height: 1.2;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.panel--stats .field output,
+.panel--stats .field input[type="number"] {
+	width: 100%;
+	font-family: var(--heading);
+	font-size: 1.45em;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+}
+
+.panel--stats .field input[type="number"] {
+	border-bottom-style: dashed;
+}
+
+.panel--stats .panel-body > p {
+	flex-basis: 100%;
+	font-size: 0.85em;
+}
+
+/* --- Banner variant: values written over labelled lines (top of the paper sheet) --- */
+
+.panel--banner .panel-body {
+	flex-flow: row wrap;
+	align-content: flex-start;
+	gap: 4px 18px;
+}
+
+.panel--banner .field {
+	flex: 1 1 7rem;
+	flex-direction: column-reverse;
+	align-items: stretch;
+	gap: 0;
+}
+
+.panel--banner .field output,
+.panel--banner .field input:not([type="checkbox"]) {
+	flex: none;
+	width: auto;
+	min-height: 1.35em;
+	padding: 0 2px;
+	font-weight: 600;
+	text-align: left;
+	border-bottom: 1px solid var(--ink-soft);
+}
+
+.panel--banner .field > span:first-child {
+	flex: none;
+	font-family: var(--heading);
+	font-variant: normal;
+	font-size: 0.58rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+/* The name gets a little more weight. */
+.panel--banner .field:first-child input {
+	font-family: var(--heading);
+	font-size: 1.1em;
+	font-weight: 700;
+}
+
+/* --- Death saves --- */
+
+.death-saves {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.death-saves span {
+	flex: 1;
+	font-variant: small-caps;
+	color: var(--ink-soft);
+}
+
+/* --- Attacks --- */
+
+.attack-row {
+	display: grid;
+	grid-template-columns: 1.4fr 0.8fr 1.4fr 1.6em;
+	align-items: baseline;
+	gap: 6px;
+	padding: 2px 0;
+	border-bottom: 1px dotted var(--rule);
+}
+
+.attack-row.computed {
+	font-style: italic;
+}
+
+.attack-row.computed span:first-child {
+	font-weight: 600;
+	font-style: normal;
+}
+
+.attack-row input[type="text"] {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* --- Small in-panel buttons: ink on paper --- */
+
+.panel button {
+	align-self: flex-start;
+	padding: 2px 10px;
+	font-size: 0.68rem;
+	color: var(--ink);
+	background: rgba(255, 250, 236, 0.45);
+	border-color: var(--rule);
+	text-shadow: none;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+}
+
+.panel button:hover:not(:disabled) {
+	color: var(--crimson);
+	border-color: var(--crimson);
+	filter: none;
+}
+
+/* Remove buttons (✕) */
+.panel button[title^="Remove"] {
+	align-self: center;
+	width: 1.6em;
+	height: 1.6em;
+	padding: 0;
+	font-family: var(--body);
+	font-size: 0.85em;
+	color: var(--ink-soft);
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+}
+
+.panel button[title^="Remove"]:hover:not(:disabled) {
+	color: var(--crimson-bright);
+	border-color: transparent;
+	background: rgba(125, 29, 23, 0.08);
+}
+
+/* --- Resources --- */
+
+.resource-row .resource-used {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+	white-space: nowrap;
+	color: var(--ink-soft);
+}
+
+/* --- Inventory --- */
 
 .inventory {
 	width: 100%;
 	border-collapse: collapse;
 }
 
-.inventory th,
+.inventory th {
+	padding: 2px 4px 3px;
+	font-family: var(--heading);
+	font-size: 0.6rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-align: left;
+	text-transform: uppercase;
+	color: var(--crimson);
+	border-bottom: 1.5px solid var(--ink-soft);
+}
+
 .inventory td {
 	padding: 2px 4px;
 	text-align: left;
+	border-bottom: 1px dotted var(--rule);
 }
 
-.inventory input[type="number"] {
-	width: 5ch;
+.inventory tbody tr:hover {
+	background: rgba(125, 29, 23, 0.05);
+}
+
+.inventory td:last-child {
+	width: 1.6em;
+}
+
+.inventory + select {
+	align-self: flex-start;
+	margin-top: 6px;
+	font-style: italic;
 }
 
 .carried-weight {
-	margin-top: 6px;
+	margin-top: auto;
+	padding-top: 6px;
+	font-size: 0.9em;
+	font-style: italic;
+	text-align: right;
+	color: var(--ink-soft);
 }
 
-.attack-row.computed {
+/* --- Spells --- */
+
+.spell-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 1px 0;
+}
+
+.spell-row select {
+	flex: 1;
+}
+
+.spell-row select:has(option[value=""]:checked) {
 	font-style: italic;
+	color: var(--ink-soft);
+}
+
+/* --- Notes, warnings, empty states --- */
+
+.action-error,
+.warning {
+	color: var(--crimson-bright);
+}
+
+.panel .warning {
+	padding: 3px 6px;
+	font-size: 0.85em;
+	border-left: 3px solid var(--crimson);
+	background: rgba(125, 29, 23, 0.07);
+}
+
+.note,
+.empty {
+	font-size: 0.9em;
+	font-style: italic;
+	color: var(--ink-soft);
+}
+
+/* --- Short rest dialog --- */
+
+.rest-dialog {
+	max-width: 380px;
+	padding: 24px 28px;
+	color: var(--ink);
+	background: var(--paper);
+	border: 1px solid #8a6a43;
+	border-radius: 4px;
+	outline: 1px solid var(--rule);
+	outline-offset: -7px;
+	box-shadow: inset 0 0 40px rgba(120, 80, 30, 0.25), var(--shadow);
+}
+
+.rest-dialog::backdrop {
+	background: rgba(15, 8, 3, 0.65);
+	backdrop-filter: blur(2px);
+}
+
+.rest-dialog form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.rest-dialog h3 {
+	margin: 0;
+	text-align: center;
+}
+
+.rest-dialog .field {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.rest-dialog input[type="number"] {
+	width: 6ch;
+	text-align: center;
 }
 
 /* --- Level up page --- */
@@ -102,17 +764,14 @@
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
-	max-width: 480px;
-	margin: 32px auto;
-	padding: 24px;
-	border: 1px solid var(--border);
-	border-radius: 8px;
-	box-shadow: var(--shadow);
-	text-align: left;
-	background-color: var(--bg);
+	max-width: 520px;
 }
 
 .level-up .description {
 	margin: 0;
+	padding: 8px 12px;
+	font-style: italic;
 	white-space: pre-line;
+	border-left: 3px solid var(--gold);
+	background: rgba(255, 250, 236, 0.4);
 }

@@ -18,7 +18,7 @@ export function SpellcastingInfo() {
 	const counts = spellCounts(sheet, spellOptions)
 	const join = (values: string[]) => (casters.length > 0 ? values.join(' / ') : undefined)
 	return (
-		<Panel title="Spellcasting">
+		<Panel title="Spellcasting" variant="banner">
 			<ReadOnlyValue label="Spellcasting Class" value={join(casters.map((c) => c.class_name))} />
 			<ReadOnlyValue label="Spellcasting Ability" value={join(casters.map((c) => titleCase(c.ability)))} />
 			<ReadOnlyValue label="Spell Save DC" value={join(casters.map((c) => String(c.save_dc)))} />

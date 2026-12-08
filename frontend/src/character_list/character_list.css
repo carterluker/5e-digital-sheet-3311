@@ -1,14 +1,12 @@
-/* Character List Page Styling */
+/* Character List Page Styling (the card itself is styled in index.css) */
 
 .characters {
-    max-width: 480px;
-    margin: 32px auto;
-    padding: 24px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    box-shadow: var(--shadow);
-    text-align: left;
-    background-color: var(--bg);
+    max-width: 520px;
+}
+
+.characters > .button {
+    display: flex;
+    margin: 4px 0 18px;
 }
 
 .character-list {
@@ -20,19 +18,45 @@
     gap: 8px;
 }
 
+/* Each character: a small bordered entry, like a name in a ledger */
 .character-list-item a {
-    display: block;
-    padding: 12px 16px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    color: var(--text-h);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    font-family: var(--heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--ink);
     text-decoration: none;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: rgba(255, 250, 236, 0.4);
+    transition: border-color 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+
+.character-list-item a::before {
+    content: '❖';
+    font-size: 0.85em;
+    color: var(--gold);
+}
+
+.character-list-item a::after {
+    content: '›';
+    margin-left: auto;
+    font-size: 1.3em;
+    color: var(--ink-soft);
 }
 
 .character-list-item a:hover {
-    border-color: var(--accent);
+    color: var(--crimson);
+    border-color: var(--crimson);
+    background: rgba(255, 250, 236, 0.75);
+    transform: translateX(2px);
 }
 
-.characters > .button {
-    margin-bottom: 16px;
+.characters > p:not(.form-error) {
+    font-style: italic;
+    color: var(--ink-soft);
 }

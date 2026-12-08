@@ -8,7 +8,7 @@ export function CharacterInfo() {
 		.join(' / ')
 
 	return (
-		<Panel title="Character Info">
+		<Panel title="Character Info" variant="banner">
 			<Field label="Character Name" name="name" />
 			<ReadOnlyValue label="Class & Level" value={classAndLevel || undefined} />
 			<ReadOnlyValue label="Background" value={sheet.background ?? undefined} />
@@ -22,7 +22,7 @@ export function CharacterInfo() {
 
 export function CharacterDetails() {
 	return (
-		<Panel title="Character Details">
+		<Panel title="Character Details" variant="banner">
 			<Field label="Character Name" name="name" />
 			<Field label="Age" name="age" />
 			<Field label="Height" name="height" />

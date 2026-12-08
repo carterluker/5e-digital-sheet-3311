@@ -3,10 +3,13 @@ import type { ReactNode } from 'react'
 import { useSheet } from '../sheet/SheetContext'
 import type { BooleanFieldName, NumberFieldName, TextFieldName } from '../sheet/types'
 
-export function Panel({ title, children }: { title: string; children: ReactNode }) {
+/* variant picks a body layout in character_sheet.css:
+- stats: large boxed numbers side by side (AC, hit points)
+- banner: a row of "value over label" lines, like the top of the paper sheet */
+export function Panel({ title, variant, children }: { title: string; variant?: 'stats' | 'banner'; children: ReactNode }) {
 	return (
-		<div className="panel">
-			<div className="panel-header">{title}</div>
+		<div className={variant ? `panel panel--${variant}` : 'panel'}>
+			<div className="panel-header" title="Drag to move"><span>{title}</span></div>
 			<div className="panel-body">{children}</div>
 		</div>
 	)

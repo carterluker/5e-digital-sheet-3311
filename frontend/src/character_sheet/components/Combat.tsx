@@ -9,7 +9,7 @@ const ATTACK_INPUTS = [['name', 'Name'], ['attack_bonus', 'Atk Bonus'], ['damage
 export function CombatStats() {
 	const { computed } = useSheet().sheet
 	return (
-		<Panel title="Combat">
+		<Panel title="Combat" variant="stats">
 			<ReadOnlyValue label="Armor Class" value={computed.armor_class} />
 			<ReadOnlyValue label="Initiative" value={formatBonus(computed.initiative)} />
 			<ReadOnlyValue label="Speed" value={`${computed.speed} ft.`} />
@@ -24,7 +24,7 @@ export function CombatStats() {
 export function HitPoints() {
 	const { computed } = useSheet().sheet
 	return (
-		<Panel title="Hit Points">
+		<Panel title="Hit Points" variant="stats">
 			<ReadOnlyValue label="Hit Point Maximum" value={computed.max_hp} />
 			<NumberField label="Current Hit Points" name="current_hp" max={computed.max_hp} />
 			<NumberField label="Temporary Hit Points" name="temp_hp" />
