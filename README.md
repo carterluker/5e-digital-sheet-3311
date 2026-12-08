@@ -2,13 +2,31 @@
 
 React (TS) + Vite, FastAPI, PostgreSQL.
 
-## Run
+## Run (development)
 ```
 cp .env.example .env
-docker compose up -d                                  # Postgres
+docker compose up -d db                               # Postgres only
 cd backend && uv run uvicorn app.main:app --reload    # API on :8000
 cd frontend && npm install && npm run dev             # UI on :5173 (proxies /api)
 ```
+
+## Deploy with Docker Compose
+
+Runs Postgres, the API, and nginx (serving the built UI and proxying `/api`) on one host.
+
+```
+cp .env.example .env          # set POSTGRES_PASSWORD, optionally WEB_PORT / DEFAULT_USER
+docker compose up -d --build
+```
+
+Open `http://<host>:8080` (or your `WEB_PORT`). Only the frontend port is published; Postgres is bound to `127.0.0.1`.
+
+- **Default user:** none unless `DEFAULT_USER` is set in `.env`, e.g. `DEFAULT_USER='{"username": "admin", "password": "..."}'`.
+- **Passwords:** `POSTGRES_PASSWORD` is placed in a connection URL, so avoid `@ : / ? #` or URL-encode them. Postgres applies it only when the volume is first created; to change it later use `ALTER USER`, or `docker compose down -v` (deletes all data).
+- **Update:** `git pull && docker compose up -d --build`
+- **Backup:** `docker compose exec db pg_dump -U sheet sheet > backup.sql`
+- **Restore:** `docker compose exec -T db psql -U sheet sheet < backup.sql`
+- **HTTPS:** not included; put a reverse proxy (Caddy, Traefik, etc.) in front of the frontend port.
 
 ## Character Model Overview
 

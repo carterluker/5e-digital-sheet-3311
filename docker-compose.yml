@@ -1,18 +1,39 @@
 services:
   db:
     image: postgres:16
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: sheet
-      POSTGRES_PASSWORD: sheet
-      POSTGRES_DB: sheet
+      POSTGRES_USER: ${POSTGRES_USER:-sheet}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sheet}
+      POSTGRES_DB: ${POSTGRES_DB:-sheet}
     ports:
-      - "5432:5432"
+      # Localhost only: lets a host-run backend reach it during development.
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sheet"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-sheet}:${POSTGRES_PASSWORD:-sheet}@db:5432/${POSTGRES_DB:-sheet}
+      # JSON object {"username": ..., "password": ...}, or null for no default user.
+      DEFAULT_USER: ${DEFAULT_USER:-null}
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${WEB_PORT:-8080}:80"
 
 volumes:
   pgdata:
