@@ -41,6 +41,12 @@ export default function Root() {
 					{/* Placeholder(?) for routes */}
 					<Outlet /> 
 				</main>
+				<footer>
+					Background photo by{' '}
+					<a href="https://www.pexels.com/@jplenio/" target="_blank" rel="noreferrer">Johannes Plenio</a>
+					{' '}on{' '}
+					<a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels</a>
+				</footer>
 			</div>
 		</SessionProvider>
 	)

@@ -144,6 +144,28 @@ header .session strong {
   background-attachment: fixed;
 }
 
+/* --- Footer: image credit, on the same leather as the title bar --- */
+
+footer {
+  padding: 0.5rem 1.5rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--parchment-dark);
+  background:
+    var(--paper-grain),
+    linear-gradient(180deg, var(--leather), var(--leather-light));
+  border-top: 1px solid rgba(180, 138, 60, 0.6);
+}
+
+footer a {
+  color: var(--gold-light);
+}
+
+footer a:hover {
+  color: var(--parchment-light);
+}
+
 /* --- Typography --- */
 
 h1,

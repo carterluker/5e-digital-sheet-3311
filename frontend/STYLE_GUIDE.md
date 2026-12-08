@@ -68,7 +68,7 @@ Older token names (`--text`, `--text-h`, `--bg`, `--border`, `--accent`, `--acce
 | `--paper-stain` | Just the large, soft stain layer |
 | `--shadow` | The drop shadow for floating cards and dialogs |
 
-The textures are SVG noise in data URIs, so there are no image files. `--page-background` is the photo behind the tabletop; it is tinted dark in `.page`.
+The textures are SVG noise in data URIs, so there are no image files. `--page-background` is the photo behind the tabletop; it is tinted dark in `.page`. The photo is by [Johannes Plenio on Pexels](https://www.pexels.com/@jplenio/), and the site footer in [root.tsx](src/root.tsx) credits him. If you change the background image, update that credit too.
 
 ## Patterns
 
