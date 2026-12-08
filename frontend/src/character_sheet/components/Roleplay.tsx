@@ -57,7 +57,6 @@ export function AlliesOrganizations() {
 	return (
 		<Panel title="Allies & Organizations">
 			<Field label="Organization Name" name="organization_name" />
-			<Field label="Symbol (image URL)" name="organization_symbol" />
 			<TextArea name="allies_organizations" />
 		</Panel>
 	)

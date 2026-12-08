@@ -68,7 +68,7 @@ Older token names (`--text`, `--text-h`, `--bg`, `--border`, `--accent`, `--acce
 | `--paper-stain` | Just the large, soft stain layer |
 | `--shadow` | The drop shadow for floating cards and dialogs |
 
-The textures are SVG noise in data URIs, so there are no image files. `--page-background` is the photo behind the tabletop; it is tinted dark in `.page`. The photo is by [Johannes Plenio on Pexels](https://www.pexels.com/@jplenio/), and the site footer in [root.tsx](src/root.tsx) credits him. If you change the background image, update that credit too.
+The textures are SVG noise in data URIs, so there are no image files. `--page-background` is the photo behind the tabletop; `.page` tints and vignettes it (see [Page backdrop vignette](#page-backdrop-vignette)). The photo is by [Johannes Plenio on Pexels](https://www.pexels.com/@jplenio/), and the site footer in [root.tsx](src/root.tsx) credits him. If you change the background image, update that credit too.
 
 ## Patterns
 
@@ -86,6 +86,33 @@ box-shadow: inset 0 0 40px rgba(120, 80, 30, 0.25), var(--shadow);
 ```
 
 For a new page, use `className="card"` and set only `max-width` in the page's stylesheet. The first `h2` in a card gets a centered crimson rule underneath it.
+
+### Page backdrop vignette
+
+`.page` in `index.css` darkens the background photo toward the edges, as if lamplight falls on the middle of the table. This keeps the photo from competing with the cards and keeps the `--gold-light` and `--parchment` text readable wherever it lands. It uses three stacked background layers, listed top first:
+
+```css
+.page {
+  background-color: var(--leather);          /* shows while the photo loads, or if it fails */
+  background-image:
+    /* 1. Vignette: lightly tinted in the middle, almost black at the edges */
+    radial-gradient(ellipse at center, rgba(30, 18, 8, 0.35) 30%, rgba(0, 0, 0, 0.85) 100%),
+    /* 2. Even warm-brown tint over the whole photo */
+    linear-gradient(rgba(40, 24, 10, 0.45), rgba(40, 24, 10, 0.45)),
+    /* 3. The photo */
+    var(--page-background);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;              /* the table stays put while the page scrolls */
+}
+```
+
+- **Why two overlays:** the flat tint (layer 2) sets the overall warmth and darkness. The vignette (layer 1) adds falloff on top of it. Even the center of the vignette is 35% tinted, so the middle of the photo is never at full brightness.
+- **`ellipse at center`** follows the viewport's shape, so the falloff is even on wide and tall screens. With `background-attachment: fixed`, the gradient is sized to the viewport rather than the page height, so the vignette stays framed around the screen on long pages.
+- **Changing the photo:** replace only `--page-background` and leave the overlays alone. Then check that the title bar, the sheet header and the footer credit are still readable over the brightest part of the new photo. If they aren't, raise the alpha of layer 2 rather than adding another layer. Update the photo credit as noted in [Surfaces and shadows](#surfaces-and-shadows).
+- **Keep the colors in the family:** both overlays use dark leather browns (`rgb(30, 18, 8)`, `rgb(40, 24, 10)`) and black. A gray or colored overlay would make the photo look washed out instead of lamplit.
+- **The paper uses the same idea, reversed:** `--paper` has a vignette layer, `radial-gradient(ellipse at center, transparent 50%, rgba(140, 95, 40, 0.28) 100%)`, that browns the edges of the card. Use that layer for a new paper surface, not the page's dark one.
 
 ### Buttons
 
