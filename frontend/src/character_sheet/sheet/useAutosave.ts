@@ -137,6 +137,7 @@ export function useAutosave(characterId: string | undefined, onSaved: (computed:
 				flushNow()
 			}
 		}
+		// Main autosave trigger event listeners.
 		window.addEventListener('pagehide', flushNow)
 		document.addEventListener('visibilitychange', onVisibilityChange)
 		return () => {
