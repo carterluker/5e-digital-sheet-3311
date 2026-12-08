@@ -5,8 +5,18 @@
         "description": "Spells on the Wizard spell list, including cantrips.",
         "source": "SRD 5.2",
         "spell_keys": [
-            "fire_bolt", "ray_of_frost", "light", "mage_hand", "prestidigitation",
-            "magic_missile", "shield", "burning_hands", "detect_magic", "mage_armor", "sleep"
-        ]
+                "fire_bolt", "ray_of_frost", "light", "mage_hand", "prestidigitation", "magic_missile",
+                "shield", "burning_hands", "detect_magic", "mage_armor", "sleep", "acid_splash",
+                "chill_touch", "poison_spray", "shocking_grasp", "thunderclap", "minor_illusion", "dancing_lights",
+                "mending", "message", "alarm", "charm_person", "chromatic_orb", "color_spray",
+                "comprehend_languages", "disguise_self", "expeditious_retreat", "false_life", "feather_fall", "find_familiar",
+                "fog_cloud", "grease", "identify", "jump", "longstrider", "thunderwave",
+                "protection_from_evil_and_good", "ray_of_sickness", "silent_image", "tashas_hideous_laughter", "unseen_servant", "acid_arrow",
+                "blur", "darkness", "hold_person", "invisibility", "knock", "levitate",
+                "magic_weapon", "mirror_image", "misty_step", "scorching_ray", "see_invisibility", "shatter",
+                "spider_climb", "web", "counterspell", "dispel_magic", "fireball", "fly",
+                "haste", "lightning_bolt", "fear", "slow", "tongues", "vampiric_touch",
+                "water_breathing"
+            ]
     }
 ]

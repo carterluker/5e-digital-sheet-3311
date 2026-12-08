@@ -16,5 +16,51 @@
             "draconic_ancestry_silver",
             "draconic_ancestry_white"
         ]
+    },
+    {
+        "key": "elven_lineages",
+        "name": "Elven Lineages",
+        "description": "The lineages an Elf can choose from.",
+        "source": "SRD 5.2",
+        "feature_keys": [
+            "elven_lineage_drow",
+            "elven_lineage_high_elf",
+            "elven_lineage_wood_elf"
+        ]
+    },
+    {
+        "key": "gnomish_lineages",
+        "name": "Gnomish Lineages",
+        "description": "The lineages a Gnome can choose from.",
+        "source": "SRD 5.2",
+        "feature_keys": [
+            "gnomish_lineage_forest_gnome",
+            "gnomish_lineage_rock_gnome"
+        ]
+    },
+    {
+        "key": "giant_ancestries",
+        "name": "Giant Ancestries",
+        "description": "The Giant ancestries a Goliath can choose from.",
+        "source": "SRD 5.2",
+        "feature_keys": [
+            "giant_ancestry_clouds_jaunt",
+            "giant_ancestry_fires_burn",
+            "giant_ancestry_frosts_chill",
+            "giant_ancestry_hills_tumble",
+            "giant_ancestry_stones_endurance",
+            "giant_ancestry_storms_thunder"
+        ]
+    },
+    {
+        "key": "fiendish_legacies",
+        "name": "Fiendish Legacies",
+        "description": "The fiendish legacies a Tiefling can choose from.",
+        "source": "SRD 5.2",
+        "feature_keys": [
+            "fiendish_legacy_abyssal",
+            "fiendish_legacy_chthonic",
+            "fiendish_legacy_infernal"
+        ]
     }
 ]

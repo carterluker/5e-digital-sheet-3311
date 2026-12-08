@@ -91,5 +91,37 @@
         "description": "Warlock spell slots, all of the same level. Regained on a Short or Long Rest.",
         "source": "SRD 5.2",
         "recharge": "short_rest"
+    },
+    {
+        "key": "adrenaline_rush",
+        "name": "Adrenaline Rush",
+        "description": "Uses of Adrenaline Rush, equal to your Proficiency Bonus. You regain all expended uses on a Short or Long Rest.",
+        "source": "SRD 5.2",
+        "recharge": "short_rest",
+        "max_formula": "proficiency_bonus"
+    },
+    {
+        "key": "relentless_endurance",
+        "name": "Relentless Endurance",
+        "description": "Drop to 1 Hit Point instead of 0 once, until you finish a Long Rest.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest",
+        "max_formula": "1"
+    },
+    {
+        "key": "giant_ancestry",
+        "name": "Giant Ancestry",
+        "description": "Uses of your Giant Ancestry boon, equal to your Proficiency Bonus.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest",
+        "max_formula": "proficiency_bonus"
+    },
+    {
+        "key": "gnomish_lineage_spell",
+        "name": "Gnomish Lineage Spell",
+        "description": "Uses of your Gnomish Lineage innate spell, equal to your Proficiency Bonus.",
+        "source": "SRD 5.2",
+        "recharge": "long_rest",
+        "max_formula": "proficiency_bonus"
     }
 ]

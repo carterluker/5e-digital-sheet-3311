@@ -149,5 +149,1129 @@
         "duration": "Concentration, up to 1 minute",
         "concentration": true,
         "save_ability": "wisdom"
+    },
+    {
+        "key": "acid_splash",
+        "name": "Acid Splash",
+        "description": "You hurl a bubble of acid at one creature, or two creatures within 5 feet of each other. Each target succeeds on a Dexterity saving throw or takes 1d6 Acid damage.",
+        "source": "SRD 5.2",
+        "level": 0,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Instantaneous",
+        "save_ability": "dexterity",
+        "damage": [
+            {
+                "dice": "1d6",
+                "type": "acid"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d6 when you reach levels 5 (2d6), 11 (3d6), and 17 (4d6).",
+        "scaling": {
+            "type": "cantrip",
+            "dice": {
+                "5": "2d6",
+                "11": "3d6",
+                "17": "4d6"
+            }
+        }
+    },
+    {
+        "key": "chill_touch",
+        "name": "Chill Touch",
+        "description": "Make a ranged spell attack against a creature. On a hit, it takes 1d10 Necrotic damage and can't regain Hit Points until the start of your next turn.",
+        "source": "SRD 5.2",
+        "level": 0,
+        "school": "necromancy",
+        "casting_time": "Action",
+        "range": "120 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "1 round",
+        "attack_type": "ranged",
+        "damage": [
+            {
+                "dice": "1d10",
+                "type": "necrotic"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d10 when you reach levels 5 (2d10), 11 (3d10), and 17 (4d10).",
+        "scaling": {
+            "type": "cantrip",
+            "dice": {
+                "5": "2d10",
+                "11": "3d10",
+                "17": "4d10"
+            }
+        }
+    },
+    {
+        "key": "poison_spray",
+        "name": "Poison Spray",
+        "description": "You spray toxic mist at a creature within range. The target must succeed on a Constitution saving throw or take 1d12 Poison damage.",
+        "source": "SRD 5.2",
+        "level": 0,
+        "school": "necromancy",
+        "casting_time": "Action",
+        "range": "30 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Instantaneous",
+        "save_ability": "constitution",
+        "damage": [
+            {
+                "dice": "1d12",
+                "type": "poison"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d12 when you reach levels 5 (2d12), 11 (3d12), and 17 (4d12).",
+        "scaling": {
+            "type": "cantrip",
+            "dice": {
+                "5": "2d12",
+                "11": "3d12",
+                "17": "4d12"
+            }
+        }
+    },
+    {
+        "key": "shocking_grasp",
+        "name": "Shocking Grasp",
+        "description": "Lightning springs from your hand to a creature you try to touch. Make a melee spell attack, with Advantage if the target wears metal armor. On a hit, it takes 1d8 Lightning damage and can't take Reactions until the start of its next turn.",
+        "source": "SRD 5.2",
+        "level": 0,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Instantaneous",
+        "attack_type": "melee",
+        "damage": [
+            {
+                "dice": "1d8",
+                "type": "lightning"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d8 when you reach levels 5 (2d8), 11 (3d8), and 17 (4d8).",
+        "scaling": {
+            "type": "cantrip",
+            "dice": {
+                "5": "2d8",
+                "11": "3d8",
+                "17": "4d8"
+            }
+        }
+    },
+    {
+        "key": "thunderclap",
+        "name": "Thunderclap",
+        "description": "Creatures within 5 feet of you must succeed on a Constitution saving throw or take 1d6 Thunder damage. The sound can be heard up to 100 feet away.",
+        "source": "SRD 5.2",
+        "level": 0,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "5 feet",
+        "components": {
+            "verbal": false,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Instantaneous",
+        "save_ability": "constitution",
+        "damage": [
+            {
+                "dice": "1d6",
+                "type": "thunder"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d6 when you reach levels 5 (2d6), 11 (3d6), and 17 (4d6).",
+        "scaling": {
+            "type": "cantrip",
+            "dice": {
+                "5": "2d6",
+                "11": "3d6",
+                "17": "4d6"
+            }
+        }
+    },
+    {
+        "key": "minor_illusion",
+        "name": "Minor Illusion",
+        "description": "You create a sound or an image of an object within range that lasts for the duration. Creatures can use the Study action to make an Intelligence (Investigation) check to discern it is an illusion.",
+        "source": "SRD 5.2",
+        "level": 0,
+        "school": "illusion",
+        "casting_time": "Action",
+        "range": "30 feet",
+        "components": {
+            "verbal": false,
+            "somatic": true,
+            "material": "a bit of fleece"
+        },
+        "duration": "1 minute"
+    },
+    {
+        "key": "dancing_lights",
+        "name": "Dancing Lights",
+        "description": "You create up to four torch-sized lights within range, making them appear as torches, lanterns, or glowing orbs that hover for the duration.",
+        "source": "SRD 5.2",
+        "level": 0,
+        "school": "illusion",
+        "casting_time": "Action",
+        "range": "120 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a bit of phosphorus"
+        },
+        "duration": "Concentration, up to 1 minute",
+        "concentration": true
+    },
+    {
+        "key": "mending",
+        "name": "Mending",
+        "description": "This spell repairs a single break or tear in an object you touch, as long as the break or tear is no larger than 1 foot in any dimension.",
+        "source": "SRD 5.2",
+        "level": 0,
+        "school": "transmutation",
+        "casting_time": "1 minute",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "two lodestones"
+        },
+        "duration": "Instantaneous"
+    },
+    {
+        "key": "message",
+        "name": "Message",
+        "description": "You point toward a creature within range and whisper a message. The target (and only the target) hears it and can reply in a whisper that only you can hear.",
+        "source": "SRD 5.2",
+        "level": 0,
+        "school": "transmutation",
+        "casting_time": "Action",
+        "range": "120 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a copper wire"
+        },
+        "duration": "1 round"
+    },
+    {
+        "key": "alarm",
+        "name": "Alarm",
+        "description": "You set an alarm against intrusion. Choose a door, a window, or an area within range no larger than a 20-foot Cube. Until the spell ends, an alarm alerts you whenever a creature touches or enters the warded area.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "abjuration",
+        "casting_time": "1 minute",
+        "range": "30 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a bell and silver wire"
+        },
+        "duration": "8 hours",
+        "ritual": true
+    },
+    {
+        "key": "charm_person",
+        "name": "Charm Person",
+        "description": "One Humanoid you can see within range must make a Wisdom saving throw, with Advantage if you or your allies are fighting it. On a failed save, it has the Charmed condition until the spell ends or until you or your allies damage it.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "enchantment",
+        "casting_time": "Action",
+        "range": "30 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "1 hour",
+        "save_ability": "wisdom",
+        "higher_levels": "You can target one additional creature for each spell slot level above 1."
+    },
+    {
+        "key": "chromatic_orb",
+        "name": "Chromatic Orb",
+        "description": "You hurl an orb of energy at a target within range. Choose Acid, Cold, Fire, Lightning, Poison, or Thunder for the type of orb, then make a ranged spell attack. On a hit, the target takes 3d8 damage of the chosen type.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "90 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a diamond worth 50+ GP"
+        },
+        "duration": "Instantaneous",
+        "attack_type": "ranged",
+        "damage": [
+            {
+                "dice": "3d8",
+                "type": "acid"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d8 for each spell slot level above 1."
+    },
+    {
+        "key": "color_spray",
+        "name": "Color Spray",
+        "description": "You launch a dazzling array of flashing colors. Each creature in a 15-foot Cone must succeed on a Constitution saving throw or have the Blinded condition until the end of your next turn.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "illusion",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a pinch of colorful sand"
+        },
+        "duration": "1 round",
+        "area": {
+            "shape": "cone",
+            "size": 15
+        },
+        "save_ability": "constitution"
+    },
+    {
+        "key": "comprehend_languages",
+        "name": "Comprehend Languages",
+        "description": "For the duration, you understand the literal meaning of any language that you hear or see signed. You also understand any written language that you can see.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "divination",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a pinch of soot and salt"
+        },
+        "duration": "1 hour",
+        "ritual": true
+    },
+    {
+        "key": "disguise_self",
+        "name": "Disguise Self",
+        "description": "You make yourself, including your clothing, armor, weapons, and other belongings on your person, look different until the spell ends or until you use a Magic action to end it.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "illusion",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "1 hour"
+    },
+    {
+        "key": "expeditious_retreat",
+        "name": "Expeditious Retreat",
+        "description": "You take the Dash action, and until the spell ends you can take the Dash action again as a Bonus Action.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "transmutation",
+        "casting_time": "Bonus Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Concentration, up to 10 minutes",
+        "concentration": true
+    },
+    {
+        "key": "false_life",
+        "name": "False Life",
+        "description": "You gain 2d4 + 4 Temporary Hit Points for the duration.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "necromancy",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a small amount of alcohol or distilled spirits"
+        },
+        "duration": "Instantaneous",
+        "higher_levels": "The Temporary Hit Points increase by 5 for each spell slot level above 1."
+    },
+    {
+        "key": "feather_fall",
+        "name": "Feather Fall",
+        "description": "Choose up to five falling creatures within range. A falling creature's rate of descent slows to 60 feet per round until the spell ends.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "transmutation",
+        "casting_time": "Reaction, which you take when you or a creature within 60 feet falls",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": false,
+            "material": "a small feather"
+        },
+        "duration": "1 minute"
+    },
+    {
+        "key": "find_familiar",
+        "name": "Find Familiar",
+        "description": "You gain the service of a familiar, a spirit that takes an animal form you choose. It acts independently of you but obeys your commands, and you can see through its eyes and communicate telepathically while within 100 feet.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "conjuration",
+        "casting_time": "1 hour",
+        "range": "10 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "burning incense worth 10+ GP"
+        },
+        "duration": "Instantaneous",
+        "ritual": true
+    },
+    {
+        "key": "fog_cloud",
+        "name": "Fog Cloud",
+        "description": "You create a 20-foot-radius Sphere of fog centered on a point within range. The Sphere is Heavily Obscured.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "conjuration",
+        "casting_time": "Action",
+        "range": "120 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Concentration, up to 1 hour",
+        "concentration": true,
+        "area": {
+            "shape": "sphere",
+            "size": 20
+        },
+        "higher_levels": "The fog's radius increases by 20 feet for each spell slot level above 1."
+    },
+    {
+        "key": "grease",
+        "name": "Grease",
+        "description": "Slick grease covers the ground in a 10-foot square centered on a point within range, turning it into Difficult Terrain. A creature entering the area or ending its turn there must succeed on a Dexterity saving throw or have the Prone condition.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "conjuration",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a bit of pork rind or butter"
+        },
+        "duration": "1 minute",
+        "save_ability": "dexterity"
+    },
+    {
+        "key": "identify",
+        "name": "Identify",
+        "description": "You touch an object throughout the casting. If it's a magic item or some other magical object, you learn its properties and how to use them, whether it requires Attunement, and how many charges it has.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "divination",
+        "casting_time": "1 minute",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a pearl worth 100+ GP"
+        },
+        "duration": "Instantaneous",
+        "ritual": true
+    },
+    {
+        "key": "jump",
+        "name": "Jump",
+        "description": "You touch a willing creature. Once on each of its turns until the spell ends, that creature can jump up to 30 feet by spending 10 feet of movement.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "transmutation",
+        "casting_time": "Action",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a grasshopper's hind leg"
+        },
+        "duration": "1 minute"
+    },
+    {
+        "key": "longstrider",
+        "name": "Longstrider",
+        "description": "You touch a creature. The target's Speed increases by 10 feet until the spell ends.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "transmutation",
+        "casting_time": "Action",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a pinch of dirt"
+        },
+        "duration": "1 hour",
+        "higher_levels": "You can target one additional creature for each spell slot level above 1."
+    },
+    {
+        "key": "thunderwave",
+        "name": "Thunderwave",
+        "description": "You unleash a wave of thunderous energy. Each creature in a 15-foot Cube originating from you makes a Constitution saving throw. On a failed save, a creature takes 2d8 Thunder damage and is pushed 10 feet away. On a successful save, it takes half as much damage and isn't pushed.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Instantaneous",
+        "area": {
+            "shape": "cube",
+            "size": 15
+        },
+        "save_ability": "constitution",
+        "damage": [
+            {
+                "dice": "2d8",
+                "type": "thunder"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d8 for each spell slot level above 1."
+    },
+    {
+        "key": "protection_from_evil_and_good",
+        "name": "Protection from Evil and Good",
+        "description": "Until the spell ends, one willing creature you touch is protected against Aberrations, Celestials, Elementals, Fey, Fiends, and Undead: they have Disadvantage on attack rolls against the target, and it can't be possessed or Charmed by them.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "abjuration",
+        "casting_time": "Action",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a flask of Holy Water worth 25+ GP"
+        },
+        "duration": "Concentration, up to 10 minutes",
+        "concentration": true
+    },
+    {
+        "key": "ray_of_sickness",
+        "name": "Ray of Sickness",
+        "description": "A ray of sickening greenish energy lashes out. Make a ranged spell attack against the target. On a hit, it takes 2d8 Poison damage and has the Poisoned condition until the end of your next turn.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "necromancy",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Instantaneous",
+        "attack_type": "ranged",
+        "damage": [
+            {
+                "dice": "2d8",
+                "type": "poison"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d8 for each spell slot level above 1."
+    },
+    {
+        "key": "silent_image",
+        "name": "Silent Image",
+        "description": "You create the image of an object, a creature, or some other visible phenomenon that is no larger than a 15-foot Cube. The image appears at a spot within range and lasts for the duration. It is purely visual.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "illusion",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a bit of fleece"
+        },
+        "duration": "Concentration, up to 10 minutes",
+        "concentration": true
+    },
+    {
+        "key": "tashas_hideous_laughter",
+        "name": "Tasha's Hideous Laughter",
+        "description": "One creature of your choice that you can see within range must succeed on a Wisdom saving throw or have the Prone and Incapacitated conditions for the duration, laughing uncontrollably.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "enchantment",
+        "casting_time": "Action",
+        "range": "30 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a tart and a feather"
+        },
+        "duration": "Concentration, up to 1 minute",
+        "concentration": true,
+        "save_ability": "wisdom"
+    },
+    {
+        "key": "unseen_servant",
+        "name": "Unseen Servant",
+        "description": "This spell creates a Medium, invisible, mindless, shapeless force that performs simple tasks at your command until the spell ends.",
+        "source": "SRD 5.2",
+        "level": 1,
+        "school": "conjuration",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a bit of string and wood"
+        },
+        "duration": "1 hour",
+        "ritual": true
+    },
+    {
+        "key": "acid_arrow",
+        "name": "Acid Arrow",
+        "description": "A shimmering green arrow streaks toward a target. Make a ranged spell attack. On a hit, the target takes 4d4 Acid damage and 2d4 Acid damage at the end of its next turn. On a miss, it takes half as much initial damage and no later damage.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "90 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "powdered rhubarb leaf"
+        },
+        "duration": "Instantaneous",
+        "attack_type": "ranged",
+        "damage": [
+            {
+                "dice": "4d4",
+                "type": "acid"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d4 for each spell slot level above 2."
+    },
+    {
+        "key": "blur",
+        "name": "Blur",
+        "description": "Your body becomes blurred. For the duration, any creature has Disadvantage on attack rolls against you. An attacker is immune to this effect if it doesn't rely on sight.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "illusion",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": false,
+            "material": null
+        },
+        "duration": "Concentration, up to 1 minute",
+        "concentration": true
+    },
+    {
+        "key": "darkness",
+        "name": "Darkness",
+        "description": "For the duration, magical Darkness spreads from a point within range and fills a 15-foot-radius Sphere. Darkvision can't see through it, and nonmagical light can't illuminate it.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": false,
+            "material": "a bit of bat fur and a drop of pitch"
+        },
+        "duration": "Concentration, up to 10 minutes",
+        "concentration": true,
+        "area": {
+            "shape": "sphere",
+            "size": 15
+        }
+    },
+    {
+        "key": "hold_person",
+        "name": "Hold Person",
+        "description": "Choose a Humanoid that you can see within range. The target must succeed on a Wisdom saving throw or have the Paralyzed condition for the duration. At the end of each of its turns, the target repeats the save.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "enchantment",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a straight piece of iron"
+        },
+        "duration": "Concentration, up to 1 minute",
+        "concentration": true,
+        "save_ability": "wisdom",
+        "higher_levels": "You can target one additional Humanoid for each spell slot level above 2."
+    },
+    {
+        "key": "invisibility",
+        "name": "Invisibility",
+        "description": "A creature you touch has the Invisible condition until the spell ends. The spell ends early immediately after the target makes an attack roll, deals damage, or casts a spell.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "illusion",
+        "casting_time": "Action",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "an eyelash in gum arabic"
+        },
+        "duration": "Concentration, up to 1 hour",
+        "concentration": true,
+        "higher_levels": "You can target one additional creature for each spell slot level above 2."
+    },
+    {
+        "key": "knock",
+        "name": "Knock",
+        "description": "Choose an object that you can see within range, such as a door, box, chest, set of manacles, or padlock. The target is unlocked, unstuck, or unbarred.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "transmutation",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": false,
+            "material": null
+        },
+        "duration": "Instantaneous"
+    },
+    {
+        "key": "levitate",
+        "name": "Levitate",
+        "description": "One creature or loose object of your choice that you can see within range rises vertically up to 20 feet and remains suspended there for the duration.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "transmutation",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a small metal cup"
+        },
+        "duration": "Concentration, up to 10 minutes",
+        "concentration": true
+    },
+    {
+        "key": "magic_weapon",
+        "name": "Magic Weapon",
+        "description": "You touch a nonmagical weapon. Until the spell ends, that weapon becomes a magic weapon with a +1 bonus to attack rolls and damage rolls.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "transmutation",
+        "casting_time": "Bonus Action",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "1 hour"
+    },
+    {
+        "key": "mirror_image",
+        "name": "Mirror Image",
+        "description": "Three illusory duplicates of yourself appear in your space. Until the spell ends, attack rolls against you may target a duplicate instead; each duplicate is destroyed by a hit.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "illusion",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "1 minute"
+    },
+    {
+        "key": "misty_step",
+        "name": "Misty Step",
+        "description": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space that you can see.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "conjuration",
+        "casting_time": "Bonus Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": false,
+            "material": null
+        },
+        "duration": "Instantaneous"
+    },
+    {
+        "key": "scorching_ray",
+        "name": "Scorching Ray",
+        "description": "You hurl three fiery rays. You can hurl them at one target or several. Make a ranged spell attack for each ray. On a hit, the target takes 2d6 Fire damage.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "120 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Instantaneous",
+        "attack_type": "ranged",
+        "damage": [
+            {
+                "dice": "2d6",
+                "type": "fire"
+            }
+        ],
+        "higher_levels": "You create one additional ray for each spell slot level above 2."
+    },
+    {
+        "key": "see_invisibility",
+        "name": "See Invisibility",
+        "description": "For the duration, you see creatures and objects that have the Invisible condition as if they were visible, and you can see into the Ethereal Plane.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "divination",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a pinch of talc"
+        },
+        "duration": "1 hour"
+    },
+    {
+        "key": "shatter",
+        "name": "Shatter",
+        "description": "A sudden loud ringing noise, painfully intense, erupts from a point of your choice within range. Each creature in a 10-foot-radius Sphere centered there makes a Constitution saving throw, taking 3d8 Thunder damage on a failed save or half as much on a success.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a chip of mica"
+        },
+        "duration": "Instantaneous",
+        "area": {
+            "shape": "sphere",
+            "size": 10
+        },
+        "save_ability": "constitution",
+        "damage": [
+            {
+                "dice": "3d8",
+                "type": "thunder"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d8 for each spell slot level above 2."
+    },
+    {
+        "key": "spider_climb",
+        "name": "Spider Climb",
+        "description": "Until the spell ends, one willing creature you touch gains the ability to move up, down, and across vertical surfaces and upside down along ceilings, while leaving its hands free.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "transmutation",
+        "casting_time": "Action",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a drop of bitumen and a spider"
+        },
+        "duration": "Concentration, up to 1 hour",
+        "concentration": true
+    },
+    {
+        "key": "web",
+        "name": "Web",
+        "description": "You conjure a mass of sticky webbing at a point within range, filling a 20-foot Cube. The webs are Difficult Terrain and Lightly Obscured. A creature that starts its turn in the webs or enters them must succeed on a Dexterity saving throw or have the Restrained condition.",
+        "source": "SRD 5.2",
+        "level": 2,
+        "school": "conjuration",
+        "casting_time": "Action",
+        "range": "60 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a bit of spiderweb"
+        },
+        "duration": "Concentration, up to 1 hour",
+        "concentration": true,
+        "area": {
+            "shape": "cube",
+            "size": 20
+        },
+        "save_ability": "dexterity"
+    },
+    {
+        "key": "counterspell",
+        "name": "Counterspell",
+        "description": "You attempt to interrupt a creature in the process of casting a spell. The creature makes a Constitution saving throw. On a failed save, the spell dissipates with no effect, and the action, Bonus Action, or Reaction used to cast it is wasted.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "abjuration",
+        "casting_time": "Reaction, which you take when you see a creature within 60 feet casting a spell",
+        "range": "60 feet",
+        "components": {
+            "verbal": false,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Instantaneous",
+        "save_ability": "constitution"
+    },
+    {
+        "key": "dispel_magic",
+        "name": "Dispel Magic",
+        "description": "Choose one creature, object, or magical effect within range. Any ongoing spell of level 3 or lower on the target ends. For each ongoing spell of level 4 or higher, make an ability check using your spellcasting ability (DC 10 + the spell's level); on a success, the spell ends.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "abjuration",
+        "casting_time": "Action",
+        "range": "120 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Instantaneous"
+    },
+    {
+        "key": "fireball",
+        "name": "Fireball",
+        "description": "A bright streak flashes from you to a point you choose within range and then blossoms with a low roar into a fiery explosion. Each creature in a 20-foot-radius Sphere centered on that point makes a Dexterity saving throw, taking 8d6 Fire damage on a failed save or half as much on a successful one.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "150 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a ball of bat guano and sulfur"
+        },
+        "duration": "Instantaneous",
+        "area": {
+            "shape": "sphere",
+            "size": 20
+        },
+        "save_ability": "dexterity",
+        "damage": [
+            {
+                "dice": "8d6",
+                "type": "fire"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d6 for each spell slot level above 3."
+    },
+    {
+        "key": "fly",
+        "name": "Fly",
+        "description": "You touch a willing creature. For the duration, the target gains a Fly Speed of 60 feet and can hover. When the spell ends, the target falls if it is still aloft.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "transmutation",
+        "casting_time": "Action",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a feather"
+        },
+        "duration": "Concentration, up to 10 minutes",
+        "concentration": true,
+        "higher_levels": "You can target one additional creature for each spell slot level above 3."
+    },
+    {
+        "key": "haste",
+        "name": "Haste",
+        "description": "Choose a willing creature that you can see within range. Until the spell ends, the target's Speed is doubled, it gains a +2 bonus to AC, it has Advantage on Dexterity saving throws, and it gains an additional action each turn.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "transmutation",
+        "casting_time": "Action",
+        "range": "30 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a shaving of licorice root"
+        },
+        "duration": "Concentration, up to 1 minute",
+        "concentration": true
+    },
+    {
+        "key": "lightning_bolt",
+        "name": "Lightning Bolt",
+        "description": "A stroke of lightning forming a 100-foot-long, 5-foot-wide Line blasts out from you. Each creature in the Line makes a Dexterity saving throw, taking 8d6 Lightning damage on a failed save or half as much on a successful one.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "evocation",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a bit of fur and an amber rod"
+        },
+        "duration": "Instantaneous",
+        "area": {
+            "shape": "line",
+            "size": 100
+        },
+        "save_ability": "dexterity",
+        "damage": [
+            {
+                "dice": "8d6",
+                "type": "lightning"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d6 for each spell slot level above 3."
+    },
+    {
+        "key": "fear",
+        "name": "Fear",
+        "description": "Each creature in a 30-foot Cone must succeed on a Wisdom saving throw or drop what it is holding and have the Frightened condition for the duration.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "illusion",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a white feather or a chicken heart"
+        },
+        "duration": "Concentration, up to 1 minute",
+        "concentration": true,
+        "area": {
+            "shape": "cone",
+            "size": 30
+        },
+        "save_ability": "wisdom"
+    },
+    {
+        "key": "slow",
+        "name": "Slow",
+        "description": "You alter time around up to six creatures of your choice in a 40-foot Cube within range. Each target must succeed on a Wisdom saving throw or be affected for the duration: Speed halved, -2 penalty to AC and Dexterity saving throws, no Reactions, and limited actions.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "transmutation",
+        "casting_time": "Action",
+        "range": "120 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a drop of molasses"
+        },
+        "duration": "Concentration, up to 1 minute",
+        "concentration": true,
+        "save_ability": "wisdom"
+    },
+    {
+        "key": "tongues",
+        "name": "Tongues",
+        "description": "This spell grants the creature you touch the ability to understand any spoken or signed language that it hears or sees, and when the target speaks, any creature that knows at least one language can understand it.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "divination",
+        "casting_time": "Action",
+        "range": "Touch",
+        "components": {
+            "verbal": true,
+            "somatic": false,
+            "material": "a small clay model of a ziggurat"
+        },
+        "duration": "1 hour"
+    },
+    {
+        "key": "vampiric_touch",
+        "name": "Vampiric Touch",
+        "description": "The touch of your shadow-wreathed hand can siphon vitality from others. Make a melee spell attack against a creature within reach. On a hit, the target takes 3d6 Necrotic damage, and you regain Hit Points equal to half the amount of Necrotic damage dealt.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "necromancy",
+        "casting_time": "Action",
+        "range": "Self",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": null
+        },
+        "duration": "Concentration, up to 1 minute",
+        "concentration": true,
+        "attack_type": "melee",
+        "damage": [
+            {
+                "dice": "3d6",
+                "type": "necrotic"
+            }
+        ],
+        "higher_levels": "The damage increases by 1d6 for each spell slot level above 3."
+    },
+    {
+        "key": "water_breathing",
+        "name": "Water Breathing",
+        "description": "This spell grants up to ten willing creatures you can see within range the ability to breathe underwater until the spell ends.",
+        "source": "SRD 5.2",
+        "level": 3,
+        "school": "transmutation",
+        "casting_time": "Action",
+        "range": "30 feet",
+        "components": {
+            "verbal": true,
+            "somatic": true,
+            "material": "a short reed"
+        },
+        "duration": "24 hours",
+        "ritual": true
     }
 ]

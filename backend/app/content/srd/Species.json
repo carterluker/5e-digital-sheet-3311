@@ -16,5 +16,61 @@
         "size": "Medium",
         "speed": 30,
         "creature_type": "Humanoid"
+    },
+    {
+        "key": "dwarf",
+        "name": "Dwarf",
+        "description": "Stout and enduring, dwarves are known for their skill with stone and metal and their resilience in the face of hardship.",
+        "source": "SRD 5.2",
+        "size": "Medium",
+        "speed": 30
+    },
+    {
+        "key": "elf",
+        "name": "Elf",
+        "description": "Elves are a magical people of otherworldly grace, living in places touched by the magic of the fey. They are long-lived and favor beauty and patience.",
+        "source": "SRD 5.2",
+        "size": "Medium",
+        "speed": 30
+    },
+    {
+        "key": "gnome",
+        "name": "Gnome",
+        "description": "Gnomes are magical folk, small and curious, with an unquenchable love of invention and discovery.",
+        "source": "SRD 5.2",
+        "size": "Small",
+        "speed": 30
+    },
+    {
+        "key": "goliath",
+        "name": "Goliath",
+        "description": "Towering and strong, goliaths bear the blood of giants and prize competition, self-reliance and fair play.",
+        "source": "SRD 5.2",
+        "size": "Medium",
+        "speed": 35
+    },
+    {
+        "key": "halfling",
+        "name": "Halfling",
+        "description": "Small and nimble, halflings value hearth and home, and slip through the world with luck and good cheer.",
+        "source": "SRD 5.2",
+        "size": "Small",
+        "speed": 30
+    },
+    {
+        "key": "orc",
+        "name": "Orc",
+        "description": "Orcs trace their lineage to a god of relentless pursuit, and are marked by powerful bodies and a restless drive to move and fight.",
+        "source": "SRD 5.2",
+        "size": "Medium",
+        "speed": 30
+    },
+    {
+        "key": "tiefling",
+        "name": "Tiefling",
+        "description": "Tieflings carry a fiendish legacy in their blood, a mark of the Lower Planes that shapes their appearance and innate magic.",
+        "source": "SRD 5.2",
+        "size": "Medium or Small",
+        "speed": 30
     }
 ]

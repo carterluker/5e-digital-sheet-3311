@@ -355,5 +355,122 @@
                 "prepared": 9
             }
         ]
+    },
+    {
+        "species_key": "dwarf",
+        "level": 1,
+        "feature_keys": [
+            "darkvision_120",
+            "dwarven_resilience",
+            "dwarven_toughness",
+            "stonecunning"
+        ]
+    },
+    {
+        "species_key": "elf",
+        "level": 1,
+        "feature_keys": [
+            "darkvision_60",
+            "fey_ancestry",
+            "keen_senses",
+            "trance"
+        ],
+        "choices": [
+            {
+                "selector_key": "elven_lineage",
+                "choice_type": "feature",
+                "label": "Choose your Elven Lineage",
+                "count": 1,
+                "feature_list_key": "elven_lineages"
+            },
+            {
+                "selector_key": "keen_senses",
+                "choice_type": "skill",
+                "label": "Keen Senses: choose a skill",
+                "count": 1,
+                "options": [
+                    "insight",
+                    "perception",
+                    "survival"
+                ]
+            }
+        ]
+    },
+    {
+        "species_key": "gnome",
+        "level": 1,
+        "feature_keys": [
+            "darkvision_60",
+            "gnomish_cunning"
+        ],
+        "choices": [
+            {
+                "selector_key": "gnomish_lineage",
+                "choice_type": "feature",
+                "label": "Choose your Gnomish Lineage",
+                "count": 1,
+                "feature_list_key": "gnomish_lineages"
+            }
+        ]
+    },
+    {
+        "species_key": "goliath",
+        "level": 1,
+        "feature_keys": [
+            "giant_ancestry",
+            "powerful_build"
+        ],
+        "choices": [
+            {
+                "selector_key": "goliath_giant_ancestry",
+                "choice_type": "feature",
+                "label": "Choose your Giant Ancestry",
+                "count": 1,
+                "feature_list_key": "giant_ancestries"
+            }
+        ]
+    },
+    {
+        "species_key": "goliath",
+        "level": 5,
+        "feature_keys": [
+            "large_form"
+        ]
+    },
+    {
+        "species_key": "halfling",
+        "level": 1,
+        "feature_keys": [
+            "brave",
+            "halfling_nimbleness",
+            "luck",
+            "naturally_stealthy"
+        ]
+    },
+    {
+        "species_key": "orc",
+        "level": 1,
+        "feature_keys": [
+            "adrenaline_rush",
+            "darkvision_120",
+            "relentless_endurance"
+        ]
+    },
+    {
+        "species_key": "tiefling",
+        "level": 1,
+        "feature_keys": [
+            "darkvision_60",
+            "otherworldly_presence"
+        ],
+        "choices": [
+            {
+                "selector_key": "fiendish_legacy",
+                "choice_type": "feature",
+                "label": "Choose your Fiendish Legacy",
+                "count": 1,
+                "feature_list_key": "fiendish_legacies"
+            }
+        ]
     }
 ]

@@ -98,5 +98,143 @@
                 "amount": 1
             }
         ]
+    },
+    {
+        "key": "alert",
+        "name": "Alert",
+        "description": "You gain a bonus to Initiative equal to your Proficiency Bonus. Immediately after you roll Initiative, you can swap your Initiative with that of one willing ally in the same combat.",
+        "source": "SRD 5.2",
+        "category": "origin"
+    },
+    {
+        "key": "crafter",
+        "name": "Crafter",
+        "description": "You gain proficiency with three different Artisan's Tools of your choice. You also gain a 20 percent discount when buying nonmagical items, and can craft a Tool in a short time.",
+        "source": "SRD 5.2",
+        "category": "origin"
+    },
+    {
+        "key": "healer",
+        "name": "Healer",
+        "description": "When you take the Utilize action to use a Healer's Kit, you can restore Hit Points to a creature equal to 1d6 + 4 plus the creature's number of Hit Dice. You can also reroll 1s on the dice when you restore Hit Points with a spell or Healer's Kit.",
+        "source": "SRD 5.2",
+        "category": "origin"
+    },
+    {
+        "key": "lucky",
+        "name": "Lucky",
+        "description": "You have a number of Luck Points equal to your Proficiency Bonus. When you roll a D20 Test, you can spend one to gain Advantage on the roll, or to impose Disadvantage on an attack roll against you. You regain all expended points on a Long Rest.",
+        "source": "SRD 5.2",
+        "category": "origin"
+    },
+    {
+        "key": "magic_initiate_wizard",
+        "name": "Magic Initiate (Wizard)",
+        "description": "You learn two cantrips and one level 1 spell from the Wizard spell list. You can cast the level 1 spell once per Long Rest without a spell slot. Intelligence is your spellcasting ability for these spells.",
+        "source": "SRD 5.2",
+        "category": "origin",
+        "repeatable": true,
+        "choices": [
+            {
+                "selector_key": "magic_initiate_wizard_cantrips",
+                "choice_type": "spell",
+                "label": "Magic Initiate: choose 2 Wizard cantrips",
+                "count": 2,
+                "spell_list_key": "wizard_spells",
+                "options": [
+                    0
+                ]
+            },
+            {
+                "selector_key": "magic_initiate_wizard_spell",
+                "choice_type": "spell",
+                "label": "Magic Initiate: choose a level 1 Wizard spell",
+                "count": 1,
+                "spell_list_key": "wizard_spells",
+                "options": [
+                    1
+                ]
+            }
+        ]
+    },
+    {
+        "key": "magic_initiate_cleric",
+        "name": "Magic Initiate (Cleric)",
+        "description": "You learn two cantrips and one level 1 spell from the Cleric spell list. You can cast the level 1 spell once per Long Rest without a spell slot. Wisdom is your spellcasting ability for these spells. (The Cleric spell list isn't loaded yet, so these spells must be tracked manually.)",
+        "source": "SRD 5.2",
+        "category": "origin",
+        "repeatable": true
+    },
+    {
+        "key": "musician",
+        "name": "Musician",
+        "description": "You gain proficiency with three Musical Instruments of your choice. As you finish a Short or Long Rest, you can play a song and give Heroic Inspiration to allies equal to your Proficiency Bonus.",
+        "source": "SRD 5.2",
+        "category": "origin"
+    },
+    {
+        "key": "tavern_brawler",
+        "name": "Tavern Brawler",
+        "description": "When you hit with an Unarmed Strike and deal damage, you can deal Bludgeoning damage equal to 1d4 plus your Strength modifier instead of the normal damage. You can also push a creature 5 feet when you hit with an Unarmed Strike once per turn, and you have proficiency with improvised weapons.",
+        "source": "SRD 5.2",
+        "category": "origin"
+    },
+    {
+        "key": "archery",
+        "name": "Archery",
+        "description": "You gain a +2 bonus to attack rolls you make with Ranged weapons.",
+        "source": "SRD 5.2",
+        "category": "fighting_style"
+    },
+    {
+        "key": "defense",
+        "name": "Defense",
+        "description": "While you are wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class.",
+        "source": "SRD 5.2",
+        "category": "fighting_style"
+    },
+    {
+        "key": "great_weapon_fighting",
+        "name": "Great Weapon Fighting",
+        "description": "When you roll a 1 or 2 on a damage die for an attack with a Melee weapon that you are wielding with two hands, you can treat the roll as a 3. The weapon must have the Two-Handed or Versatile property.",
+        "source": "SRD 5.2",
+        "category": "fighting_style"
+    },
+    {
+        "key": "two_weapon_fighting",
+        "name": "Two-Weapon Fighting",
+        "description": "When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack.",
+        "source": "SRD 5.2",
+        "category": "fighting_style"
+    },
+    {
+        "key": "grappler",
+        "name": "Grappler",
+        "description": "You gain Advantage on attack rolls against a creature Grappled by you, and you can use an Unarmed Strike to grapple. Your Strength or Dexterity increases by 1, to a maximum of 20.",
+        "source": "SRD 5.2",
+        "category": "general",
+        "prerequisites": {
+            "level": 4
+        }
+    },
+    {
+        "key": "observant",
+        "name": "Observant",
+        "description": "Your Intelligence or Wisdom increases by 1, to a maximum of 20. You gain proficiency in Insight, Investigation or Perception, and can read lips of creatures you can see.",
+        "source": "SRD 5.2",
+        "category": "general",
+        "prerequisites": {
+            "level": 4
+        }
+    },
+    {
+        "key": "resilient",
+        "name": "Resilient",
+        "description": "Choose one ability score. Your score in that ability increases by 1, to a maximum of 20, and you gain saving throw proficiency with it.",
+        "source": "SRD 5.2",
+        "category": "general",
+        "prerequisites": {
+            "level": 4
+        }
     }
 ]

@@ -1118,5 +1118,239 @@
         "category": "tool",
         "weight": 0,
         "cost_cp": 10
+    },
+    {
+        "key": "calligraphers_supplies",
+        "name": "Calligrapher's Supplies",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "tool",
+        "weight": 5,
+        "cost_cp": 1000
+    },
+    {
+        "key": "thieves_tools",
+        "name": "Thieves' Tools",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "tool",
+        "weight": 1,
+        "cost_cp": 2500
+    },
+    {
+        "key": "crowbar",
+        "name": "Crowbar",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 5,
+        "cost_cp": 200
+    },
+    {
+        "key": "pouch",
+        "name": "Pouch",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 1,
+        "cost_cp": 50
+    },
+    {
+        "key": "book",
+        "name": "Book",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 5,
+        "cost_cp": 2500
+    },
+    {
+        "key": "parchment",
+        "name": "Parchment",
+        "description": "One sheet of parchment.",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 0,
+        "cost_cp": 10
+    },
+    {
+        "key": "holy_symbol",
+        "name": "Holy Symbol",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 1,
+        "cost_cp": 500
+    },
+    {
+        "key": "backpack",
+        "name": "Backpack",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 5,
+        "cost_cp": 200
+    },
+    {
+        "key": "rope",
+        "name": "Rope",
+        "description": "50 feet of hempen rope.",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 5,
+        "cost_cp": 100
+    },
+    {
+        "key": "torch",
+        "name": "Torch",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 1,
+        "cost_cp": 1
+    },
+    {
+        "key": "rations",
+        "name": "Rations",
+        "description": "One day of food.",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 2,
+        "cost_cp": 50
+    },
+    {
+        "key": "bedroll",
+        "name": "Bedroll",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 7,
+        "cost_cp": 100
+    },
+    {
+        "key": "tinderbox",
+        "name": "Tinderbox",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 1,
+        "cost_cp": 50
+    },
+    {
+        "key": "waterskin",
+        "name": "Waterskin",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 5,
+        "cost_cp": 20
+    },
+    {
+        "key": "lantern",
+        "name": "Lantern",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 2,
+        "cost_cp": 500
+    },
+    {
+        "key": "oil_flask",
+        "name": "Oil Flask",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 1,
+        "cost_cp": 10
+    },
+    {
+        "key": "component_pouch",
+        "name": "Component Pouch",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 2,
+        "cost_cp": 2500
+    },
+    {
+        "key": "arcane_focus",
+        "name": "Arcane Focus",
+        "description": "A crystal, orb, rod, staff or wand used to channel spells.",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 1,
+        "cost_cp": 1000
+    },
+    {
+        "key": "lute",
+        "name": "Lute",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "tool",
+        "weight": 2,
+        "cost_cp": 3500
+    },
+    {
+        "key": "disguise_kit",
+        "name": "Disguise Kit",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "tool",
+        "weight": 3,
+        "cost_cp": 2500
+    },
+    {
+        "key": "herbalism_kit",
+        "name": "Herbalism Kit",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "tool",
+        "weight": 3,
+        "cost_cp": 500
+    },
+    {
+        "key": "smiths_tools",
+        "name": "Smith's Tools",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "tool",
+        "weight": 8,
+        "cost_cp": 2000
+    },
+    {
+        "key": "tinkers_tools",
+        "name": "Tinker's Tools",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "tool",
+        "weight": 10,
+        "cost_cp": 5000
+    },
+    {
+        "key": "playing_card_set",
+        "name": "Playing Card Set",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "tool",
+        "weight": 0,
+        "cost_cp": 50
+    },
+    {
+        "key": "fine_clothes",
+        "name": "Fine Clothes",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 6,
+        "cost_cp": 1500
+    },
+    {
+        "key": "costume",
+        "name": "Costume",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 4,
+        "cost_cp": 500
     }
 ]

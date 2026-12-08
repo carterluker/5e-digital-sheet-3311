@@ -56,5 +56,155 @@
                 "gold": 50
             }
         ]
+    },
+    {
+        "key": "acolyte",
+        "name": "Acolyte",
+        "description": "You devoted yourself to service in a temple, performing rites and tending the faithful.",
+        "source": "SRD 5.2",
+        "feat_key": "magic_initiate_cleric",
+        "ability_options": [
+            "intelligence",
+            "wisdom",
+            "charisma"
+        ],
+        "skill_proficiencies": [
+            "insight",
+            "religion"
+        ],
+        "tool_proficiency": "Calligrapher's Supplies",
+        "equipment": [
+            {
+                "option": "A",
+                "items": [
+                    {
+                        "key": "calligraphers_supplies",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "book",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "holy_symbol",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "parchment",
+                        "quantity": 10
+                    },
+                    {
+                        "key": "robe",
+                        "quantity": 1
+                    }
+                ],
+                "gold": 8
+            },
+            {
+                "option": "B",
+                "items": [],
+                "gold": 50
+            }
+        ]
+    },
+    {
+        "key": "criminal",
+        "name": "Criminal",
+        "description": "You earned your living outside the law, as a thief, smuggler or enforcer.",
+        "source": "SRD 5.2",
+        "feat_key": "alert",
+        "ability_options": [
+            "dexterity",
+            "constitution",
+            "intelligence"
+        ],
+        "skill_proficiencies": [
+            "sleight_of_hand",
+            "stealth"
+        ],
+        "tool_proficiency": "Thieves' Tools",
+        "equipment": [
+            {
+                "option": "A",
+                "items": [
+                    {
+                        "key": "dagger",
+                        "quantity": 2
+                    },
+                    {
+                        "key": "thieves_tools",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "crowbar",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "pouch",
+                        "quantity": 2
+                    },
+                    {
+                        "key": "travelers_clothes",
+                        "quantity": 1
+                    }
+                ],
+                "gold": 16
+            },
+            {
+                "option": "B",
+                "items": [],
+                "gold": 50
+            }
+        ]
+    },
+    {
+        "key": "sage",
+        "name": "Sage",
+        "description": "You spent years learning the lore of the multiverse, studying manuscripts and scrolls.",
+        "source": "SRD 5.2",
+        "feat_key": "magic_initiate_wizard",
+        "ability_options": [
+            "constitution",
+            "intelligence",
+            "wisdom"
+        ],
+        "skill_proficiencies": [
+            "arcana",
+            "history"
+        ],
+        "tool_proficiency": "Calligrapher's Supplies",
+        "equipment": [
+            {
+                "option": "A",
+                "items": [
+                    {
+                        "key": "quarterstaff",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "calligraphers_supplies",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "book",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "parchment",
+                        "quantity": 8
+                    },
+                    {
+                        "key": "robe",
+                        "quantity": 1
+                    }
+                ],
+                "gold": 8
+            },
+            {
+                "option": "B",
+                "items": [],
+                "gold": 50
+            }
+        ]
     }
 ]
