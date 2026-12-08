@@ -6,12 +6,14 @@
             {
                 "type": "proficiency",
                 "category": "armor",
-                "value": "Light armor"
+                "value": "Light armor",
+                "starting_class_only": true
             },
             {
                 "type": "proficiency",
                 "category": "armor",
-                "value": "Medium armor"
+                "value": "Medium armor",
+                "starting_class_only": true
             },
             {
                 "type": "proficiency",
@@ -21,7 +23,8 @@
             {
                 "type": "proficiency",
                 "category": "weapon",
-                "value": "Simple weapons"
+                "value": "Simple weapons",
+                "starting_class_only": true
             },
             {
                 "type": "proficiency",
@@ -51,7 +54,8 @@
                     "nature",
                     "perception",
                     "survival"
-                ]
+                ],
+                "starting_class_only": true
             }
         ]
     },
@@ -108,7 +112,14 @@
             {
                 "type": "proficiency",
                 "category": "weapon",
-                "value": "Simple weapons"
+                "value": "Simple weapons",
+                "starting_class_only": true
+            },
+            {
+                "type": "spell_capacity",
+                "class_key": "wizard",
+                "cantrips": 3,
+                "prepared": 4
             }
         ],
         "feature_keys": [
@@ -130,21 +141,28 @@
                     "medicine",
                     "nature",
                     "religion"
-                ]
+                ],
+                "starting_class_only": true
             },
             {
                 "selector_key": "wizard_cantrips",
                 "choice_type": "spell",
                 "label": "Choose 3 Wizard cantrips",
                 "count": 3,
-                "spell_list_key": "wizard_spells"
+                "spell_list_key": "wizard_spells",
+                "options": [
+                    0
+                ]
             },
             {
                 "selector_key": "wizard_spellbook",
                 "choice_type": "spell",
                 "label": "Choose 6 level 1 spells for your spellbook",
                 "count": 6,
-                "spell_list_key": "wizard_spells"
+                "spell_list_key": "wizard_spells",
+                "options": [
+                    1
+                ]
             }
         ]
     },
@@ -168,13 +186,51 @@
                     "nature",
                     "religion"
                 ]
+            },
+            {
+                "selector_key": "wizard_spellbook_2",
+                "choice_type": "spell",
+                "label": "Add 2 spells to your spellbook",
+                "count": 2,
+                "spell_list_key": "wizard_spells",
+                "options": [
+                    1
+                ]
+            }
+        ],
+        "effects": [
+            {
+                "type": "spell_capacity",
+                "class_key": "wizard",
+                "cantrips": 3,
+                "prepared": 5
             }
         ]
     },
     {
         "class_key": "wizard",
         "level": 3,
-        "grants_subclass": true
+        "grants_subclass": true,
+        "effects": [
+            {
+                "type": "spell_capacity",
+                "class_key": "wizard",
+                "cantrips": 3,
+                "prepared": 6
+            }
+        ],
+        "choices": [
+            {
+                "selector_key": "wizard_spellbook_3",
+                "choice_type": "spell",
+                "label": "Add 2 spells to your spellbook",
+                "count": 2,
+                "spell_list_key": "wizard_spells",
+                "options": [
+                    1
+                ]
+            }
+        ]
     },
     {
         "subclass_key": "evoker",
@@ -218,6 +274,15 @@
                     "stealth",
                     "survival"
                 ]
+            },
+            {
+                "selector_key": "versatile",
+                "choice_type": "feat",
+                "label": "Versatile: choose an Origin feat",
+                "count": 1,
+                "options": [
+                    "origin"
+                ]
             }
         ]
     },
@@ -235,6 +300,59 @@
                 "label": "Choose your Draconic Ancestry",
                 "count": 1,
                 "feature_list_key": "draconic_ancestries"
+            }
+        ]
+    },
+    {
+        "class_key": "barbarian",
+        "level": 4,
+        "allow_improvement": true
+    },
+    {
+        "class_key": "barbarian",
+        "level": 5,
+        "feature_keys": [
+            "extra_attack",
+            "fast_movement"
+        ]
+    },
+    {
+        "class_key": "wizard",
+        "level": 4,
+        "allow_improvement": true,
+        "effects": [
+            {
+                "type": "spell_capacity",
+                "class_key": "wizard",
+                "cantrips": 4,
+                "prepared": 7
+            }
+        ],
+        "choices": [
+            {
+                "selector_key": "wizard_cantrip_4",
+                "choice_type": "spell",
+                "label": "Choose a Wizard cantrip",
+                "count": 1,
+                "spell_list_key": "wizard_spells",
+                "options": [
+                    0
+                ]
+            }
+        ]
+    },
+    {
+        "class_key": "wizard",
+        "level": 5,
+        "feature_keys": [
+            "memorize_spell"
+        ],
+        "effects": [
+            {
+                "type": "spell_capacity",
+                "class_key": "wizard",
+                "cantrips": 4,
+                "prepared": 9
             }
         ]
     }

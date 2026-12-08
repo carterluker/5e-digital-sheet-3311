@@ -1,0 +1,1122 @@
+[
+    {
+        "key": "club",
+        "name": "Club",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 10,
+        "weapon": {
+            "category": "simple",
+            "kind": "melee",
+            "damage": "1d4",
+            "damage_type": "bludgeoning",
+            "properties": [
+                "light"
+            ],
+            "mastery": "slow"
+        }
+    },
+    {
+        "key": "dagger",
+        "name": "Dagger",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 1,
+        "cost_cp": 200,
+        "weapon": {
+            "category": "simple",
+            "kind": "melee",
+            "damage": "1d4",
+            "damage_type": "piercing",
+            "properties": [
+                "finesse",
+                "light",
+                "thrown"
+            ],
+            "mastery": "nick",
+            "range": {
+                "normal": 20,
+                "long": 60
+            }
+        }
+    },
+    {
+        "key": "greatclub",
+        "name": "Greatclub",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 10,
+        "cost_cp": 20,
+        "weapon": {
+            "category": "simple",
+            "kind": "melee",
+            "damage": "1d8",
+            "damage_type": "bludgeoning",
+            "properties": [
+                "two_handed"
+            ],
+            "mastery": "push"
+        }
+    },
+    {
+        "key": "handaxe",
+        "name": "Handaxe",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 500,
+        "weapon": {
+            "category": "simple",
+            "kind": "melee",
+            "damage": "1d6",
+            "damage_type": "slashing",
+            "properties": [
+                "light",
+                "thrown"
+            ],
+            "mastery": "vex",
+            "range": {
+                "normal": 20,
+                "long": 60
+            }
+        }
+    },
+    {
+        "key": "javelin",
+        "name": "Javelin",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 50,
+        "weapon": {
+            "category": "simple",
+            "kind": "melee",
+            "damage": "1d6",
+            "damage_type": "piercing",
+            "properties": [
+                "thrown"
+            ],
+            "mastery": "slow",
+            "range": {
+                "normal": 30,
+                "long": 120
+            }
+        }
+    },
+    {
+        "key": "light_hammer",
+        "name": "Light Hammer",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 200,
+        "weapon": {
+            "category": "simple",
+            "kind": "melee",
+            "damage": "1d4",
+            "damage_type": "bludgeoning",
+            "properties": [
+                "light",
+                "thrown"
+            ],
+            "mastery": "nick",
+            "range": {
+                "normal": 20,
+                "long": 60
+            }
+        }
+    },
+    {
+        "key": "mace",
+        "name": "Mace",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 4,
+        "cost_cp": 500,
+        "weapon": {
+            "category": "simple",
+            "kind": "melee",
+            "damage": "1d6",
+            "damage_type": "bludgeoning",
+            "properties": [],
+            "mastery": "sap"
+        }
+    },
+    {
+        "key": "quarterstaff",
+        "name": "Quarterstaff",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 4,
+        "cost_cp": 20,
+        "weapon": {
+            "category": "simple",
+            "kind": "melee",
+            "damage": "1d6",
+            "damage_type": "bludgeoning",
+            "properties": [
+                "versatile"
+            ],
+            "mastery": "topple",
+            "versatile_damage": "1d8"
+        }
+    },
+    {
+        "key": "sickle",
+        "name": "Sickle",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 100,
+        "weapon": {
+            "category": "simple",
+            "kind": "melee",
+            "damage": "1d4",
+            "damage_type": "slashing",
+            "properties": [
+                "light"
+            ],
+            "mastery": "nick"
+        }
+    },
+    {
+        "key": "spear",
+        "name": "Spear",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 3,
+        "cost_cp": 100,
+        "weapon": {
+            "category": "simple",
+            "kind": "melee",
+            "damage": "1d6",
+            "damage_type": "piercing",
+            "properties": [
+                "thrown",
+                "versatile"
+            ],
+            "mastery": "sap",
+            "versatile_damage": "1d8",
+            "range": {
+                "normal": 20,
+                "long": 60
+            }
+        }
+    },
+    {
+        "key": "dart",
+        "name": "Dart",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 0.25,
+        "cost_cp": 5,
+        "weapon": {
+            "category": "simple",
+            "kind": "ranged",
+            "damage": "1d4",
+            "damage_type": "piercing",
+            "properties": [
+                "finesse",
+                "thrown"
+            ],
+            "mastery": "vex",
+            "range": {
+                "normal": 20,
+                "long": 60
+            }
+        }
+    },
+    {
+        "key": "light_crossbow",
+        "name": "Light Crossbow",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 5,
+        "cost_cp": 2500,
+        "weapon": {
+            "category": "simple",
+            "kind": "ranged",
+            "damage": "1d8",
+            "damage_type": "piercing",
+            "properties": [
+                "ammunition",
+                "loading",
+                "two_handed"
+            ],
+            "mastery": "slow",
+            "range": {
+                "normal": 80,
+                "long": 320
+            }
+        }
+    },
+    {
+        "key": "shortbow",
+        "name": "Shortbow",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 2500,
+        "weapon": {
+            "category": "simple",
+            "kind": "ranged",
+            "damage": "1d6",
+            "damage_type": "piercing",
+            "properties": [
+                "ammunition",
+                "two_handed"
+            ],
+            "mastery": "vex",
+            "range": {
+                "normal": 80,
+                "long": 320
+            }
+        }
+    },
+    {
+        "key": "sling",
+        "name": "Sling",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 0,
+        "cost_cp": 10,
+        "weapon": {
+            "category": "simple",
+            "kind": "ranged",
+            "damage": "1d4",
+            "damage_type": "bludgeoning",
+            "properties": [
+                "ammunition"
+            ],
+            "mastery": "slow",
+            "range": {
+                "normal": 30,
+                "long": 120
+            }
+        }
+    },
+    {
+        "key": "battleaxe",
+        "name": "Battleaxe",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 4,
+        "cost_cp": 1000,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d8",
+            "damage_type": "slashing",
+            "properties": [
+                "versatile"
+            ],
+            "mastery": "topple",
+            "versatile_damage": "1d10"
+        }
+    },
+    {
+        "key": "flail",
+        "name": "Flail",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 1000,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d8",
+            "damage_type": "bludgeoning",
+            "properties": [],
+            "mastery": "sap"
+        }
+    },
+    {
+        "key": "glaive",
+        "name": "Glaive",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 6,
+        "cost_cp": 2000,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d10",
+            "damage_type": "slashing",
+            "properties": [
+                "heavy",
+                "reach",
+                "two_handed"
+            ],
+            "mastery": "graze"
+        }
+    },
+    {
+        "key": "greataxe",
+        "name": "Greataxe",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 7,
+        "cost_cp": 3000,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d12",
+            "damage_type": "slashing",
+            "properties": [
+                "heavy",
+                "two_handed"
+            ],
+            "mastery": "cleave"
+        }
+    },
+    {
+        "key": "greatsword",
+        "name": "Greatsword",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 6,
+        "cost_cp": 5000,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "2d6",
+            "damage_type": "slashing",
+            "properties": [
+                "heavy",
+                "two_handed"
+            ],
+            "mastery": "graze"
+        }
+    },
+    {
+        "key": "halberd",
+        "name": "Halberd",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 6,
+        "cost_cp": 2000,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d10",
+            "damage_type": "slashing",
+            "properties": [
+                "heavy",
+                "reach",
+                "two_handed"
+            ],
+            "mastery": "cleave"
+        }
+    },
+    {
+        "key": "lance",
+        "name": "Lance",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 6,
+        "cost_cp": 1000,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d10",
+            "damage_type": "piercing",
+            "properties": [
+                "heavy",
+                "reach",
+                "two_handed"
+            ],
+            "mastery": "topple"
+        }
+    },
+    {
+        "key": "longsword",
+        "name": "Longsword",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 3,
+        "cost_cp": 1500,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d8",
+            "damage_type": "slashing",
+            "properties": [
+                "versatile"
+            ],
+            "mastery": "sap",
+            "versatile_damage": "1d10"
+        }
+    },
+    {
+        "key": "maul",
+        "name": "Maul",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 10,
+        "cost_cp": 1000,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "2d6",
+            "damage_type": "bludgeoning",
+            "properties": [
+                "heavy",
+                "two_handed"
+            ],
+            "mastery": "topple"
+        }
+    },
+    {
+        "key": "morningstar",
+        "name": "Morningstar",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 4,
+        "cost_cp": 1500,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d8",
+            "damage_type": "piercing",
+            "properties": [],
+            "mastery": "sap"
+        }
+    },
+    {
+        "key": "pike",
+        "name": "Pike",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 18,
+        "cost_cp": 500,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d10",
+            "damage_type": "piercing",
+            "properties": [
+                "heavy",
+                "reach",
+                "two_handed"
+            ],
+            "mastery": "push"
+        }
+    },
+    {
+        "key": "rapier",
+        "name": "Rapier",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 2500,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d8",
+            "damage_type": "piercing",
+            "properties": [
+                "finesse"
+            ],
+            "mastery": "vex"
+        }
+    },
+    {
+        "key": "scimitar",
+        "name": "Scimitar",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 3,
+        "cost_cp": 2500,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d6",
+            "damage_type": "slashing",
+            "properties": [
+                "finesse",
+                "light"
+            ],
+            "mastery": "nick"
+        }
+    },
+    {
+        "key": "shortsword",
+        "name": "Shortsword",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 1000,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d6",
+            "damage_type": "piercing",
+            "properties": [
+                "finesse",
+                "light"
+            ],
+            "mastery": "vex"
+        }
+    },
+    {
+        "key": "trident",
+        "name": "Trident",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 4,
+        "cost_cp": 500,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d8",
+            "damage_type": "piercing",
+            "properties": [
+                "thrown",
+                "versatile"
+            ],
+            "mastery": "topple",
+            "versatile_damage": "1d10",
+            "range": {
+                "normal": 20,
+                "long": 60
+            }
+        }
+    },
+    {
+        "key": "warhammer",
+        "name": "Warhammer",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 5,
+        "cost_cp": 1500,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d8",
+            "damage_type": "bludgeoning",
+            "properties": [
+                "versatile"
+            ],
+            "mastery": "push",
+            "versatile_damage": "1d10"
+        }
+    },
+    {
+        "key": "war_pick",
+        "name": "War Pick",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 500,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d8",
+            "damage_type": "piercing",
+            "properties": [
+                "versatile"
+            ],
+            "mastery": "sap",
+            "versatile_damage": "1d10"
+        }
+    },
+    {
+        "key": "whip",
+        "name": "Whip",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 3,
+        "cost_cp": 200,
+        "weapon": {
+            "category": "martial",
+            "kind": "melee",
+            "damage": "1d4",
+            "damage_type": "slashing",
+            "properties": [
+                "finesse",
+                "reach"
+            ],
+            "mastery": "slow"
+        }
+    },
+    {
+        "key": "blowgun",
+        "name": "Blowgun",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 1,
+        "cost_cp": 1000,
+        "weapon": {
+            "category": "martial",
+            "kind": "ranged",
+            "damage": "1",
+            "damage_type": "piercing",
+            "properties": [
+                "ammunition",
+                "loading"
+            ],
+            "mastery": "vex",
+            "range": {
+                "normal": 25,
+                "long": 100
+            }
+        }
+    },
+    {
+        "key": "hand_crossbow",
+        "name": "Hand Crossbow",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 3,
+        "cost_cp": 7500,
+        "weapon": {
+            "category": "martial",
+            "kind": "ranged",
+            "damage": "1d6",
+            "damage_type": "piercing",
+            "properties": [
+                "ammunition",
+                "light",
+                "loading"
+            ],
+            "mastery": "vex",
+            "range": {
+                "normal": 30,
+                "long": 120
+            }
+        }
+    },
+    {
+        "key": "heavy_crossbow",
+        "name": "Heavy Crossbow",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 18,
+        "cost_cp": 5000,
+        "weapon": {
+            "category": "martial",
+            "kind": "ranged",
+            "damage": "1d10",
+            "damage_type": "piercing",
+            "properties": [
+                "ammunition",
+                "heavy",
+                "loading",
+                "two_handed"
+            ],
+            "mastery": "push",
+            "range": {
+                "normal": 100,
+                "long": 400
+            }
+        }
+    },
+    {
+        "key": "longbow",
+        "name": "Longbow",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 2,
+        "cost_cp": 5000,
+        "weapon": {
+            "category": "martial",
+            "kind": "ranged",
+            "damage": "1d8",
+            "damage_type": "piercing",
+            "properties": [
+                "ammunition",
+                "heavy",
+                "two_handed"
+            ],
+            "mastery": "slow",
+            "range": {
+                "normal": 150,
+                "long": 600
+            }
+        }
+    },
+    {
+        "key": "musket",
+        "name": "Musket",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 10,
+        "cost_cp": 50000,
+        "weapon": {
+            "category": "martial",
+            "kind": "ranged",
+            "damage": "1d12",
+            "damage_type": "piercing",
+            "properties": [
+                "ammunition",
+                "loading",
+                "two_handed"
+            ],
+            "mastery": "slow",
+            "range": {
+                "normal": 40,
+                "long": 120
+            }
+        }
+    },
+    {
+        "key": "pistol",
+        "name": "Pistol",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "weapon",
+        "weight": 3,
+        "cost_cp": 25000,
+        "weapon": {
+            "category": "martial",
+            "kind": "ranged",
+            "damage": "1d10",
+            "damage_type": "piercing",
+            "properties": [
+                "ammunition",
+                "loading"
+            ],
+            "mastery": "vex",
+            "range": {
+                "normal": 30,
+                "long": 90
+            }
+        }
+    },
+    {
+        "key": "padded_armor",
+        "name": "Padded Armor",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 8,
+        "cost_cp": 500,
+        "armor": {
+            "category": "light",
+            "base_ac": 11,
+            "dex_cap": null,
+            "strength_requirement": null,
+            "stealth_disadvantage": true
+        }
+    },
+    {
+        "key": "leather_armor",
+        "name": "Leather Armor",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 10,
+        "cost_cp": 1000,
+        "armor": {
+            "category": "light",
+            "base_ac": 11,
+            "dex_cap": null,
+            "strength_requirement": null,
+            "stealth_disadvantage": false
+        }
+    },
+    {
+        "key": "studded_leather_armor",
+        "name": "Studded Leather Armor",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 13,
+        "cost_cp": 4500,
+        "armor": {
+            "category": "light",
+            "base_ac": 12,
+            "dex_cap": null,
+            "strength_requirement": null,
+            "stealth_disadvantage": false
+        }
+    },
+    {
+        "key": "hide_armor",
+        "name": "Hide Armor",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 12,
+        "cost_cp": 1000,
+        "armor": {
+            "category": "medium",
+            "base_ac": 12,
+            "dex_cap": 2,
+            "strength_requirement": null,
+            "stealth_disadvantage": false
+        }
+    },
+    {
+        "key": "chain_shirt",
+        "name": "Chain Shirt",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 20,
+        "cost_cp": 5000,
+        "armor": {
+            "category": "medium",
+            "base_ac": 13,
+            "dex_cap": 2,
+            "strength_requirement": null,
+            "stealth_disadvantage": false
+        }
+    },
+    {
+        "key": "scale_mail",
+        "name": "Scale Mail",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 45,
+        "cost_cp": 5000,
+        "armor": {
+            "category": "medium",
+            "base_ac": 14,
+            "dex_cap": 2,
+            "strength_requirement": null,
+            "stealth_disadvantage": true
+        }
+    },
+    {
+        "key": "breastplate",
+        "name": "Breastplate",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 20,
+        "cost_cp": 40000,
+        "armor": {
+            "category": "medium",
+            "base_ac": 14,
+            "dex_cap": 2,
+            "strength_requirement": null,
+            "stealth_disadvantage": false
+        }
+    },
+    {
+        "key": "half_plate_armor",
+        "name": "Half Plate Armor",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 40,
+        "cost_cp": 75000,
+        "armor": {
+            "category": "medium",
+            "base_ac": 15,
+            "dex_cap": 2,
+            "strength_requirement": null,
+            "stealth_disadvantage": true
+        }
+    },
+    {
+        "key": "ring_mail",
+        "name": "Ring Mail",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 40,
+        "cost_cp": 3000,
+        "armor": {
+            "category": "heavy",
+            "base_ac": 14,
+            "dex_cap": 0,
+            "strength_requirement": null,
+            "stealth_disadvantage": true
+        }
+    },
+    {
+        "key": "chain_mail",
+        "name": "Chain Mail",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 55,
+        "cost_cp": 7500,
+        "armor": {
+            "category": "heavy",
+            "base_ac": 16,
+            "dex_cap": 0,
+            "strength_requirement": 13,
+            "stealth_disadvantage": true
+        }
+    },
+    {
+        "key": "splint_armor",
+        "name": "Splint Armor",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 60,
+        "cost_cp": 20000,
+        "armor": {
+            "category": "heavy",
+            "base_ac": 17,
+            "dex_cap": 0,
+            "strength_requirement": 15,
+            "stealth_disadvantage": true
+        }
+    },
+    {
+        "key": "plate_armor",
+        "name": "Plate Armor",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "armor",
+        "weight": 65,
+        "cost_cp": 150000,
+        "armor": {
+            "category": "heavy",
+            "base_ac": 18,
+            "dex_cap": 0,
+            "strength_requirement": 15,
+            "stealth_disadvantage": true
+        }
+    },
+    {
+        "key": "shield",
+        "name": "Shield",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "shield",
+        "weight": 6,
+        "cost_cp": 1000,
+        "armor": {
+            "category": "shield",
+            "base_ac": 2,
+            "dex_cap": null,
+            "strength_requirement": null,
+            "stealth_disadvantage": false
+        }
+    },
+    {
+        "key": "arrows",
+        "name": "Arrows",
+        "description": "Ammunition for a bow. Usually bought in a quiver of 20.",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 0.05,
+        "cost_cp": 5
+    },
+    {
+        "key": "bolts",
+        "name": "Bolts",
+        "description": "Ammunition for a crossbow. Usually bought in a case of 20.",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 0.075,
+        "cost_cp": 5
+    },
+    {
+        "key": "quiver",
+        "name": "Quiver",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 1,
+        "cost_cp": 100
+    },
+    {
+        "key": "explorers_pack",
+        "name": "Explorer's Pack",
+        "description": "Backpack, bedroll, 2 flasks of oil, 10 days of rations, rope, tinderbox, 10 torches and a waterskin.",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 55,
+        "cost_cp": 1000
+    },
+    {
+        "key": "scholars_pack",
+        "name": "Scholar's Pack",
+        "description": "Backpack, book, bottle of ink, ink pen, lamp, 10 flasks of oil, 10 sheets of parchment and a tinderbox.",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 22,
+        "cost_cp": 4000
+    },
+    {
+        "key": "robe",
+        "name": "Robe",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 4,
+        "cost_cp": 100
+    },
+    {
+        "key": "travelers_clothes",
+        "name": "Traveler's Clothes",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 4,
+        "cost_cp": 200
+    },
+    {
+        "key": "spellbook",
+        "name": "Spellbook",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 3,
+        "cost_cp": 5000
+    },
+    {
+        "key": "healers_kit",
+        "name": "Healer's Kit",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "gear",
+        "weight": 3,
+        "cost_cp": 500
+    },
+    {
+        "key": "dice_set",
+        "name": "Dice Set",
+        "description": "",
+        "source": "SRD 5.2",
+        "category": "tool",
+        "weight": 0,
+        "cost_cp": 10
+    }
+]

@@ -84,5 +84,12 @@
         "source": "SRD 5.2",
         "recharge": "long_rest",
         "max_formula": "proficiency_bonus"
+    },
+    {
+        "key": "pact_slot",
+        "name": "Pact Magic Slot",
+        "description": "Warlock spell slots, all of the same level. Regained on a Short or Long Rest.",
+        "source": "SRD 5.2",
+        "recharge": "short_rest"
     }
 ]

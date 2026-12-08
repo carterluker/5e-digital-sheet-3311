@@ -241,5 +241,29 @@
                 "damage_type": "cold"
             }
         ]
+    },
+    {
+        "key": "extra_attack",
+        "name": "Extra Attack",
+        "description": "You can attack twice instead of once whenever you take the Attack action on your turn.",
+        "source": "SRD 5.2"
+    },
+    {
+        "key": "fast_movement",
+        "name": "Fast Movement",
+        "description": "Your speed increases by 10 feet while you aren't wearing Heavy armor.",
+        "source": "SRD 5.2",
+        "effects": [
+            {
+                "type": "speed_bonus",
+                "amount": 10
+            }
+        ]
+    },
+    {
+        "key": "memorize_spell",
+        "name": "Memorize Spell",
+        "description": "Whenever you finish a Short Rest, you can replace one of your prepared level 1+ Wizard spells with another level 1+ spell from your spellbook.",
+        "source": "SRD 5.2"
     }
 ]

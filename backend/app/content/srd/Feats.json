@@ -18,5 +18,85 @@
                 "amount": 2
             }
         ]
+    },
+    {
+        "key": "skilled",
+        "name": "Skilled",
+        "description": "You gain proficiency in any combination of three skills.",
+        "source": "SRD 5.2",
+        "category": "origin",
+        "repeatable": true,
+        "choices": [
+            {
+                "selector_key": "skilled_skills",
+                "choice_type": "skill",
+                "label": "Skilled: choose 3 skills",
+                "count": 3,
+                "options": [
+                    "acrobatics",
+                    "animal_handling",
+                    "arcana",
+                    "athletics",
+                    "deception",
+                    "history",
+                    "insight",
+                    "intimidation",
+                    "investigation",
+                    "medicine",
+                    "nature",
+                    "perception",
+                    "performance",
+                    "persuasion",
+                    "religion",
+                    "sleight_of_hand",
+                    "stealth",
+                    "survival"
+                ]
+            }
+        ]
+    },
+    {
+        "key": "ability_score_improvement",
+        "name": "Ability Score Improvement",
+        "description": "Increase one ability score by 2, or two ability scores by 1. This feat can't increase a score above 20.",
+        "source": "SRD 5.2",
+        "category": "general",
+        "repeatable": true,
+        "prerequisites": {
+            "level": 4
+        },
+        "choices": [
+            {
+                "selector_key": "ability_score_improvement",
+                "choice_type": "ability",
+                "label": "Increase one ability by 2 (pick it twice) or two abilities by 1",
+                "count": 2,
+                "options": [
+                    "strength",
+                    "dexterity",
+                    "constitution",
+                    "intelligence",
+                    "wisdom",
+                    "charisma"
+                ]
+            }
+        ]
+    },
+    {
+        "key": "durable",
+        "name": "Durable",
+        "description": "Your Constitution score increases by 1, to a maximum of 20. You have Advantage on Death Saving Throws.",
+        "source": "SRD 5.2",
+        "category": "general",
+        "prerequisites": {
+            "level": 4
+        },
+        "effects": [
+            {
+                "type": "ability_bonus",
+                "ability": "constitution",
+                "amount": 1
+            }
+        ]
     }
 ]

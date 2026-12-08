@@ -5,16 +5,44 @@
         "description": "A fierce warrior driven by primal rage, who fights with raw strength and shrugs off blows that would fell others.",
         "source": "SRD 5.2",
         "hit_die": 12,
-        "primary_abilities": ["strength"],
-        "saving_throws": ["strength", "constitution"],
+        "primary_abilities": [
+            "strength"
+        ],
+        "saving_throws": [
+            "strength",
+            "constitution"
+        ],
         "spellcasting_ability": null,
         "caster_type": "none",
         "prepares_spells": false,
         "subclass_level": 3,
-        "multiclass_prerequisites": {"strength": 13},
+        "multiclass_prerequisites": {
+            "strength": 13
+        },
         "starting_equipment": [
-            {"option": "A", "items": ["Greataxe", "Handaxe x4", "Explorer's Pack"], "gold": 15},
-            {"option": "B", "items": [], "gold": 75}
+            {
+                "option": "A",
+                "items": [
+                    {
+                        "key": "greataxe",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "handaxe",
+                        "quantity": 4
+                    },
+                    {
+                        "key": "explorers_pack",
+                        "quantity": 1
+                    }
+                ],
+                "gold": 15
+            },
+            {
+                "option": "B",
+                "items": [],
+                "gold": 75
+            }
         ]
     },
     {
@@ -23,17 +51,53 @@
         "description": "A scholarly magic-user who studies the arcane, recording spells in a spellbook and shaping them with careful preparation.",
         "source": "SRD 5.2",
         "hit_die": 6,
-        "primary_abilities": ["intelligence"],
-        "saving_throws": ["intelligence", "wisdom"],
+        "primary_abilities": [
+            "intelligence"
+        ],
+        "saving_throws": [
+            "intelligence",
+            "wisdom"
+        ],
         "spellcasting_ability": "intelligence",
         "caster_type": "full",
         "prepares_spells": true,
         "spell_list_key": "wizard_spells",
         "subclass_level": 3,
-        "multiclass_prerequisites": {"intelligence": 13},
+        "multiclass_prerequisites": {
+            "intelligence": 13
+        },
         "starting_equipment": [
-            {"option": "A", "items": ["Dagger x2", "Arcane Focus (Quarterstaff)", "Robe", "Spellbook", "Scholar's Pack"], "gold": 5},
-            {"option": "B", "items": [], "gold": 55}
+            {
+                "option": "A",
+                "items": [
+                    {
+                        "key": "dagger",
+                        "quantity": 2
+                    },
+                    {
+                        "key": "quarterstaff",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "robe",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "spellbook",
+                        "quantity": 1
+                    },
+                    {
+                        "key": "scholars_pack",
+                        "quantity": 1
+                    }
+                ],
+                "gold": 5
+            },
+            {
+                "option": "B",
+                "items": [],
+                "gold": 55
+            }
         ]
     }
 ]
