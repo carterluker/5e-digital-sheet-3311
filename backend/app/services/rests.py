@@ -1,9 +1,7 @@
 """Short and long rests (SRD 5.2).
 
-Short rest: spend hit dice to heal (the player rolls them and sends the total; each die adds the Constitution
-modifier), and recover resources that recharge on a short rest, such as Pact Magic slots.
-Long rest: HP back to max, temporary HP and death saves cleared, every spent hit die regained, and every resource
-and spell slot recovered.
+A short rest spends hit dice to heal and recovers short rest resources such as Pact Magic slots. A long rest
+restores HP, hit dice, spell slots and every resource, and clears temporary HP and death saves.
 """
 
 from ..errors import RuleError
@@ -30,18 +28,18 @@ def check_hit_dice(dice: dict[int, int], spent: dict[int, int], totals: dict[int
 
 
 def short_rest_healing(dice: dict[int, int], rolled_total: int | None, constitution_modifier: int) -> int:
-    """HP regained from spending hit dice: the rolled total plus the Constitution modifier for each die, and never
-    negative. The total must be possible for the dice spent."""
+    """Returns the HP regained from spending hit dice, which is the rolled total plus the Constitution modifier for
+    each die, and never negative. The total must be possible for the dice spent."""
 
-    count = sum(dice.values())
-    if count == 0:
+    dice_spent = sum(dice.values())
+    if dice_spent == 0:
         return 0
     if rolled_total is None:
         raise RestError("Enter the total you rolled on your hit dice.")
-    highest = sum(die * n for die, n in dice.items())
-    if not count <= rolled_total <= highest:
-        raise RestError(f"A roll of those dice totals between {count} and {highest}.")
-    return max(0, rolled_total + constitution_modifier * count)
+    highest = sum(die * count for die, count in dice.items())
+    if not dice_spent <= rolled_total <= highest:
+        raise RestError(f"A roll of those dice totals between {dice_spent} and {highest}.")
+    return max(0, rolled_total + constitution_modifier * dice_spent)
 
 
 def take_rest(character: Character, request: RestRequest, db: Session) -> None:

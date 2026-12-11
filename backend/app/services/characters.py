@@ -65,9 +65,9 @@ def _resolve_creation_content(class_id: int, species_id: int, background_id: int
 def creation_choices(character_class: CharacterClass, species: Species, background: Background,
                      subclass: Subclass | None, scores: dict[str, int], db: Session, feat_keys: list[str] = (),
                      selections: dict[int, list[str]] | None = None) -> tuple[list[ResolvedChoice], ChoiceContext]:
-    """The level 1 choices for a new character, and the context they were resolved in: its class, subclass and
-    species at level 1, its background's origin feat, and the feats in `feat_keys`. With `selections`, the feats
-    picked in its FEAT choices are added too."""
+    """Returns the level 1 choices for a new character and the context they were resolved in. The choices come
+    from its class, subclass and species at level 1, its background's origin feat, and the feats in `feat_keys`.
+    With `selections`, the feats picked in its FEAT choices are added too."""
 
     context = ChoiceContext(
         level=1,
@@ -98,8 +98,8 @@ def get_creation_choices(class_id: int, species_id: int, background_id: int, sub
 
 def fixed_skill_proficiencies(character_class: CharacterClass, species: Species, background: Background,
                               db: Session) -> set[str]:
-    """Skills a new character is proficient in without choosing them: its background's, and any its class or
-    species grant at level 1."""
+    """Returns the skills a new character is proficient in without choosing them, from its background and from
+    its class or species at level 1."""
 
     skills = set(background.skill_proficiencies)
     for column, owner_id in ((Progression.class_id, character_class.id), (Progression.species_id, species.id)):
@@ -156,7 +156,7 @@ def create_character(user: User, new_character: NewCharacter, db: Session = Depe
     scores = {ability.value: score for ability, score in new_character.ability_scores.items()}
     final_scores = {ability: score + bonuses.get(ability, 0) for ability, score in scores.items()}
 
-    # --- Level 1 choices (a feat picked in a FEAT choice brings its own choices) ---
+    # A feat picked in a FEAT choice brings its own choices.
     choices, context = creation_choices(
         character_class, species, background, subclass, final_scores, db, selections=new_character.selections,
     )

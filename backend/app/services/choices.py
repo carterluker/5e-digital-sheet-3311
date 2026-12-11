@@ -1,8 +1,6 @@
-"""Player choices (ProgressionChoice): what can be picked, checking picks, and storing them.
+"""Offers, checks and stores the player's choices (ProgressionChoice) for character creation and leveling up.
 
-Used by character creation (level 1) and leveling up. A choice comes from a Progression (class, subclass or
-species at a level) or from a Feat, and is offered with its valid options as a ResolvedChoice.
-`validate_selections` is pure, so the rules can be tested without a database.
+`validate_selections` doesn't use the database, so the rules can be tested on their own.
 """
 
 from dataclasses import dataclass, field
@@ -41,9 +39,9 @@ class ResolvedChoice:
     choice_type: ChoiceType
     label: str
     count: int
-    source: str                                   # Shown to the player, e.g. "Barbarian 1" or "Skilled"
+    source: str  # Shown to the player, e.g. "Barbarian 1" or "Skilled"
     options: list[ChoiceOption]
-    feat_source: FeatSource = FeatSource.OTHER    # For FEAT choices: recorded on the CharacterFeat
+    feat_source: FeatSource = FeatSource.OTHER  # For FEAT choices: recorded on the CharacterFeat
 
 
 @dataclass
@@ -62,7 +60,7 @@ def _title(key: str) -> str:
 
 
 def feat_allowed(feat: Feat, context: ChoiceContext) -> bool:
-    """Whether the character can take the feat: not already taken (unless repeatable) and prerequisites met.
+    """Checks that the feat isn't already taken (unless repeatable) and that its prerequisites are met.
     Prerequisites look like {"level": 4, "abilities": {"strength": 13}}."""
 
     if feat.key in context.taken_feats and not feat.repeatable:
@@ -74,7 +72,7 @@ def feat_allowed(feat: Feat, context: ChoiceContext) -> bool:
 
 
 def choice_options(choice: ProgressionChoice, context: ChoiceContext, db: Session) -> list[ChoiceOption]:
-    """The options a player may pick for a choice."""
+    """Returns the options a player may pick for a choice."""
 
     match choice.choice_type:
         case ChoiceType.SKILL:
@@ -87,11 +85,11 @@ def choice_options(choice: ProgressionChoice, context: ChoiceContext, db: Sessio
                 spells = [spell for spell in spells if spell.level in choice.options]
             return [
                 ChoiceOption(spell.key, spell.name, spell.key not in context.known_spells)
-                for spell in sorted(spells, key=lambda s: (s.level, s.name))
+                for spell in sorted(spells, key=lambda spell: (spell.level, spell.name))
             ]
         case ChoiceType.FEATURE:
             features = choice.feature_list.features if choice.feature_list else []
-            return [ChoiceOption(feature.key, feature.name) for feature in sorted(features, key=lambda f: f.name)]
+            return [ChoiceOption(feature.key, feature.name) for feature in sorted(features, key=lambda feature: feature.name)]
         case ChoiceType.FEAT:
             categories = [FeatCategory(category) for category in choice.options or []]
             feats = db.execute(select(Feat).where(Feat.category.in_(categories)).order_by(Feat.name)).scalars()
@@ -121,7 +119,8 @@ def progression_at(column, owner_id: int | None, level: int, db: Session) -> Pro
 
 def progression_choices(progression: Progression | None, source: str, context: ChoiceContext, db: Session,
                         starting_class: bool = True, feat_source: FeatSource = FeatSource.OTHER) -> list[ResolvedChoice]:
-    """A progression's choices. When multiclassing into a class, choices marked starting_class_only are skipped."""
+    """Returns a progression's choices. When multiclassing into a class, choices marked starting_class_only are
+    skipped."""
 
     if progression is None:
         return []
@@ -133,7 +132,7 @@ def progression_choices(progression: Progression | None, source: str, context: C
 
 
 def feat_choices(feat_keys: list[str], context: ChoiceContext, db: Session) -> list[ResolvedChoice]:
-    """The choices that come with the given feats (e.g. Skilled's three skills)."""
+    """Returns the choices that come with the given feats (e.g. Skilled's three skills)."""
 
     if not feat_keys:
         return []
@@ -142,7 +141,7 @@ def feat_choices(feat_keys: list[str], context: ChoiceContext, db: Session) -> l
 
 
 def picked_feats(choices: list[ResolvedChoice], selections: dict[int, list[str]]) -> list[str]:
-    """Keys of the feats picked in FEAT choices (only valid options), whose own choices must be made too."""
+    """Returns the keys of valid feats picked in FEAT choices, since their own choices must be made too."""
 
     keys = []
     for choice in choices:
@@ -176,7 +175,7 @@ def validate_selections(choices: list[ResolvedChoice], selections: dict[int, lis
     # Skills and spells the character has, plus those picked so far in this batch
     owned = {ChoiceType.SKILL: set(proficient_skills), ChoiceType.SPELL: set(known_spells)}
     result: dict[int, list[str]] = {}
-    for choice in sorted(choices, key=lambda c: c.choice_type == ChoiceType.EXPERTISE):  # Expertise after skills
+    for choice in sorted(choices, key=lambda choice: choice.choice_type == ChoiceType.EXPERTISE):  # Expertise after skills
         kind = choice.choice_type
         picks = list(selections.get(choice.id, []))
         valid = {option.key for option in choice.options}
@@ -208,7 +207,7 @@ def validate_selections(choices: list[ResolvedChoice], selections: dict[int, lis
 
 def store_selections(character: Character, choices: list[ResolvedChoice], selections: dict[int, list[str]],
                      level: int, db: Session) -> None:
-    """Saves validated picks: a CharacterSelection per choice, plus known spells for SPELL choices and feats for
+    """Saves validated picks as a CharacterSelection per choice, plus known spells for SPELL choices and feats for
     FEAT choices."""
 
     known_spells = {spell.spell_id for spell in character.spells}

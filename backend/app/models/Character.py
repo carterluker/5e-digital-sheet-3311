@@ -113,7 +113,7 @@ class Character(ModelBase):
 
     @property
     def spent_hit_dice(self) -> dict[int, int]:
-        """hit_dice_spent by integer die size (JSONB keys are strings)."""
+        """Returns hit_dice_spent keyed by integer die size, since JSONB keys are strings."""
         return {int(die): count for die, count in (self.hit_dice_spent or {}).items()}
 
     @spent_hit_dice.setter

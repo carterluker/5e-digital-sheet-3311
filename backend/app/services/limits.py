@@ -1,9 +1,8 @@
-"""Rules limits on what the player edits on the sheet.
+"""Rules limits on what the player edits on the sheet, applied by services/sheet.py.
 
-Autosave merges several edits into one PATCH, and a rejected PATCH loses all of them. So amounts above what the
-character has (HP above max, more slots used than it has, ...) are lowered to the maximum instead of rejected.
-Only problems the sheet's own controls never produce, such as a spell that isn't on the character's lists, are
-errors. These functions are pure so they can be tested without a database; services/sheet.py applies them.
+Since a rejected autosave PATCH loses every edit merged into it, amounts above the maximum are lowered instead of
+rejected. Only problems the sheet's own controls never produce, such as a spell that isn't on the character's
+lists, are errors.
 """
 
 from ..schemas.Sheet import SheetItem, SheetSpell, SpellAccess, MAX_ATTUNED
@@ -14,7 +13,7 @@ def clamp(value: int, maximum: int) -> int:
 
 
 def clamp_hit_dice_spent(spent: dict[int, int], totals: dict[int, int]) -> dict[int, int]:
-    """Spent hit dice by die size, each at most the character's dice of that size (0 for sizes it no longer has)."""
+    """Caps spent hit dice at the character's dice of each size (0 for sizes it no longer has)."""
     return {die: clamp(count, totals.get(die, 0)) for die, count in spent.items()}
 
 

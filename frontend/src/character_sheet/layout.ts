@@ -1,12 +1,11 @@
 import type { Layout } from 'react-grid-layout'
 
-/*
-Default layout, based on the paper 5e sheet. Items: i = panel ID, x/y = column/row, w/h = size in columns/rows.
-12 columns; pages stack vertically: page 1 (y 0-37), page 2 (y 38-60), page 3 (y 61+).
-Keep it compact (no empty rows above an item): the grid compacts it on load, which would autosave as a user edit.
-*/
+/**
+ * The default 12 column layout, based on the paper 5e sheet, with its three pages stacked vertically.
+ * Keep it compact with no empty rows above an item, since the grid compacts it on load and that autosaves as a user edit.
+ */
 export const defaultLayout: Layout = [
-	// --- Page 1 ---
+	// Page 1
 	{ i: 'character-info', x: 0, y: 0, w: 12, h: 3 },
 	{ i: 'ability-scores', x: 0, y: 3, w: 2, h: 19 },
 	{ i: 'bonuses', x: 2, y: 3, w: 3, h: 3 },
@@ -23,7 +22,7 @@ export const defaultLayout: Layout = [
 	{ i: 'resources', x: 0, y: 28, w: 4, h: 6 },
 	{ i: 'inventory', x: 4, y: 28, w: 8, h: 10 },
 
-	// --- Page 2 ---
+	// Page 2
 	{ i: 'appearance-info', x: 0, y: 38, w: 12, h: 3 },
 	{ i: 'appearance', x: 0, y: 41, w: 4, h: 8 },
 	{ i: 'allies', x: 4, y: 41, w: 8, h: 8 },
@@ -31,7 +30,7 @@ export const defaultLayout: Layout = [
 	{ i: 'additional-features', x: 4, y: 49, w: 8, h: 8 },
 	{ i: 'treasure', x: 4, y: 57, w: 8, h: 4 },
 
-	// --- Page 3 ---
+	// Page 3
 	{ i: 'spellcasting-info', x: 0, y: 61, w: 12, h: 3 },
 	{ i: 'cantrips', x: 0, y: 64, w: 4, h: 6 },
 	{ i: 'spells-1', x: 0, y: 70, w: 4, h: 8 },
@@ -45,7 +44,7 @@ export const defaultLayout: Layout = [
 	{ i: 'spells-9', x: 8, y: 84, w: 4, h: 6 },
 ]
 
-/** The saved layout, or the default. Panels missing from it get their default size, placed below the rest. */
+/** Returns the saved layout, or the default. Panels missing from it get their default size, placed below the rest. */
 export function resolveLayout(saved: Layout | null): Layout {
 	if (saved === null) {
 		return defaultLayout

@@ -21,12 +21,12 @@ class WeaponStats(BaseModel):
 
     category: Literal["simple", "martial"]
     kind: Literal["melee", "ranged"]
-    damage: str = Field(min_length=1, max_length=20)        # e.g. "1d8"
-    damage_type: str = Field(min_length=1, max_length=20)   # e.g. "slashing"
+    damage: str = Field(min_length=1, max_length=20)  # e.g. "1d8"
+    damage_type: str = Field(min_length=1, max_length=20)  # e.g. "slashing"
     properties: list[WeaponProperty] = Field(default_factory=list)
-    versatile_damage: str | None = None                      # Two-handed damage of a versatile weapon
-    range: WeaponRange | None = None                         # Ranged and thrown weapons
-    mastery: str | None = None                               # Weapon mastery property, e.g. "sap"
+    versatile_damage: str | None = None  # Two-handed damage of a versatile weapon
+    range: WeaponRange | None = None  # Ranged and thrown weapons
+    mastery: str | None = None  # Weapon mastery property, e.g. "sap"
 
 
 class ArmorStats(BaseModel):
@@ -41,7 +41,7 @@ class ArmorStats(BaseModel):
 
     @property
     def proficiency(self) -> str:
-        """The armor proficiency needed to use it without penalty, as granted by proficiency effects."""
+        """Returns the armor proficiency needed to use it without penalty, as granted by proficiency effects."""
         return "Shields" if self.category == "shield" else f"{self.category.title()} armor"
 
 

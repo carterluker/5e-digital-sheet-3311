@@ -39,13 +39,13 @@ function Choices({ choices, selections, onChange }: ChoicesProps) {
 						{required === 0 && <p className="empty">Nothing left to choose.</p>}
 
 						{required > 0 && (choice.choice_type === 'ability' || required === 1) && (
-							Array.from({ length: required }, (_, n) => (
+							Array.from({ length: required }, (_, index) => (
 								<select
-									key={n}
-									value={picks[n] ?? ''}
+									key={index}
+									value={picks[index] ?? ''}
 									onChange={(e) => {
 										const next = [...picks]
-										next[n] = e.target.value
+										next[index] = e.target.value
 										set(choice, next.filter(Boolean))
 									}}
 								>

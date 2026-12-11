@@ -716,7 +716,7 @@
 	color: var(--ink-soft);
 }
 
-/* --- Short rest dialog --- */
+/* --- Short and long rest dialogs --- */
 
 .rest-dialog {
 	max-width: 380px;

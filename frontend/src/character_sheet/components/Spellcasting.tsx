@@ -19,10 +19,10 @@ export function SpellcastingInfo() {
 	const join = (values: string[]) => (casters.length > 0 ? values.join(' / ') : undefined)
 	return (
 		<Panel title="Spellcasting" variant="banner">
-			<ReadOnlyValue label="Spellcasting Class" value={join(casters.map((c) => c.class_name))} />
-			<ReadOnlyValue label="Spellcasting Ability" value={join(casters.map((c) => titleCase(c.ability)))} />
-			<ReadOnlyValue label="Spell Save DC" value={join(casters.map((c) => String(c.save_dc)))} />
-			<ReadOnlyValue label="Spell Attack Bonus" value={join(casters.map((c) => formatBonus(c.attack_bonus)))} />
+			<ReadOnlyValue label="Spellcasting Class" value={join(casters.map((caster) => caster.class_name))} />
+			<ReadOnlyValue label="Spellcasting Ability" value={join(casters.map((caster) => titleCase(caster.ability)))} />
+			<ReadOnlyValue label="Spell Save DC" value={join(casters.map((caster) => String(caster.save_dc)))} />
+			<ReadOnlyValue label="Spell Attack Bonus" value={join(casters.map((caster) => formatBonus(caster.attack_bonus)))} />
 			{access.cantrips_max !== null && <ReadOnlyValue label="Cantrips Known" value={`${counts.cantrips} / ${access.cantrips_max}`} />}
 			{access.prepared_max !== null && <ReadOnlyValue label="Spells Prepared" value={`${counts.prepared} / ${access.prepared_max}`} />}
 			{pact && (

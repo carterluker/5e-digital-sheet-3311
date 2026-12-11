@@ -37,7 +37,7 @@ class ProgressionChoice(ModelBase):
 
     count: Mapped[int] = mapped_column(default=1)
     replace_count: Mapped[int] = mapped_column(default=0)  # Previously chosen options that may be swapped out
-    label: Mapped[str] = mapped_column(String(255))         # Player-facing, e.g. "Choose a Fighting Style"
+    label: Mapped[str] = mapped_column(String(255))  # Player-facing, e.g. "Choose a Fighting Style"
     selector_key: Mapped[str] = mapped_column(String(100))  # Stable identifier, e.g. "fighting_style"
     starting_class_only: Mapped[bool] = mapped_column(default=False)  # Not offered when multiclassing into the class
 

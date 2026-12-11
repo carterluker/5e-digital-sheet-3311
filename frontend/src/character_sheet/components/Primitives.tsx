@@ -3,11 +3,7 @@ import type { ReactNode } from 'react'
 import { useSheet } from '../sheet/SheetContext'
 import type { BooleanFieldName, NumberFieldName, TextFieldName } from '../sheet/types'
 
-/*
-`variant` picks a body layout in character_sheet.css:
-- stats: large boxed numbers side by side (AC, hit points)
-- banner: values written over labels, like the top of the paper sheet
-*/
+/** A sheet panel; `variant` picks a body layout from character_sheet.css (boxed numbers, or values over labels). */
 export function Panel({ title, variant, children }: { title: string; variant?: 'stats' | 'banner'; children: ReactNode }) {
 	return (
 		<div className={variant ? `panel panel--${variant}` : 'panel'}>
@@ -17,7 +13,7 @@ export function Panel({ title, variant, children }: { title: string; variant?: '
 	)
 }
 
-// --- Saved inputs: each is bound to one character field and saves through edits.setField ---
+// --- Saved Inputs ---
 
 export function Field({ label, name }: { label: string; name: TextFieldName }) {
 	const { sheet, edits } = useSheet()
@@ -39,7 +35,7 @@ export function NumberField({ label, name, max }: { label: string; name: NumberF
 	return <CountField label={label} value={sheet.fields[name]} max={max} onChange={(value) => edits.setField(name, value)} />
 }
 
-// --- Count inputs: whole numbers kept between min and max (blank or invalid typing counts as min) ---
+// --- Count Inputs ---
 
 interface CountProps {
 	value: number
@@ -48,6 +44,7 @@ interface CountProps {
 	onChange: (value: number) => void
 }
 
+/** A whole number input kept between min and max, where blank or invalid typing counts as min. */
 export function CountInput({ value, min = 0, max = Infinity, onChange }: CountProps) {
 	const { edits } = useSheet()
 	return (
@@ -108,7 +105,7 @@ export function TextPanel({ title, name }: { title: string; name: TextFieldName 
 	)
 }
 
-// --- Display only: computed or set elsewhere, never saved from the sheet ---
+// --- Display Only ---
 
 export function ReadOnlyValue({ label, value }: { label: string; value?: ReactNode }) {
 	return (

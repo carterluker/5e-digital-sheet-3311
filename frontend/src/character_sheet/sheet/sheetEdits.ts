@@ -4,14 +4,12 @@ import type { Layout } from 'react-grid-layout'
 import { resolveLayout } from '../layout'
 import type { CharacterSheet, LayoutItem, SheetAttack, SheetFields, SheetItem, SheetPatch } from './types'
 
-/*
-Every save trigger on the sheet lives here; components call these and never queue saves themselves.
-Each edit computes the next sheet from `sheetRef` and calls `commit(next, patch)`, which shows it and queues `patch`.
-Amounts are capped as the server caps them (backend/app/services/limits.py), so the screen shows what is saved.
-*/
-
+/**
+ * Every save trigger on the sheet, so components never queue saves themselves.
+ * Amounts are capped as backend/app/services/limits.py caps them, so the screen shows what is saved.
+ */
 export interface SheetEdits {
-	// --- Character fields ---
+	// --- Character Fields ---
 	setField: <K extends keyof SheetFields>(name: K, value: SheetFields[K]) => void
 	setHitDiceSpent: (die: number, spent: number) => void
 
@@ -19,19 +17,19 @@ export interface SheetEdits {
 	setLayout: (layout: Layout) => void
 	resetLayout: () => void
 
-	// --- Lists (each replaces the whole list) ---
+	// --- Lists ---
 	setAttacks: (attacks: SheetAttack[]) => void
 	setItems: (items: SheetItem[]) => void
 
-	// --- Spells and resources ---
+	// --- Spells and Resources ---
 	chooseSpell: (previousId: number | null, nextId: number | null) => void
 	setSpellPrepared: (spellId: number, prepared: boolean) => void
 	setSlotsUsed: (level: number, used: number) => void
 	setPactSlotsUsed: (used: number) => void
 	setResourceUsed: (key: string, used: number) => void
 
-	// --- Not edits: nothing is saved ---
-	flush: () => Promise<void>                          // Sends queued changes now; resolves when nothing is left
+	// --- Not Saved ---
+	flush: () => Promise<void>  // Sends queued changes now; resolves when nothing is left
 	replaceSheet: (sheet: CharacterSheet) => void  // After a rest or level up, which return the new sheet
 }
 
@@ -64,7 +62,6 @@ export function createSheetEdits(
 	}
 
 	return {
-		// --- Character fields ---
 		setField(name, value) {
 			const sheet = current()
 			if (name === 'current_hp') {
@@ -88,7 +85,6 @@ export function createSheetEdits(
 			)
 		},
 
-		// --- Layout ---
 		setLayout(layout) {
 			const sheet = current()
 			// react-grid-layout reports the layout on mount too; only real moves and resizes are saved.
@@ -103,7 +99,6 @@ export function createSheetEdits(
 			commit({ ...current(), layout: null }, { layout: null })
 		},
 
-		// --- Lists ---
 		setAttacks(attacks) {
 			commit({ ...current(), attacks }, { attacks })
 		},
@@ -112,7 +107,6 @@ export function createSheetEdits(
 			commit({ ...current(), items }, { items })
 		},
 
-		// --- Spells and resources ---
 		// Adds (previousId null), replaces, or removes (nextId null) one known spell.
 		chooseSpell(previousId, nextId) {
 			const sheet = current()
@@ -153,7 +147,6 @@ export function createSheetEdits(
 			commit({ ...sheet, computed: { ...sheet.computed, resources } }, { resources_used: { [key]: capped } })
 		},
 
-		// --- Not edits ---
 		flush,
 
 		replaceSheet(sheet) {

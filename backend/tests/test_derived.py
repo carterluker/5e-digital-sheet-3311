@@ -33,7 +33,7 @@ def skill(value: str) -> ProficiencyEffect:
     return ProficiencyEffect(category="skill", value=value)
 
 
-# --- Level, HP and hit dice ---
+# --- Level, HP and Hit Dice ---
 
 def test_multiclass_level_hp_and_hit_dice():
     stats = compute_stats(facts())
@@ -61,7 +61,7 @@ def test_proficiency_bonus_steps():
     assert compute_stats(facts(classes=(ClassFacts("x", "X", 17, 8),))).proficiency_bonus == 6
 
 
-# --- Abilities, saves and skills ---
+# --- Abilities, Saves and Skills ---
 
 def test_ability_bonuses_are_capped_at_20():
     scores = {**SCORES, Ability.STRENGTH: 17}
@@ -83,8 +83,8 @@ def test_saving_throws_use_proficiency_effects():
 def test_skills_proficiency_and_expertise():
     stats = compute_stats(facts(effects=[
         skill("arcana"), ExpertiseEffect(skill="arcana"),  # Int +1, PB 2 doubled
-        skill("athletics"),                                # Str +2, PB 2
-        ExpertiseEffect(skill="stealth"),                  # Expertise without proficiency does nothing
+        skill("athletics"),  # Str +2, PB 2
+        ExpertiseEffect(skill="stealth"),  # Expertise without proficiency does nothing
     ]))
     assert stats.skills["arcana"].bonus == 1 + 4 and stats.skills["arcana"].expertise
     assert stats.skills["athletics"].bonus == 2 + 2 and not stats.skills["athletics"].expertise
@@ -98,7 +98,7 @@ def test_passive_perception_initiative_and_speed():
     assert stats.speed == 40
 
 
-# --- Armor class ---
+# --- Armor Class ---
 
 def test_unarmored_defense_beats_plain_unarmored():
     plain = compute_stats(facts())
@@ -137,7 +137,7 @@ def test_non_casters_have_no_slots():
 
 def test_resource_effect_with_highest_level_wins():
     merged = merge_latest_effects([
-        (1, ResourceEffect(resource_key="rage")),          # From the Rage feature: no fixed max
+        (1, ResourceEffect(resource_key="rage")),  # From the Rage feature: no fixed max
         (1, ResourceEffect(resource_key="rage", max=2)),
         (3, ResourceEffect(resource_key="rage", max=3)),
         (1, SenseEffect(name="darkvision", range=60)),
@@ -166,7 +166,7 @@ def test_formulas_are_at_least_one():
     assert evaluate_formula("sorcerer_level", {}) == 1
 
 
-# --- Spell access, third casters, equipment ---
+# --- Spell Access, Third Casters and Equipment ---
 
 from app.schemas.Effects import SpellCapacityEffect
 from app.schemas.Items import ArmorStats, WeaponStats

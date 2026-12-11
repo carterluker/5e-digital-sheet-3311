@@ -19,11 +19,11 @@ DieSize = Annotated[int, Field(ge=4, le=12)]
 ResourceKey = Annotated[str, Field(min_length=1, max_length=100)]
 
 
-# --- Shared pieces ---
+# --- Shared Models ---
 
 class LayoutItem(BaseModel):
     """One react-grid-layout item: which panel (i), its position (x, y) and its size (w, h), in grid units."""
-    model_config = ConfigDict(extra="ignore")  # RGL adds its own keys (moved, static, ...); they aren't stored
+    model_config = ConfigDict(extra="ignore")  # react-grid-layout's extra keys aren't stored
 
     i: str = Field(min_length=1, max_length=50)
     x: int = Field(ge=0, le=1000)
@@ -102,7 +102,7 @@ class CharacterFields(BaseModel):
     attacks_notes: LongText = ""
 
 
-# --- GET response ---
+# --- GET Response ---
 
 class SheetClassLevel(BaseModel):
     class_name: str
@@ -151,8 +151,8 @@ class SenseStats(BaseModel):
 
 class SpellAccess(BaseModel):
     """Which spells the character can know and how many. A max of None means the content sets no limit."""
-    spell_ids: list[int]          # Spells on the character's class spell lists or chosen in SPELL choices
-    max_level: int                # Highest spell level the character has slots for (0 = cantrips only)
+    spell_ids: list[int]  # Spells on the character's class spell lists or chosen in SPELL choices
+    max_level: int  # Highest spell level the character has slots for (0 = cantrips only)
     cantrips_max: int | None
     prepared_max: int | None
 
@@ -162,10 +162,10 @@ class WeaponAttack(BaseModel):
     name: str
     ability: str
     attack_bonus: int
-    damage: str               # e.g. "1d8 + 3 slashing"
+    damage: str  # e.g. "1d8 + 3 slashing"
     proficient: bool
     properties: list[str]
-    range: str | None         # e.g. "80/320 ft."
+    range: str | None  # e.g. "80/320 ft."
 
 
 class ComputedStats(BaseModel):
@@ -173,18 +173,18 @@ class ComputedStats(BaseModel):
 
     level: int
     proficiency_bonus: int
-    abilities: dict[str, AbilityStats]   # Ability value -> stats
-    skills: dict[str, SkillStats]        # Skill value -> stats
+    abilities: dict[str, AbilityStats]  # Ability value -> stats
+    skills: dict[str, SkillStats]  # Skill value -> stats
     passive_perception: int
     initiative: int
     speed: int
     armor_class: int
-    armor_untrained: bool                # Wearing armor or a shield without the matching proficiency
+    armor_untrained: bool  # Wearing armor or a shield without the matching proficiency
     stealth_disadvantage: bool
     max_hp: int
-    hit_dice: dict[int, int]             # Die size -> number of hit dice
+    hit_dice: dict[int, int]  # Die size -> number of hit dice
     spellcasting: list[SpellcastingStats]
-    spell_slots: dict[int, int]          # Spell level (1-9) -> slots
+    spell_slots: dict[int, int]  # Spell level (1-9) -> slots
     pact_slots: PactSlots | None
     spell_access: SpellAccess
     attacks: list[WeaponAttack]
@@ -215,10 +215,10 @@ class CharacterSheet(BaseModel):
     items: list[SheetItem]
     spell_slots_used: dict[int, int]  # Spell level -> slots expended
     pact_slots_used: int
-    hit_dice_spent: dict[int, int]    # Die size -> dice spent
+    hit_dice_spent: dict[int, int]  # Die size -> dice spent
 
 
-# --- PATCH body ---
+# --- PATCH Body ---
 
 class CharacterFieldsPatch(CharacterFields):
     """Same fields as CharacterFields, all optional. Only the fields sent are changed."""

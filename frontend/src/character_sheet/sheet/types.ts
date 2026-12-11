@@ -104,9 +104,9 @@ export interface SpellcastingStats {
 }
 
 export interface SpellAccess {
-	spell_ids: number[]           // Spells the character can know
-	max_level: number             // Highest spell level it has slots for (0 = cantrips only)
-	cantrips_max: number | null   // null = no limit set by the content
+	spell_ids: number[]  // Spells the character can know
+	max_level: number  // Highest spell level it has slots for (0 = cantrips only)
+	cantrips_max: number | null  // null = no limit set by the content
 	prepared_max: number | null
 }
 
@@ -128,12 +128,12 @@ export interface ResourceStats {
 	recharge: string
 }
 
-// Computed by the backend (services/derived.py). Read-only on the sheet.
+// Read-only values computed by the backend (services/derived.py).
 export interface ComputedStats {
 	level: number
 	proficiency_bonus: number
-	abilities: Record<string, AbilityStats>   // Ability key (e.g. "strength") -> stats
-	skills: Record<string, SkillStats>        // Skill key (e.g. "sleight_of_hand") -> stats
+	abilities: Record<string, AbilityStats>  // Ability key (e.g. "strength") -> stats
+	skills: Record<string, SkillStats>  // Skill key (e.g. "sleight_of_hand") -> stats
 	passive_perception: number
 	initiative: number
 	speed: number
@@ -141,16 +141,16 @@ export interface ComputedStats {
 	armor_untrained: boolean
 	stealth_disadvantage: boolean
 	max_hp: number
-	hit_dice: Record<number, number>          // Die size -> count
+	hit_dice: Record<number, number>  // Die size -> count
 	spellcasting: SpellcastingStats[]
-	spell_slots: Record<number, number>       // Spell level -> slots
+	spell_slots: Record<number, number>  // Spell level -> slots
 	pact_slots: { level: number; count: number } | null
 	spell_access: SpellAccess
 	attacks: WeaponAttack[]
 	carried_weight: number
 	carrying_capacity: number
 	resources: ResourceStats[]
-	proficiencies: Record<string, string[]>   // "armor", "weapon", "tool", "language" -> names
+	proficiencies: Record<string, string[]>  // "armor", "weapon", "tool", "language" -> names
 	senses: { name: string; range: number }[]
 	resistances: string[]
 }
@@ -166,22 +166,22 @@ export interface CharacterSheet {
 	background: string | null
 	class_levels: SheetClassLevel[]
 
-	layout: LayoutItem[] | null          // null = default layout
+	layout: LayoutItem[] | null  // null = default layout
 	spells: SheetSpell[]
 	attacks: SheetAttack[]
 	items: SheetItem[]
 	spell_slots_used: Record<number, number>  // Spell level -> slots expended
 	pact_slots_used: number
-	hit_dice_spent: Record<number, number>    // Die size -> dice spent
+	hit_dice_spent: Record<number, number>  // Die size -> dice spent
 }
 
 // Body of PATCH /api/characters/{id}/sheet/. Only the sections present are saved.
 export interface SheetPatch {
 	fields?: Partial<SheetFields>
-	layout?: LayoutItem[] | null         // null resets to the default layout
-	spells?: SheetSpell[]                // Replaces the whole list
-	attacks?: SheetAttack[]              // Replaces the whole list
-	items?: SheetItem[]                  // Replaces the whole list
+	layout?: LayoutItem[] | null  // null resets to the default layout
+	spells?: SheetSpell[]  // Replaces the whole list
+	attacks?: SheetAttack[]  // Replaces the whole list
+	items?: SheetItem[]  // Replaces the whole list
 	spell_slots_used?: Record<number, number>
 	pact_slots_used?: number
 	resources_used?: Record<string, number>

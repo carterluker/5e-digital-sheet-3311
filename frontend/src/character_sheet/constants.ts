@@ -45,17 +45,17 @@ export function formatBonus(bonus: number): string {
 	return bonus >= 0 ? `+${bonus}` : `${bonus}`
 }
 
-/** "strength" -> "Strength" */
+/** Converts a key to title case, e.g. "sleight_of_hand" to "Sleight Of Hand". */
 export function titleCase(key: string): string {
 	return key.split('_').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')
 }
 
-// --- List helpers for edits that replace a whole list ---
+// --- List Helpers ---
 
 export function replaceAt<T>(list: readonly T[], index: number, value: T): T[] {
-	return list.map((existing, n) => (n === index ? value : existing))
+	return list.map((existing, position) => (position === index ? value : existing))
 }
 
 export function removeAt<T>(list: readonly T[], index: number): T[] {
-	return list.filter((_, n) => n !== index)
+	return list.filter((_, position) => position !== index)
 }

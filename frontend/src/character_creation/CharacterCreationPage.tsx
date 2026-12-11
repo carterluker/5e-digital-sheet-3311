@@ -37,7 +37,7 @@ interface BackgroundOption extends SelectOption {
     equipment: EquipmentOption[]
 }
 
-/** e.g. "A: Greataxe, 4 × Handaxe, Explorer's Pack, 15 GP" */
+/** Describes an equipment option, e.g. "A: Greataxe, 4 × Handaxe, Explorer's Pack, 15 GP". */
 function describeEquipment(option: EquipmentOption, itemNames: Map<string, string>): string {
     const parts = option.items.map(({ key, quantity }) => {
         const name = itemNames.get(key) ?? key
@@ -128,10 +128,7 @@ function CharacterCreationPage() {
 
     const bonuses = selectedBackground ? bonusesFor(bonusSelection, selectedBackground.ability_options) : {}
 
-    /*
-    Level 1 choices from the class, subclass, species, background and any picked feats (e.g. Skilled's skills).
-    The last loaded choices stay on screen while new ones load.
-    */
+    // The last loaded level 1 choices stay on screen while new ones load.
     const [lastChoices, setLastChoices] = useState<Choice[]>([])
     const pickedFeats = lastChoices
         .filter((choice) => choice.choice_type === 'feat')

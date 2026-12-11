@@ -14,7 +14,8 @@ export function SheetActions({ characterId }: { characterId: string }) {
 	const { sheet, edits } = useSheet()
 	const { token } = useSession()
 	const navigate = useNavigate()
-	const dialog = useRef<HTMLDialogElement>(null)
+	const shortRestDialog = useRef<HTMLDialogElement>(null)
+	const longRestDialog = useRef<HTMLDialogElement>(null)
 	const [error, setError] = useState<string | null>(null)
 	const [busy, setBusy] = useState(false)
 
@@ -36,12 +37,6 @@ export function SheetActions({ characterId }: { characterId: string }) {
 		}
 	}
 
-	async function longRest() {
-		if (window.confirm('Take a long rest? Hit points, hit dice, spell slots and resources are restored.')) {
-			await rest({ type: 'long' })
-		}
-	}
-
 	async function levelUp() {
 		await edits.flush()
 		navigate(`/characters/${characterId}/level-up`)
@@ -59,12 +54,41 @@ export function SheetActions({ characterId }: { characterId: string }) {
 					<option value="milestone">Milestone</option>
 				</select>
 			</label>
-			<button type="button" disabled={busy} onClick={() => { setError(null); dialog.current?.showModal() }}>Short Rest</button>
-			<button type="button" disabled={busy} onClick={longRest}>Long Rest</button>
+			<button type="button" disabled={busy} onClick={() => { setError(null); shortRestDialog.current?.showModal() }}>Short Rest</button>
+			<button type="button" disabled={busy} onClick={() => { setError(null); longRestDialog.current?.showModal() }}>Long Rest</button>
 			<button type="button" disabled={busy} onClick={levelUp}>Level Up</button>
 			{error && <span className="action-error">{error}</span>}
-			<ShortRestDialog dialog={dialog} onRest={rest} error={error} />
+			<ShortRestDialog dialog={shortRestDialog} onRest={rest} error={error} />
+			<LongRestDialog dialog={longRestDialog} onRest={rest} error={error} busy={busy} />
 		</div>
+	)
+}
+
+function LongRestDialog({ dialog, onRest, error, busy }: {
+	dialog: React.RefObject<HTMLDialogElement | null>
+	onRest: (request: RestRequest) => Promise<boolean>
+	error: string | null
+	busy: boolean
+}) {
+	async function submit(e: React.SubmitEvent<HTMLFormElement>) {
+		e.preventDefault()
+		if (await onRest({ type: 'long' })) {
+			dialog.current?.close()
+		}
+	}
+
+	return (
+		<dialog ref={dialog} className="rest-dialog">
+			<form onSubmit={submit}>
+				<h3>Long Rest</h3>
+				<p>Hit points, hit dice, spell slots and resources are restored.</p>
+				{error && <p className="action-error">{error}</p>}
+				<div className="form-actions">
+					<button type="submit" disabled={busy}>Rest</button>
+					<button type="button" onClick={() => dialog.current?.close()}>Cancel</button>
+				</div>
+			</form>
+		</dialog>
 	)
 }
 
@@ -81,13 +105,13 @@ function ShortRestDialog({ dialog, onRest, error }: {
 	const sizes = Object.entries(sheet.computed.hit_dice)
 		.map(([die, total]) => ({ die: Number(die), unspent: total - (sheet.hit_dice_spent[Number(die)] ?? 0) }))
 		.sort((a, b) => b.die - a.die)
-	const spending = Object.values(dice).reduce((sum, n) => sum + n, 0)
+	const spending = Object.values(dice).reduce((sum, count) => sum + count, 0)
 	const constitution = sheet.computed.abilities.constitution.modifier
 
 	async function submit(e: React.SubmitEvent<HTMLFormElement>) {
 		e.preventDefault()
-		const ok = await onRest({ type: 'short', hit_dice: dice, rolled_total: spending > 0 ? Number(rolled) : null })
-		if (ok) {
+		const rested = await onRest({ type: 'short', hit_dice: dice, rolled_total: spending > 0 ? Number(rolled) : null })
+		if (rested) {
 			setDice({})
 			setRolled('')
 			dialog.current?.close()

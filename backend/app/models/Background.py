@@ -15,7 +15,7 @@ class Background(ContentMixin, ModelBase):
     """A character background, such as "Sage" or "Soldier"."""
     __tablename__ = "background"
 
-    ability_options: Mapped[list] = mapped_column(JSONB, default=list)      # The 3 Ability values eligible for +2/+1 or +1/+1/+1
+    ability_options: Mapped[list] = mapped_column(JSONB, default=list)  # The 3 Ability values eligible for +2/+1 or +1/+1/+1
     feat_id: Mapped[int | None] = mapped_column(ForeignKey("feat.id", ondelete="SET NULL"))  # Origin feat
     skill_proficiencies: Mapped[list] = mapped_column(JSONB, default=list)
     tool_proficiency: Mapped[str] = mapped_column(String(100), default="")

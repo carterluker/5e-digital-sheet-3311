@@ -174,7 +174,8 @@ def _entry_to_values(entry: dict, model: type[ModelBase], filename: str, db: Ses
 
 
 def _check_item(item: Item, filename: str) -> None:
-    """Weapons need weapon stats, and armor and shields need armor stats of the matching category."""
+    """Checks that weapons have weapon stats, and that armor and shields have armor stats of the matching
+    category."""
 
     label = f"{filename}: item '{item.key}'"
     if item.category == ItemCategory.WEAPON and item.weapon is None:

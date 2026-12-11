@@ -1,8 +1,6 @@
-"""Leveling up (SRD 5.2): gaining a level in a current class, or multiclassing into a new one.
+"""Leveling up (SRD 5.2), either in a current class or by multiclassing into a new one.
 
-`_plan` works out everything the character can do at its next level. `level_up_options` sends that plan to the
-player; `level_up` checks the player's request against the same plan and applies it. HP rises by the fixed
-average for the class (see services/derived.max_hp).
+`level_up_options` and `level_up` both work from the same `_plan`, so the options shown are the ones accepted.
 """
 
 from dataclasses import dataclass, replace
@@ -39,12 +37,12 @@ EPIC_BOON_LEVEL = 19
 # --- Rules ---
 
 def meets_prerequisites(prerequisites: dict, scores: dict[str, int]) -> bool:
-    """Multiclass prerequisites, e.g. {"strength": 13}: every listed score must be at least the minimum."""
+    """Checks multiclass prerequisites such as {"strength": 13}, where every listed score must meet its minimum."""
     return all(scores.get(ability, 0) >= minimum for ability, minimum in prerequisites.items())
 
 
 def advancement_block(advancement: Advancement, level: int, experience: int) -> str | None:
-    """Why the character can't level up yet, or None if it can."""
+    """Returns why the character can't level up yet, or None if it can."""
 
     if level >= MAX_LEVEL:
         return f"Already level {MAX_LEVEL}."
@@ -53,14 +51,14 @@ def advancement_block(advancement: Advancement, level: int, experience: int) -> 
     return None
 
 
-# --- The plan ---
+# --- Plan ---
 
 @dataclass
 class ClassPlan:
     character_class: CharacterClass
-    class_level: CharacterClassLevel | None   # None when multiclassing into the class
+    class_level: CharacterClassLevel | None  # None when multiclassing into the class
     new_level: int
-    reason: str | None                         # Why the class can't be taken, or None
+    reason: str | None  # Why the class can't be taken
     hp_gain: int
     choices: list[ResolvedChoice]
     grants_subclass: bool
@@ -102,8 +100,11 @@ def _plan(character: Character, db: Session) -> LevelUpPlan:
         # Multiclassing needs the prerequisites of the new class and of every class the character already has.
         reason = None
         if class_level is None:
-            unmet = [c.name for c in [character_class] + [cl.character_class for cl in character.class_levels]
-                     if not meets_prerequisites(c.multiclass_prerequisites, scores)]
+            required_classes = [character_class] + [existing.character_class for existing in character.class_levels]
+            unmet = [
+                required_class.name for required_class in required_classes
+                if not meets_prerequisites(required_class.multiclass_prerequisites, scores)
+            ]
             if unmet:
                 reason = f"Multiclassing needs the ability scores required by {', '.join(unmet)}."
 
@@ -121,12 +122,15 @@ def _plan(character: Character, db: Session) -> LevelUpPlan:
             (subclass, progression_choices(
                 progression_at(Progression.subclass_id, subclass.id, new_level, db), subclass.name, context, db,
             ))
-            for subclass in sorted(character_class.subclasses, key=lambda s: s.name)
+            for subclass in sorted(character_class.subclasses, key=lambda subclass: subclass.name)
         ] if grants_subclass else []
 
         # HP preview: max HP with this class one level higher, minus max HP now.
         if class_level is not None:
-            new_classes = [replace(c, levels=c.levels + 1) if c.key == character_class.key else c for c in facts.classes]
+            new_classes = [
+                replace(class_facts, levels=class_facts.levels + 1) if class_facts.key == character_class.key else class_facts
+                for class_facts in facts.classes
+            ]
         else:
             new_classes = facts.classes + [ClassFacts(character_class.key, character_class.name, 1, character_class.hit_die)]
 
@@ -180,26 +184,28 @@ def level_up_options(character: Character, db: Session) -> LevelUpOptions:
         xp_needed=XP_THRESHOLDS.get(level + 1) if character.advancement == Advancement.XP else None,
         classes=[
             LevelUpClassOption(
-                class_id=c.character_class.id,
-                name=c.character_class.name,
-                new_level=c.new_level,
-                eligible=c.reason is None,
-                reason=c.reason,
-                hp_gain=c.hp_gain,
-                choices=_schemas(c.choices),
-                grants_subclass=c.grants_subclass,
+                class_id=class_plan.character_class.id,
+                name=class_plan.character_class.name,
+                new_level=class_plan.new_level,
+                eligible=class_plan.reason is None,
+                reason=class_plan.reason,
+                hp_gain=class_plan.hp_gain,
+                choices=_schemas(class_plan.choices),
+                grants_subclass=class_plan.grants_subclass,
                 subclass_options=[
-                    SubclassOption(id=s.id, name=s.name, description=s.description, choices=_schemas(choices))
-                    for s, choices in c.subclasses
+                    SubclassOption(
+                        id=subclass.id, name=subclass.name, description=subclass.description, choices=_schemas(choices),
+                    )
+                    for subclass, choices in class_plan.subclasses
                 ],
-                allows_feat=c.allows_feat,
+                allows_feat=class_plan.allows_feat,
             )
-            for c in plan.classes
+            for class_plan in plan.classes
         ],
         species_choices=_schemas(plan.species_choices),
         feats=[
-            FeatOption(id=f.id, key=f.key, name=f.name, description=f.description, choices=_schemas(choices))
-            for f, choices in plan.feats
+            FeatOption(id=feat.id, key=feat.key, name=feat.name, description=feat.description, choices=_schemas(choices))
+            for feat, choices in plan.feats
         ],
     )
 
@@ -211,17 +217,18 @@ def level_up(character: Character, request: LevelUpRequest, db: Session) -> None
     if plan.block is not None:
         raise RuleError(plan.block)
 
-    option = next((c for c in plan.classes if c.character_class.id == request.class_id), None)
+    option = next((class_plan for class_plan in plan.classes if class_plan.character_class.id == request.class_id), None)
     if option is None:
         raise RuleError("That class doesn't exist.")
     if option.reason is not None:
         raise RuleError(option.reason)
     choices = option.choices + plan.species_choices
 
-    # --- Subclass ---
     subclass = None
     if option.grants_subclass:
-        match = next(((s, c) for s, c in option.subclasses if s.id == request.subclass_id), None)
+        match = next(
+            ((offered, choices) for offered, choices in option.subclasses if offered.id == request.subclass_id), None,
+        )
         if match is None:
             raise RuleError(f"Choose a {option.character_class.name} subclass.")
         subclass, subclass_choices = match
@@ -229,10 +236,9 @@ def level_up(character: Character, request: LevelUpRequest, db: Session) -> None
     elif request.subclass_id is not None:
         raise RuleError("A subclass can't be chosen at this level.")
 
-    # --- Feat ---
     feat = None
     if option.allows_feat:
-        match = next(((f, c) for f, c in plan.feats if f.id == request.feat_id), None)
+        match = next(((offered, choices) for offered, choices in plan.feats if offered.id == request.feat_id), None)
         if match is None:
             raise RuleError("Choose a feat (such as Ability Score Improvement).")
         feat, chosen_feat_choices = match
@@ -240,10 +246,8 @@ def level_up(character: Character, request: LevelUpRequest, db: Session) -> None
     elif request.feat_id is not None:
         raise RuleError("A feat can't be chosen at this level.")
 
-    # --- Choices ---
     validated = validate_selections(choices, request.selections, plan.context.proficient_skills, plan.context.known_spells)
 
-    # --- Apply ---
     new_total = plan.stats.level + 1
     class_level = option.class_level
     if class_level is None:

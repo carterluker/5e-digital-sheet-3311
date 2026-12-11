@@ -19,7 +19,7 @@ const RECHARGE_TEXT: Record<string, string> = {
 	none: 'Does not recharge',
 }
 
-// Limited-use features such as Rage or Breath Weapon. The maximum is computed; uses spent are saved.
+// Limited-use features such as Rage, where the maximum is computed and only the uses spent are saved.
 export function Resources() {
 	const { sheet, edits } = useSheet()
 	const { resources } = sheet.computed

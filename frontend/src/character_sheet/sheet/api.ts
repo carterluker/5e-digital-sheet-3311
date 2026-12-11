@@ -28,7 +28,7 @@ export function saveSheet(token: string, characterId: string, patch: SheetPatch,
 	})
 }
 
-// --- Actions: each returns the updated sheet ---
+// --- Actions ---
 
 /** Turns a failed action response into a message for the user. */
 export async function errorMessage(response: Response, fallback: string): Promise<string> {
@@ -68,7 +68,8 @@ export function takeRest(token: string, characterId: string, request: RestReques
 	return postAction(token, `/api/characters/${encodeURIComponent(characterId)}/rest/`, request, 'Could not take the rest.')
 }
 
-// --- Level up (mirrors LevelUpOptions in backend/app/schemas/Choices.py) ---
+// --- Level Up ---
+// Mirrors LevelUpOptions in backend/app/schemas/Choices.py.
 
 export interface SubclassOption {
 	id: number

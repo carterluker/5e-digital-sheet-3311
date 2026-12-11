@@ -26,11 +26,10 @@ export function mergePatches(older: SheetPatch | null, newer: SheetPatch | null)
 	return merged
 }
 
-/*
-The only code that sends sheet saves. `queue(patch)` merges patches into one PATCH sent once edits pause for
-SAVE_DELAY_MS; `flush()` sends now and resolves once nothing is left. Pending changes are also sent when the page
-is hidden or closed, or the sheet unmounts. `onSaved` receives the computed values (e.g. AC) each save returns.
-*/
+/**
+ * Sends sheet saves, merging queued patches into one PATCH once edits pause for SAVE_DELAY_MS.
+ * Pending changes are also sent when the page is hidden or closed, or when the sheet unmounts.
+ */
 export function useAutosave(characterId: string | undefined, onSaved: (computed: ComputedStats) => void) {
 	const { token } = useSession()
 	const [status, setStatus] = useState<SaveStatus>('saved')

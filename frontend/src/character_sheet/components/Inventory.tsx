@@ -10,8 +10,8 @@ const EQUIPPABLE = new Set<ItemOption['category']>(['weapon', 'armor', 'shield']
 export function Equipment() {
 	return (
 		<Panel title="Equipment">
-			{CURRENCIES.map((c) => (
-				<NumberField key={c.name} label={c.label} name={c.name} />
+			{CURRENCIES.map((currency) => (
+				<NumberField key={currency.name} label={currency.label} name={currency.name} />
 			))}
 			<TextArea name="equipment" />
 		</Panel>
@@ -22,7 +22,7 @@ export function Treasure() {
 	return <TextPanel title="Treasure" name="treasure" />
 }
 
-// Catalogued items. Equipped armor, shields and weapons decide AC and the computed attacks.
+// Catalogued items, whose equipped armor, shields and weapons decide AC and the computed attacks.
 export function Inventory() {
 	const { sheet, edits, itemOptions } = useSheet()
 
@@ -38,8 +38,8 @@ export function Inventory() {
 		// Only one suit of armor and one shield can be equipped: equipping one takes off the other.
 		const category = byId.get(items[index].item_id)?.category
 		if (changes.equipped && (category === 'armor' || category === 'shield')) {
-			items = items.map((item, n) => (
-				n !== index && byId.get(item.item_id)?.category === category ? { ...item, equipped: false } : item
+			items = items.map((item, otherIndex) => (
+				otherIndex !== index && byId.get(item.item_id)?.category === category ? { ...item, equipped: false } : item
 			))
 		}
 		edits.setItems(items)
@@ -52,17 +52,17 @@ export function Inventory() {
 					<tr><th>Item</th><th>Qty</th><th>Equipped</th><th>Attuned</th><th /></tr>
 				</thead>
 				<tbody>
-					{sheet.items.map((item, n) => {
+					{sheet.items.map((item, index) => {
 						const option = byId.get(item.item_id)
 						return (
-							<tr key={n}>
+							<tr key={index}>
 								<td>{option?.name ?? 'Unknown item'}</td>
 								<td>
-									<CountInput min={1} value={item.quantity} onChange={(quantity) => update(n, { quantity })} />
+									<CountInput min={1} value={item.quantity} onChange={(quantity) => update(index, { quantity })} />
 								</td>
 								<td>
 									{option && EQUIPPABLE.has(option.category) && (
-										<input type="checkbox" checked={item.equipped} onChange={(e) => update(n, { equipped: e.target.checked })} />
+										<input type="checkbox" checked={item.equipped} onChange={(e) => update(index, { equipped: e.target.checked })} />
 									)}
 								</td>
 								<td>
@@ -72,11 +72,11 @@ export function Inventory() {
 											checked={item.attuned}
 											disabled={!item.attuned && attunedCount >= MAX_ATTUNED}
 											title={!item.attuned && attunedCount >= MAX_ATTUNED ? `You can attune to at most ${MAX_ATTUNED} items.` : undefined}
-											onChange={(e) => update(n, { attuned: e.target.checked })}
+											onChange={(e) => update(index, { attuned: e.target.checked })}
 										/>
 									)}
 								</td>
-								<td><button type="button" title="Remove item" onClick={() => edits.setItems(removeAt(sheet.items, n))}>✕</button></td>
+								<td><button type="button" title="Remove item" onClick={() => edits.setItems(removeAt(sheet.items, index))}>✕</button></td>
 							</tr>
 						)
 					})}

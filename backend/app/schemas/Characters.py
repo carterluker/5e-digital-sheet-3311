@@ -17,11 +17,11 @@ class NewCharacter(BaseModel):
     class_id: int
     subclass_id: int | None = None
     background_id: int
-    ability_scores: dict[Ability, int]               # Base scores, bought with point buy
-    background_ability_bonuses: dict[Ability, int]   # +2/+1 or +1/+1/+1 among the background's abilities
+    ability_scores: dict[Ability, int]  # Base scores, bought with point buy
+    background_ability_bonuses: dict[Ability, int]  # +2/+1 or +1/+1/+1 among the background's abilities
     advancement: Advancement = Advancement.XP
     selections: Selections = Field(default_factory=dict)  # Level 1 choices: choice id -> picked keys
-    class_equipment: str | None = Field(default=None, max_length=5)       # Starting equipment option, e.g. "A"
+    class_equipment: str | None = Field(default=None, max_length=5)  # Starting equipment option, e.g. "A"
     background_equipment: str | None = Field(default=None, max_length=5)
 
     @field_validator("name")

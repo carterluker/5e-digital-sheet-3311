@@ -20,7 +20,7 @@ export interface Choice {
 
 export type Selections = Record<number, string[]>  // Choice id -> picked option keys
 
-/** Picks a choice needs: its count, or fewer if fewer options are available (ability picks can repeat). */
+/** Returns how many picks a choice needs, which is fewer than its count when fewer options are left and picks can't repeat. */
 export function requiredPicks(choice: Choice): number {
 	if (choice.choice_type === 'ability') {
 		return choice.count
@@ -28,12 +28,12 @@ export function requiredPicks(choice: Choice): number {
 	return Math.min(choice.count, choice.options.filter((option) => option.available).length)
 }
 
-/** Whether every choice has all of its picks. */
+/** Checks that every choice has all of its picks. */
 export function selectionsComplete(choices: Choice[], selections: Selections): boolean {
 	return choices.every((choice) => (selections[choice.id] ?? []).length === requiredPicks(choice))
 }
 
-/** Only the selections for choices that are still offered. */
+/** Returns only the selections for choices that are still offered. */
 export function keepOffered(choices: Choice[], selections: Selections): Selections {
 	const ids = new Set(choices.map((choice) => choice.id))
 	return Object.fromEntries(Object.entries(selections).filter(([id]) => ids.has(Number(id))))

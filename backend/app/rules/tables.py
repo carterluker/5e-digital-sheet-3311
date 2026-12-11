@@ -26,8 +26,8 @@ SKILL_ABILITIES: dict[Skill, Ability] = {
 }
 
 
-def proficiency_bonus(level: int) -> int:
-    """+2 at levels 1-4, rising by 1 every 4 levels to +6 at 17-20."""
+def proficiency_bonus_for_level(level: int) -> int:
+    """Returns the proficiency bonus, which is +2 at levels 1-4 and rises by 1 every 4 levels to +6 at 17-20."""
     return 2 + (max(1, level) - 1) // 4
 
 

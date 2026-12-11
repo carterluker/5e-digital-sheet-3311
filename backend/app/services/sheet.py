@@ -30,7 +30,7 @@ def _resources_by_key(keys: set[str], db: Session) -> dict[str, Resource]:
 
 
 def _slot_keys() -> dict[int, str]:
-    """Spell level (1-9) -> its spell slot Resource key."""
+    """Maps each spell level (1-9) to its spell slot Resource key."""
     return {level: SPELL_SLOT_KEY.format(level=level) for level in range(1, 10)}
 
 
@@ -78,8 +78,8 @@ def get_sheet(character: Character, db: Session) -> CharacterSheet:
 
 
 def apply_limits(character: Character, stats: ComputedStats) -> None:
-    """Lowers amounts the character can't have to the maximum: current HP, spent hit dice, used spell slots,
-    pact slots and resource uses. See services/limits.py."""
+    """Lowers current HP, spent hit dice, used spell slots, pact slots and resource uses to their maximums.
+    See services/limits.py."""
 
     character.current_hp = clamp(character.current_hp, stats.max_hp)
     character.spent_hit_dice = clamp_hit_dice_spent(character.spent_hit_dice, stats.hit_dice)
@@ -128,36 +128,30 @@ def apply_sheet_patch(character: Character, patch: SheetPatch, db: Session) -> N
 
     sent = patch.model_fields_set
 
-    # --- Character columns ---
     if patch.fields is not None:
         for field, value in patch.fields.model_dump(exclude_unset=True).items():
             setattr(character, field, value)
 
-    # --- Layout (an explicit null resets to the default layout) ---
+    # An explicit null resets to the default layout.
     if "layout" in sent:
         character.sheet_layout = None if patch.layout is None else [item.model_dump() for item in patch.layout]
 
-    # --- Spells (replaces the whole list) ---
     spell_levels = None
     if patch.spells is not None:
         spell_levels = _replace_spells(character, patch.spells, db)
 
-    # --- Attacks (replaces the whole list) ---
     if patch.attacks is not None:
         character.attacks = [
             CharacterAttack(position=position, **attack.model_dump())
             for position, attack in enumerate(patch.attacks)
         ]
 
-    # --- Inventory (replaces the whole list) ---
     if patch.items is not None:
         _replace_items(character, patch.items, db)
 
-    # --- Hit dice spent, by die size ---
     if patch.hit_dice_spent:
         character.spent_hit_dice = character.spent_hit_dice | patch.hit_dice_spent
 
-    # --- Spell slots, pact slots and resources used ---
     used: dict[str, int] = {}
     if patch.spell_slots_used:
         used.update({_slot_keys()[level]: count for level, count in patch.spell_slots_used.items()})
@@ -177,7 +171,7 @@ def apply_sheet_patch(character: Character, patch: SheetPatch, db: Session) -> N
             else:
                 character.resource_states.append(CharacterResourceState(resource=resources[key], used=count))
 
-    # --- Rules limits (only when the patch touches a limited value) ---
+    # Limits are only checked when the patch touches a limited value.
     limited = (patch.fields is not None and "current_hp" in patch.fields.model_fields_set) or bool(
         {"spells", "items", "hit_dice_spent", "spell_slots_used", "pact_slots_used", "resources_used"} & sent
     )

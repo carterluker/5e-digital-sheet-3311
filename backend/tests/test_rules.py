@@ -43,7 +43,7 @@ def test_check_items():
 # --- Choices ---
 
 def choice(id, choice_type, count, *keys):
-    return ResolvedChoice(id, f"c{id}", choice_type, "Choose", count, "Test", [ChoiceOption(k, k) for k in keys])
+    return ResolvedChoice(id, f"c{id}", choice_type, "Choose", count, "Test", [ChoiceOption(key, key) for key in keys])
 
 
 SKILLS = choice(1, ChoiceType.SKILL, 2, "athletics", "perception", "survival", "intimidation")

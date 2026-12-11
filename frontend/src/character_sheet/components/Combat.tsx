@@ -38,13 +38,13 @@ function DeathSaveRow({ label, name }: { label: string; name: 'death_save_succes
 	return (
 		<div className="death-saves">
 			<span>{label}</span>
-			{[0, 1, 2].map((n) => (
+			{[0, 1, 2].map((box) => (
 				<input
-					key={n}
+					key={box}
 					type="checkbox"
-					checked={n < count}
+					checked={box < count}
 					// Checking a box marks it and every box before it; unchecking clears it and every box after it.
-					onChange={() => edits.setField(name, n < count ? n : n + 1)}
+					onChange={() => edits.setField(name, box < count ? box : box + 1)}
 				/>
 			))}
 		</div>
@@ -56,7 +56,7 @@ export function HitDiceDeathSaves() {
 	// Largest die first, e.g. d12 then d6
 	const dice = Object.entries(sheet.computed.hit_dice)
 		.map(([die, count]) => [Number(die), count] as const)
-		.sort(([a], [b]) => b - a)
+		.sort(([firstDie], [secondDie]) => secondDie - firstDie)
 	return (
 		<Panel title="Hit Dice & Death Saves">
 			<ReadOnlyValue label="Hit Dice Total" value={dice.map(([die, count]) => `${count}d${die}`).join(' + ') || undefined} />
@@ -87,19 +87,19 @@ export function Attacks() {
 					<span>{attack.damage}{attack.range && ` · ${attack.range}`}</span>
 				</div>
 			))}
-			{sheet.attacks.map((attack, n) => (
-				<div className="attack-row" key={n}>
+			{sheet.attacks.map((attack, index) => (
+				<div className="attack-row" key={index}>
 					{ATTACK_INPUTS.map(([key, placeholder]) => (
 						<input
 							key={key}
 							type="text"
 							placeholder={placeholder}
 							value={attack[key]}
-							onChange={(e) => edits.setAttacks(replaceAt(sheet.attacks, n, { ...attack, [key]: e.target.value }))}
+							onChange={(e) => edits.setAttacks(replaceAt(sheet.attacks, index, { ...attack, [key]: e.target.value }))}
 							onBlur={edits.flush}
 						/>
 					))}
-					<button type="button" title="Remove attack" onClick={() => edits.setAttacks(removeAt(sheet.attacks, n))}>✕</button>
+					<button type="button" title="Remove attack" onClick={() => edits.setAttacks(removeAt(sheet.attacks, index))}>✕</button>
 				</div>
 			))}
 			<button type="button" onClick={() => edits.setAttacks([...sheet.attacks, EMPTY_ATTACK])}>Add attack</button>

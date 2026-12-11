@@ -3,7 +3,7 @@ const DEFAULT_LIFETIME_DAYS = 7
 
 export function getSession(): string | null {
     const prefix = `${COOKIE_NAME}=`
-    const entry = document.cookie.split('; ').find((c) => c.startsWith(prefix))
+    const entry = document.cookie.split('; ').find((cookie) => cookie.startsWith(prefix))
     return entry ? decodeURIComponent(entry.slice(prefix.length)) : null
 }
 

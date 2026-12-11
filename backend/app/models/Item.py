@@ -16,7 +16,7 @@ class Item(ContentMixin, ModelBase):
 
     category: Mapped[ItemCategory] = mapped_column()
     weight: Mapped[float] = mapped_column(default=0)  # Pounds
-    cost_cp: Mapped[int] = mapped_column(default=0)   # Cost in copper pieces
+    cost_cp: Mapped[int] = mapped_column(default=0)  # Cost in copper pieces
     weapon: Mapped[dict | None] = mapped_column(JSONB)
     armor: Mapped[dict | None] = mapped_column(JSONB)
     requires_attunement: Mapped[bool] = mapped_column(default=False)

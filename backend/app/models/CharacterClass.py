@@ -25,8 +25,8 @@ class CharacterClass(ContentMixin, ModelBase):
     )
 
     hit_die: Mapped[int] = mapped_column()
-    primary_abilities: Mapped[list] = mapped_column(JSONB, default=list)        # List of Ability values
-    saving_throws: Mapped[list] = mapped_column(JSONB, default=list)            # List of Ability values
+    primary_abilities: Mapped[list] = mapped_column(JSONB, default=list)  # List of Ability values
+    saving_throws: Mapped[list] = mapped_column(JSONB, default=list)  # List of Ability values
     spellcasting_ability: Mapped[Ability | None] = mapped_column()
     caster_type: Mapped[CasterType] = mapped_column(default=CasterType.NONE)
     prepares_spells: Mapped[bool] = mapped_column(default=False)

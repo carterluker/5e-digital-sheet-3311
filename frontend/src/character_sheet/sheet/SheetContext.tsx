@@ -22,7 +22,7 @@ interface SheetContextValue {
 	sheet: CharacterSheet
 	edits: SheetEdits
 	spellOptions: SpellOption[] | null  // Every spell; null while loading
-	itemOptions: ItemOption[] | null    // Every item; null while loading
+	itemOptions: ItemOption[] | null  // Every item; null while loading
 }
 
 export const SheetContext = createContext<SheetContextValue | null>(null)

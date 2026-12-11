@@ -32,13 +32,13 @@ class ChoiceSchema(BaseModel):
     options: list[ChoiceOptionSchema]
 
 
-# --- Level up ---
+# --- Level Up ---
 
 class SubclassOption(BaseModel):
     id: int
     name: str
     description: str
-    choices: list[ChoiceSchema]   # Choices the subclass grants at the new level
+    choices: list[ChoiceSchema]  # Choices the subclass grants at the new level
 
 
 class FeatOption(BaseModel):
@@ -46,27 +46,27 @@ class FeatOption(BaseModel):
     key: str
     name: str
     description: str
-    choices: list[ChoiceSchema]   # Choices that come with the feat, e.g. Ability Score Improvement's abilities
+    choices: list[ChoiceSchema]  # Choices that come with the feat, e.g. Ability Score Improvement's abilities
 
 
 class LevelUpClassOption(BaseModel):
     class_id: int
     name: str
-    new_level: int                # Level in this class after leveling up
+    new_level: int  # Level in this class after leveling up
     eligible: bool
-    reason: str | None            # Why it isn't eligible (multiclass prerequisites)
+    reason: str | None  # Why it isn't eligible (multiclass prerequisites)
     hp_gain: int
-    choices: list[ChoiceSchema]   # Class choices, plus the current subclass's choices at the new level
-    grants_subclass: bool         # A subclass must be chosen
+    choices: list[ChoiceSchema]  # Class choices, plus the current subclass's choices at the new level
+    grants_subclass: bool  # A subclass must be chosen
     subclass_options: list[SubclassOption]
-    allows_feat: bool             # A feat (such as Ability Score Improvement) must be chosen
+    allows_feat: bool  # A feat (such as Ability Score Improvement) must be chosen
 
 
 class LevelUpOptions(BaseModel):
     allowed: bool
     reason: str | None
     current_level: int
-    xp_needed: int | None         # XP for the next level, in XP advancement
+    xp_needed: int | None  # XP for the next level, in XP advancement
     classes: list[LevelUpClassOption]
     species_choices: list[ChoiceSchema]
     feats: list[FeatOption]

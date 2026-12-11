@@ -4,7 +4,7 @@ import { useSheet } from '../sheet/SheetContext'
 export function CharacterInfo() {
 	const { sheet } = useSheet()
 	const classAndLevel = sheet.class_levels
-		.map((c) => `${c.class_name}${c.subclass_name ? ` (${c.subclass_name})` : ''} ${c.levels}`)
+		.map((classLevel) => `${classLevel.class_name}${classLevel.subclass_name ? ` (${classLevel.subclass_name})` : ''} ${classLevel.levels}`)
 		.join(' / ')
 
 	return (

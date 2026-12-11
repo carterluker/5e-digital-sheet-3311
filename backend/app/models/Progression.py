@@ -38,7 +38,7 @@ class Progression(ModelBase):
 
     effects: Mapped[list] = mapped_column(JSONB, default=list)  # Automatic grants: proficiencies, resources, ability bonuses, etc.
     allow_improvement: Mapped[bool] = mapped_column(default=False)  # Ability Score Improvement or Feat gained at this level
-    grants_subclass: Mapped[bool] = mapped_column(default=False)    # Subclass chosen at this level
+    grants_subclass: Mapped[bool] = mapped_column(default=False)  # Subclass chosen at this level
 
     # Relationships
     character_class: Mapped["CharacterClass | None"] = relationship(back_populates="progressions")
